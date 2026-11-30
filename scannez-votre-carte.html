@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Scannez votre carte GRATUITEMENT | Le Groupe MCA, Châteauguay</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Photographiez votre carte d'affaires ou votre dépliant : notre équipe de graphisme l'analyse et vous envoie les commentaires par courriel. Le Groupe MCA, Châteauguay.">
+<meta name="description" content="Photographiez votre carte d'affaires ou votre dépliant : nous le relisons et vous envoyons nos commentaires par courriel. Le Groupe MCA, Châteauguay.">
 <link rel="canonical" href="https://legroupemca.com/scannez-votre-carte.html">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="s/logo-chrome-barre.png">
@@ -13,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://legroupemca.com/scannez-votre-carte.html">
 <meta property="og:title" content="Scannez votre carte GRATUITEMENT | Le Groupe MCA, Châteauguay">
-<meta property="og:description" content="Photographiez votre carte d'affaires ou votre dépliant : notre équipe de graphisme l'analyse et vous envoie les commentaires par courriel. Le Groupe MCA, Châteauguay.">
+<meta property="og:description" content="Photographiez votre carte d'affaires ou votre dépliant : nous le relisons et vous envoyons nos commentaires par courriel. Le Groupe MCA, Châteauguay.">
 <meta property="og:image" content="https://legroupemca.com/s/logo-chrome.png">
 <meta property="og:site_name" content="Le Groupe MCA">
 <meta property="og:locale" content="fr_CA">
@@ -123,6 +122,38 @@ form.scan{margin-top:22px;max-width:640px;border:1px solid var(--ligne-2);border
 .scan input[type=email],.scan select,.scan input[type=file]{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--ligne-2);border-radius:12px;background:#fff;color:var(--blanc)}
 .scan input[type=file]{padding:10px}
 .scan .aide{font-size:14px;color:var(--gris);margin:6px 0 0}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn-choix{position:relative;flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 16px;border:2px solid var(--rouge,#d32f3a);border-radius:14px;font-weight:600;font-size:16px;cursor:pointer;text-align:center}
+.btn-choix .ico{width:28px;height:28px;flex:none;fill:none;stroke:var(--rouge,#d32f3a);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.btn-choix:focus-within{outline:3px solid #ffd34d;outline-offset:3px}
+.liste-photos{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.liste-photos li{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--ligne,#ddd);border-radius:12px;font-size:15px}
+.liste-photos img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.liste-photos .nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liste-photos button{flex:none;width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--rouge,#d32f3a)}
+.merci-fond{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999;opacity:0;transition:opacity .25s}
+.merci-fond.vu{opacity:1}
+.merci-boite{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#111;border-radius:18px;max-width:340px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:translateY(12px);transition:transform .25s}
+.merci-fond.vu .merci-boite{transform:none}
+.merci-boite .crochet{font-size:44px;line-height:1}
+.merci-boite h3{margin:12px 0 8px;font-size:21px}
+.merci-boite p{margin:0 0 18px;font-size:16px;color:#333}
+.trajet{position:relative;display:flex;align-items:center;justify-content:space-between;height:70px;margin:4px 6px 6px}
+.trajet .bout{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.trajet .bout svg{width:40px;height:40px;fill:none;stroke:#333;stroke-width:1.8;stroke-linejoin:round}
+.trajet .bout img{width:52px;height:52px;object-fit:contain}
+.trajet .ligne{position:absolute;left:52px;right:52px;top:50%;border-top:2.5px dashed #c9c9c9}
+.trajet .ligne::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid #c9c9c9}
+.trajet .fichier{position:absolute;top:50%;left:52px;width:22px;height:28px;margin-top:-14px;animation:voyage 1.6s linear infinite}
+.trajet .fichier:nth-of-type(2){animation-delay:.55s}.trajet .fichier:nth-of-type(3){animation-delay:1.1s}
+.trajet .fichier svg{width:22px;height:28px;fill:#fff;stroke:var(--rouge,#d32f3a);stroke-width:1.6;stroke-linejoin:round}
+@keyframes voyage{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(calc(340px - 52px*2 - 22px - 56px));opacity:0}}
+@media (prefers-reduced-motion:reduce){.trajet .fichier{animation:none;left:50%;opacity:1}.trajet .fichier:nth-of-type(n+2){display:none}}
+.merci-boite.fini .trajet .fichier{display:none}
+.merci-boite.fini .trajet .ligne{border-top-style:solid;border-top-color:#2e9b4f}
+.merci-boite.fini .trajet .ligne::after{border-left-color:#2e9b4f}
+.merci-boite button{min-height:48px;padding:0 28px;border:0;border-radius:100px;background:var(--rouge,#d32f3a);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.cache{position:absolute;inset:0;width:1px;height:1px;opacity:0;overflow:hidden}
 .scan .case{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:12px 14px;border:1px solid var(--ligne);border-radius:14px;font-size:15px;line-height:1.5;color:var(--gris);cursor:pointer}
 .scan .case input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:#B30A14}
 .scan .case.sep{background:rgba(0,0,0,.025)}
@@ -158,24 +189,27 @@ ul.regarde li{margin:6px 0}
   </div>
 </header>
 <main id="contenu">
-<div class="maquette"><b>MAQUETTE — non publiée, rien n'est branché.</b> Le formulaire n'envoie rien, aucun serveur ne reçoit la photo. Les passages <mark>surlignés</mark> sont des cases à remplir (décision de Christian ou de l'avocat). Cette bande disparaît avant toute mise en ligne.</div>
 <p class="fil"><a href="/">Accueil</a> › Scannez votre carte</p>
 <div class="avis-ligne avis-haut"><a class="avis-btn" href="https://g.page/r/CbyoenZC2dYoEBM/review" target="_blank" rel="noopener"><span class="avis-et" aria-hidden="true">★★★★★</span><span data-fr="Laissez-nous un avis &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt;" data-en="Leave us a &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt; review">Laissez-nous un avis <span class="avg-b">G</span><span class="avg-r">o</span><span class="avg-j">o</span><span class="avg-b">g</span><span class="avg-v">l</span><span class="avg-r">e</span></span><span class="sr" data-fr="(ouvre Google dans un nouvel onglet)" data-en="(opens Google in a new tab)">(ouvre Google dans un nouvel onglet)</span></a></div>
 <h1>Scannez votre carte <em>gratuitement</em></h1>
 <p class="lead accroche"><b>Votre entreprise a grandi. Votre carte devrait le montrer.</b> Scannez-la : nous vous montrons ce que nous en ferions.</p>
-<p class="lead" style="margin-top:12px">Photographiez votre carte d'affaires, votre dépliant ou votre flyer. Notre équipe de graphisme le relit et vous envoie ses commentaires par courriel.</p>
+<p class="lead" style="margin-top:12px">Photographiez votre carte d'affaires, votre dépliant ou votre flyer. Nous le relisons et vous envoyons nos commentaires par courriel.</p>
 
 <div class="etapes">
-<div class="etape"><b>Photographiez</b><p>Une photo prise avec votre téléphone suffit. Un PDF fonctionne aussi.</p></div>
+<div class="etape"><b>Photographiez</b><p>Une photo prise avec votre téléphone suffit.</p></div>
 <div class="etape"><b>Laissez votre courriel</b><p>C'est là que nous envoyons le résultat complet. Rien de personnel n'est affiché à l'écran.</p></div>
-<div class="etape"><b>Recevez l'analyse</b><p>Une note courte s'affiche tout de suite. Le détail, avec nos commentaires, arrive par courriel.</p></div>
+<div class="etape"><b>Recevez l'analyse</b><p>Nous relisons votre document et vous envoyons nos commentaires par courriel.</p></div>
 </div>
 
 <h2>Envoyez votre document</h2>
-<form class="scan" action="#" method="post" enctype="multipart/form-data" onsubmit="return false">
-<label class="champ" for="doc">Votre carte ou votre dépliant (photo ou PDF)</label>
-<input id="doc" name="doc" type="file" accept="image/*,application/pdf" capture="environment" required>
-<p class="aide">Photographiez le recto. Pour un document recto-verso, vous pourrez nous envoyer le verso dans un deuxième temps. <mark>Taille maximale du fichier : à fixer.</mark></p>
+<form class="scan" id="scan-form" novalidate>
+<p class="champ" id="doc-titre">Votre carte ou votre dépliant</p>
+<div class="choix" role="group" aria-labelledby="doc-titre">
+<label class="btn-choix"><input class="cache" id="doc-photo" name="photo" type="file" accept="image/*" capture="environment" multiple><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3.2l1.6-2.4h6.4L16.8 7H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7z"/><circle cx="12" cy="13.2" r="3.8"/></svg> <span id="doc-libelle">Prendre une photo</span></label>
+</div>
+<ol class="liste-photos" id="doc-liste" aria-live="polite"></ol>
+<p class="aide" id="doc-choisi">Aucune photo pour l'instant. Recto et verso : ajoutez les deux (6 au maximum).</p>
+<p class="aide">Photographiez le recto. Pour un document recto-verso, vous pourrez nous envoyer le verso dans un deuxième temps.</p>
 
 <label class="champ" for="type">De quel document s'agit-il ?</label>
 <select id="type" name="type" required>
@@ -191,31 +225,17 @@ ul.regarde li{margin:6px 0}
 <input id="courriel" name="courriel" type="email" autocomplete="email" inputmode="email" required>
 <p class="aide">Nous vous écrivons à cette adresse pour le résultat. Nous n'affichons jamais vos coordonnées à l'écran.</p>
 
-<label class="case"><input type="checkbox" name="consentement" required>
-<span><b>J'accepte que Le Groupe MCA analyse mon document.</b> Notre équipe reçoit la photo et mon courriel pour faire l'analyse et m'envoyer le résultat par courriel. Ce courriel comprendra aussi nos commentaires et une offre de prix pour ce type de document en <mark>100, 250 et 1 000 exemplaires</mark>. Le document est effacé après l'analyse <mark>(délai exact à confirmer)</mark>. Mon courriel est conservé <mark>(durée à confirmer)</mark> pour répondre à ma demande. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
+<p class="aide">En envoyant ce formulaire, vous nous confiez votre photo et votre courriel pour une seule fin : analyser votre document et vous répondre par courriel, avec nos commentaires et un prix pour 100, 250 et 1&nbsp;000 exemplaires. Ils sont transmis à Google (service Firebase), dont les serveurs peuvent être situés à l'extérieur du Québec, puis transférés sur notre ordinateur et effacés de Firebase. Votre photo est effacée dès que l'analyse est envoyée ; votre courriel est conservé 6 mois pour le suivi de votre demande, puis détruit, sauf si vous cochez la case ci-dessous. Vous pouvez en tout temps demander l'accès à ces renseignements, les faire corriger ou retirer votre consentement : <a href="mailto:info@legroupemca.com">info@legroupemca.com</a>. Envoyez seulement un document dont vous pouvez nous confier les coordonnées. <a href="confidentialite.html">Politique de confidentialité</a></p>
 
 <label class="case sep"><input type="checkbox" name="offres">
 <span>Oui, je souhaite aussi recevoir les offres du Groupe MCA par courriel. Je peux me désabonner en tout temps. <i>(Facultatif.)</i></span></label>
 
-<button type="submit" disabled>Envoyer pour analyse</button>
-<p class="aide">Maquette : le bouton est désactivé.</p>
+<button type="submit">Envoyer pour analyse</button>
+<p class="aide" id="scan-etat" role="status" aria-live="polite"></p>
 </form>
 
-<h2>Ce que vous voyez à l'écran</h2>
-<p>Une note courte et anonyme, sans aucun de vos renseignements. Exemple <b>inventé</b> pour la maquette :</p>
-<div class="apercu" role="group" aria-label="Exemple de note à l'écran">
-<h3>Votre carte : premier coup d'œil</h3>
-<ul>
-<li><span>Lisible de loin</span><span><mark>à déterminer par l'analyse</mark></span></li>
-<li><span>Contraste du texte</span><span><mark>à déterminer par l'analyse</mark></span></li>
-<li><span>Coordonnées</span><span><mark>à déterminer par l'analyse</mark></span></li>
-<li><span>Code QR</span><span><mark>à déterminer par l'analyse</mark></span></li>
-<li><span>Fond perdu et marges</span><span><mark>à déterminer par l'analyse</mark></span></li>
-</ul>
-<p class="pied-note">Le détail, avec nos commentaires, vous est envoyé par courriel.</p>
-</div>
 
-<h2>Ce que notre équipe regarde</h2>
+<h2>Ce que nous regardons</h2>
 <ul class="regarde">
 <li>La lisibilité à distance et la taille du texte.</li>
 <li>Le contraste entre le texte et le fond.</li>
@@ -224,12 +244,12 @@ ul.regarde li{margin:6px 0}
 <li>Le code QR, s'il y en a un : mène-t-il où il le devrait ?</li>
 <li>Le fond perdu et les marges de sécurité, pour l'impression.</li>
 </ul>
-<p>C'est une relecture, pas une garantie : la décision de modifier ou non votre document vous revient.</p>
+<p>C'est une relecture, pas une garantie : nos commentaires sont des suggestions, et le contenu imprimé reste de votre responsabilité.</p>
 
 <section class="faq" aria-labelledby="faq-t"><h2 id="faq-t">Questions fréquentes</h2>
-<details><summary>Que faites-vous de ma photo ?</summary><p>Elle sert uniquement à l'analyse et elle est effacée ensuite <mark>(délai à confirmer)</mark>. Elle n'est pas publiée et n'est pas partagée.</p></details>
+<details><summary>Que faites-vous de ma photo ?</summary><p>Elle sert uniquement à l'analyse. Elle n'est pas publiée. Elle est hébergée temporairement chez Google (Firebase) le temps de nous parvenir, puis effacée ; nous l'effaçons de notre côté dès que l'analyse vous est envoyée.</p></details>
 <details><summary>Pourquoi demandez-vous mon courriel ?</summary><p>Une carte d'affaires contient des renseignements personnels : nous ne les affichons pas sur une page Web. Le résultat complet vous est donc envoyé par courriel.</p></details>
-<details><summary>Suis-je obligé d'acheter ?</summary><p>Non. L'analyse ne vous engage à rien. <mark>Gratuité de l'analyse : à confirmer par Christian.</mark></p></details>
+<details><summary>Suis-je obligé d'acheter ?</summary><p>Non. L'analyse est gratuite et ne vous engage à rien.</p></details>
 <details><summary>Quelle offre vais-je recevoir ?</summary><p>Un prix pour votre type de document, en trois quantités. Les montants sont ceux de notre grille de prix du jour et vous sont communiqués dans le courriel.</p></details>
 <details><summary>Puis-je me désabonner ?</summary><p>Oui, en tout temps, par le lien au bas de chaque courriel.</p></details>
 </section>
@@ -251,5 +271,115 @@ ul.regarde li{margin:6px 0}
   <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path fill="#fff" d="M256 0C114.6 0 0 106.6 0 238.1c0 74.9 37.2 141.7 95.4 185.4V512l87.3-47.9c23.3 6.5 48 10 73.3 10 141.4 0 256-106.6 256-238.1S397.4 0 256 0z"/><path fill="#0a1230" d="m282.1 321.3-65.2-69.6-127.2 69.6 139.9-148.5 66.8 69.6 125.6-69.6z"/></svg></span>
   <span class="p-txt"><span class="p-go" data-fr="Parlez-nous" data-en="Talk to us">Parlez-nous</span><span class="sr" data-fr="(ouvre Messenger dans un nouvel onglet)" data-en="(opens Messenger in a new tab)">(ouvre Messenger dans un nouvel onglet)</span></span>
 </a>
+<script>
+(function(){
+  var URL_DEPOT='https://firestore.googleapis.com/v1/projects/le-groupe-mca/databases/(default)/documents/scanCartes?key=AIzaSyD0HmS-DNkHkFYd8mFARBBstNxR8EfM9IY';
+  var form=document.getElementById('scan-form'), etat=document.getElementById('scan-etat');
+  var bouton=form.querySelector('button[type=submit]');
+  var MAX=6, photos=[], liste=document.getElementById('doc-liste'),
+      montre=document.getElementById('doc-choisi'), libelle=document.getElementById('doc-libelle');
+  function afficher(){
+    liste.innerHTML='';
+    photos.forEach(function(f,i){
+      var li=document.createElement('li'), img=document.createElement('img'),
+          nom=document.createElement('span'), x=document.createElement('button');
+      img.alt=''; img.src=URL.createObjectURL(f); img.onload=function(){URL.revokeObjectURL(img.src);};
+      nom.className='nom'; nom.textContent='Photo '+(i+1)+' — '+(f.name||'photo.jpg')+' · '+Math.max(1,Math.round(f.size/1024))+' Ko';
+      x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','Retirer la photo '+(i+1));
+      x.addEventListener('click',function(){photos.splice(i,1);afficher();});
+      li.appendChild(img); li.appendChild(nom); li.appendChild(x); liste.appendChild(li);
+    });
+    libelle.textContent=photos.length?'Ajouter une photo':'Prendre une photo';
+    montre.textContent=photos.length?('✅ '+photos.length+' photo'+(photos.length>1?'s':'')+' prête'+(photos.length>1?'s':'')+' à envoyer'+(photos.length>=MAX?' (maximum atteint)':'.')):"Aucune photo pour l'instant. Recto et verso : ajoutez les deux (6 au maximum).";
+  }
+  form.photo.addEventListener('change',function(){
+    var refus=0;
+    Array.prototype.forEach.call(form.photo.files,function(f){
+      if(!/^image\//.test(f.type||'')||photos.length>=MAX){refus++;return;}
+      photos.push(f);
+    });
+    form.photo.value='';
+    afficher();
+    if(refus) dire(refus+' fichier(s) non ajouté(s) : seulement des photos, 6 au maximum.',false); else dire('');
+  });
+  var ICO_FICHIER='<svg viewBox="0 0 22 28" aria-hidden="true"><path d="M2 1h12l6 6v19a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/><path d="M14 1v6h6"/></svg>';
+  function ouvrirEnvoi(){
+    var fond=document.createElement('div'); fond.className='merci-fond';
+    fond.setAttribute('role','dialog'); fond.setAttribute('aria-modal','true'); fond.setAttribute('aria-labelledby','merci-titre');
+    fond.innerHTML='<div class="merci-boite"><div class="trajet" aria-hidden="true">'+
+      '<span class="bout"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>'+
+      '<span class="ligne"></span><span class="fichier">'+ICO_FICHIER+'</span><span class="fichier">'+ICO_FICHIER+'</span><span class="fichier">'+ICO_FICHIER+'</span>'+
+      '<span class="bout"><img src="s/logo-chrome.png" alt=""></span></div>'+
+      '<h3 id="merci-titre">Envoi de votre carte au Groupe MCA…</h3>'+
+      '<p aria-live="polite">Gardez cette page ouverte quelques secondes.</p>'+
+      '<button type="button" hidden>Fermer</button></div>';
+    var boite=fond.querySelector('.merci-boite'), btn=fond.querySelector('button');
+    function fermer(){fond.classList.remove('vu');setTimeout(function(){fond.remove();},250);}
+    btn.addEventListener('click',fermer);
+    document.body.appendChild(fond);
+    requestAnimationFrame(function(){fond.classList.add('vu');});
+    return {
+      fini:function(){
+        boite.classList.add('fini');
+        fond.querySelector('h3').textContent='✅ Fichiers envoyés !';
+        fond.querySelector('p').textContent='Nous vous enverrons votre analyse par courriel.';
+        btn.hidden=false; btn.focus();
+        fond.addEventListener('click',function(e){if(e.target===fond)fermer();});
+      },
+      erreur:fermer
+    };
+  }
+  function dire(t,ok){etat.textContent=t;etat.style.color=ok===false?'#b00020':'';}
+  function lireFichier(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(f);});}
+  function reduire(dataUrl){return new Promise(function(res,rej){
+    var img=new Image();
+    img.onload=function(){
+      var cote=1600, q=0.82, out;
+      for(var essai=0;essai<6;essai++){
+        var s=Math.min(1,cote/Math.max(img.width,img.height)), c=document.createElement('canvas');
+        c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        out=c.toDataURL('image/jpeg',q);
+        if(out.length<=900000) return res(out);
+        cote=Math.round(cote*0.85); q=Math.max(0.6,q-0.05);
+      }
+      rej(new Error('trop lourde'));
+    };
+    img.onerror=function(){rej(new Error('illisible'));};
+    img.src=dataUrl;
+  });}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var courriel=(form.courriel.value||'').trim(), type=form.type.value;
+    if(!photos.length){dire('Ajoutez la photo de votre carte.',false);return;}
+    if(!type){dire('Choisissez le type de document.',false);return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)){dire('Vérifiez votre courriel.',false);return;}
+    var ts=new Date().toISOString(), n=photos.length;
+    bouton.disabled=true;
+    var carre=ouvrirEnvoi();
+    photos.reduce(function(chaine,f,i){
+      return chaine.then(function(){
+        dire('Envoi de la photo '+(i+1)+' sur '+n+'…');
+        return lireFichier(f).then(reduire).then(function(image){
+          return fetch(URL_DEPOT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{
+            courriel:{stringValue:courriel.slice(0,200)}, type:{stringValue:(type+(n>1?' · photo '+(i+1)+'/'+n:'')).slice(0,60)},
+            image:{stringValue:image}, mime:{stringValue:'image/jpeg'},
+            offres:{booleanValue:!!form.offres.checked}, statut:{stringValue:'nouveau'},
+            ts:{stringValue:ts}
+          }})});
+        }).then(function(r){ if(!r.ok) throw new Error('refus '+r.status); });
+      });
+    }, Promise.resolve()).then(function(){
+      form.reset(); photos=[]; afficher();
+      dire('Merci ! Nous relisons votre document et vous écrivons par courriel.');
+      carre.fini();
+      try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'scan/envoye',title:'Scan envoyé',event:true}); }catch(_){}
+    }).catch(function(){
+      carre.erreur();
+      dire("L'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à info@legroupemca.com.",false);
+    }).then(function(){bouton.disabled=false;});
+  });
+})();
+</script>
 </body>
 </html>

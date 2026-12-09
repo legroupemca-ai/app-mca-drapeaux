@@ -26,8 +26,12 @@
 .av-etape.ok i{background:var(--rg2);color:#fff}
 .av-livr{position:relative;max-width:calc(var(--large) - 48px);margin:0 24px;border-radius:28px;overflow:hidden;color:#fff;min-height:260px;display:flex;align-items:center}
 @media(min-width:1370px){.av-livr{margin:0 auto}}
-.av-livr .fond{position:absolute;inset:-30px;background:url(accueil/camion.webp) center/cover;filter:blur(9px)}
-.av-livr::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,28,.86),rgba(20,22,28,.62));z-index:1}
+.av-livr .fond{position:absolute;inset:0;background:url(accueil/camion.webp) 65% center/cover}
+.av-livr .fond::after{display:none}
+.av-livr{background:#16171b}
+.av-livr::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16171b 0%,#16171b 40%,rgba(22,23,27,0) 62%);z-index:1}
+@media(min-width:700px){.av-livr .fond{left:38%}}
+@media(max-width:699px){.av-livr{min-height:440px;align-items:flex-start}.av-livr .fond{top:36%}.av-livr::before{background:linear-gradient(180deg,#16171b 0%,#16171b 36%,rgba(22,23,27,0) 52%)}}
 .av-livr .tx{position:relative;z-index:2;padding:36px clamp(24px,4vw,56px);max-width:640px}
 .av-livr h2{font-family:var(--titre);font-variation-settings:normal;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;font-weight:800;letter-spacing:-.015em;color:#fff;text-transform:none}
 .av-livr p{margin-top:10px;font-size:17px;color:#fff}

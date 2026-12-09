@@ -616,6 +616,8 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
 </style>
 <script data-goatcounter="https://legroupemca.goatcounter.com/count" async src="s/count.js"></script><script src="s/clics.js" defer></script>
 <style>.avis-ligne{display:flex;justify-content:center;padding:8px 24px 28px}.avis-haut{justify-content:flex-start;padding:0 0 16px}.avis-pied{justify-content:flex-start;padding:18px 0 0}.avis-btn{display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:52px;padding:6px 24px;border-radius:100px;text-decoration:none;color:#fff;font-family:var(--f,inherit);font-weight:600;font-size:16px;border:2.5px solid transparent;background:linear-gradient(180deg,#14214e,#0a1230) padding-box,linear-gradient(115deg,#ffb400,#ffd34d 50%,#ff9a1f) border-box;box-shadow:0 4px 0 #a86a00,0 14px 26px -10px rgba(255,170,0,.5);transition:transform .18s,box-shadow .18s}.avg-b{color:#4285F4}.avg-r{color:#EA4335}.avg-j{color:#FBBC05}.avg-v{color:#34A853}.avis-btn:hover{transform:translateY(-2px)}.avis-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a00}.avis-btn:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}.avis-btn .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.avis-et{color:#ffc83d;letter-spacing:2px;font-size:19px;text-shadow:0 0 10px rgba(255,200,61,.55)}.avis-btn span:not(.sr){white-space:nowrap}.avis-haut{padding-bottom:20px}@media(max-width:420px){.avis-btn{gap:8px;padding:6px 14px;font-size:14.5px}.avis-et{letter-spacing:0;font-size:14px}}.racc{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;line-height:1.35}.racc a{display:block}.racc a{padding:8px 0}.plan{margin-top:10px}.plan>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px;border-radius:100px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#f3f2ef;font-weight:600;font-size:14.5px;line-height:1.2;font-family:inherit;-webkit-tap-highlight-color:transparent}.plan>summary::-webkit-details-marker{display:none}.plan>summary::marker{content:""}.plan>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}.plan[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}.plan>summary:hover{border-color:var(--rouge-lisible,#FF5A64)}.plan>summary:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}.plan .racc{grid-template-columns:1fr;gap:0;margin-top:8px}.plan .racc a{padding:12px 4px;min-height:44px;box-sizing:border-box;border-bottom:1px solid var(--ligne,rgba(255,255,255,.09))}@media(min-width:700px){.plan .racc{grid-template-columns:1fr 1fr;gap:0 24px}}</style>
+<link rel="stylesheet" href="s/entete-v2.css">
+<link rel="stylesheet" href="s/accueil-v2.css">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><picture><source type="image/webp" srcset="s/logo-chrome.webp"><img src="s/logo-chrome.png" alt="" width="120" height="145" fetchpriority="low"></picture></div>
@@ -623,9 +625,9 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
 
 <header>
   <div class="bar">
-    <picture><source type="image/webp" srcset="s/logo-chrome-barre.webp"><img class="ico" src="s/logo-chrome-barre.png" alt="Le Groupe MCA" width="33" height="40" fetchpriority="high"></picture>
-    <b class="chrome">Le Groupe MCA</b>
-    <nav>
+    <a class="marque" href="/"><picture><source type="image/webp" srcset="s/logo-chrome.webp"><img class="ico" src="s/logo-chrome.png" alt="Le Groupe MCA" width="43" height="52" fetchpriority="high"></picture>
+    <b class="chrome">Le Groupe MCA</b></a>
+    <nav id="menu-nav">
       <a href="#realisations" data-fr="Réalisations" data-en="Our work">Réalisations</a>
       <a href="#produits" data-fr="Produits" data-en="Products">Produits</a>
       <a href="#cartes" data-fr="Cartes" data-en="Cards">Cartes</a>
@@ -663,25 +665,35 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
       <a class="btn-app gard" href="app.html" aria-label="Ouvrir l'application MCA"><img loading="lazy" src="s/app-icon-192.png" alt="" width="28" height="28" fetchpriority="low">
         <span data-fr="Ouvrir l'APP" data-en="Open the APP">Ouvrir l'APP</span></a>
     </nav>
+    <a class="app-mob" href="app.html" aria-label="Ouvrir l'application MCA"><span data-fr="Ouvrir l'APP" data-en="Open the APP">Ouvrir l'APP</span></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu-nav" aria-label="Ouvrir le menu"><span></span></button>
   </div>
 </header>
 
 <main id="contenu">
-<div class="hero">
-  <div class="fond"><picture><source type="image/webp" srcset="s/gal/g11-fond.webp"><img src="s/gal/g11.jpg" alt="Beach flag publicitaire imprimé, installé devant une voiture — Le Groupe MCA, entreprise du Québec" width="1050" height="1400" fetchpriority="high" decoding="async"></picture></div>
+<div class="av">
+<div class="av-hero">
+  <div>
+    <div class="av-avis"><div class="avis-ligne avis-haut"><a class="avis-btn" href="https://g.page/r/CbyoenZC2dYoEBM/review" target="_blank" rel="noopener"><span class="avis-et" aria-hidden="true">★★★★★</span><span data-fr="Laissez-nous un avis &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt;" data-en="Leave us a &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt; review">Laissez-nous un avis <span class="avg-b">G</span><span class="avg-r">o</span><span class="avg-j">o</span><span class="avg-b">g</span><span class="avg-v">l</span><span class="avg-r">e</span></span><span class="sr" data-fr="(ouvre Google dans un nouvel onglet)" data-en="(opens Google in a new tab)">(ouvre Google dans un nouvel onglet)</span></a></div></div>
+    <span class="av-badge" data-fr="⚜ Fièrement québécois" data-en="⚜ Proudly from Quebec">⚜ Fièrement québécois</span>
+    <div class="av-preuve"><b>✓</b> <span data-fr="Plus de 600 drapeaux livrés" data-en="Over 600 flags delivered">Plus de 600 drapeaux livrés</span></div>
+    <h1 class="av-h1" data-fr="Votre marque, <em>vue de loin</em>, livrée chez vous." data-en="Your brand, <em>seen from afar</em>, delivered to your door.">Votre marque, <em>vue de loin</em>, livrée chez vous.</h1>
+    <p class="av-sous" data-fr="Drapeaux publicitaires, cartes d&#x27;affaires et imprimés de toutes sortes, pour les commerces du Québec et de l&#x27;Ontario. Épreuve vérifiée avant l&#x27;impression." data-en="Advertising flags, business cards and all kinds of printing, for businesses in Quebec and Ontario. Proof checked before printing.">Drapeaux publicitaires, cartes d'affaires et imprimés de toutes sortes, pour les commerces du Québec et de l'Ontario. Épreuve vérifiée avant l'impression.</p>
+    <div class="av-btns"><a class="av-btn r" href="#soumission"><span data-fr="Demander une soumission" data-en="Request a quote">Demander une soumission</span> <span class="av-fl" aria-hidden="true">↗</span></a><a class="av-btn b" href="scannez-votre-carte.html" data-fr="Scannez votre carte" data-en="Scan your card">Scannez votre carte</a></div>
+    <div class="av-pts"><span data-fr="Soumission gratuite" data-en="Free quote">Soumission gratuite</span><span data-fr="Épreuve avant impression" data-en="Proof before printing">Épreuve avant impression</span><span data-fr="Drapeaux" data-en="Flags">Drapeaux</span><span data-fr="Cartes d&#x27;affaires" data-en="Business cards">Cartes d'affaires</span><span data-fr="Flyers et dépliants" data-en="Flyers and brochures">Flyers et dépliants</span><span data-fr="Livraison au Canada" data-en="Delivery across Canada">Livraison au Canada</span></div>
+  </div>
+  <div class="av-vis">
+    <div class="av-ph" role="img" aria-label="Drapeau publicitaire installé" style="left:150px;top:0;width:250px;height:340px;background-image:url(s/accueil/hero3.webp)"></div>
+    <div class="av-ph" role="img" aria-label="Drapeau publicitaire en situation" style="right:0;top:40px;width:280px;height:250px;background-image:url(s/accueil/hero2.webp)"></div>
+    <div class="av-ph" role="img" aria-label="Beach flag imprimé" style="right:30px;top:290px;width:230px;height:250px;background-image:url(s/accueil/hero1.webp)"></div>
+    <div class="av-carte"><small data-fr="Votre demande" data-en="Your request">Votre demande</small><h4 data-fr="Drapeau beach flag · 2 côtés" data-en="Beach flag · 2 sides">Drapeau beach flag · 2 côtés</h4>
+      <div class="av-etape ok"><i>✓</i><span data-fr="Choisir le format et la découpe" data-en="Choose the size and cut">Choisir le format et la découpe</span></div><div class="av-etape"><i>2</i><span data-fr="Vérifier votre épreuve" data-en="Check your proof">Vérifier votre épreuve</span></div><div class="av-etape"><i>3</i><span data-fr="Livraison chez vous" data-en="Delivered to you">Livraison chez vous</span></div></div>
+  </div>
+</div>
 
-  <div class="hero-in">
-    <div>
-      <div class="avis-ligne avis-haut"><a class="avis-btn" href="https://g.page/r/CbyoenZC2dYoEBM/review" target="_blank" rel="noopener"><span class="avis-et" aria-hidden="true">★★★★★</span><span data-fr="Laissez-nous un avis &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt;" data-en="Leave us a &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt; review">Laissez-nous un avis <span class="avg-b">G</span><span class="avg-r">o</span><span class="avg-j">o</span><span class="avg-b">g</span><span class="avg-v">l</span><span class="avg-r">e</span></span><span class="sr" data-fr="(ouvre Google dans un nouvel onglet)" data-en="(opens Google in a new tab)">(ouvre Google dans un nouvel onglet)</span></a></div>
-      <a class="badge badge-lien" href="scannez-votre-carte.html" data-fr="Scannez votre carte gratuitement →" data-en="Scan your card for free →">Scannez votre carte gratuitement →</a>
-      <h1 data-fr="&lt;span class=&quot;h1-mot&quot;&gt;&lt;img class=&quot;mca-tete&quot; src=&quot;s/mca/le-groupe-mca.webp&quot; alt=&quot;Le Groupe MCA&quot; width=&quot;1400&quot; height=&quot;159&quot; decoding=&quot;async&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mca-l&quot;&gt;&lt;span class=&quot;mca-v&quot;&gt;votre&lt;/span&gt;&lt;img class=&quot;mca-i&quot; src=&quot;s/mca/lettre-m.webp&quot; alt=&quot;M&quot; width=&quot;80&quot; height=&quot;100&quot; decoding=&quot;async&quot;&gt;&lt;span class=&quot;mca-r&quot;&gt;arque&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;mca-l&quot;&gt;&lt;span class=&quot;mca-v&quot;&gt;votre&lt;/span&gt;&lt;img class=&quot;mca-i&quot; src=&quot;s/mca/lettre-c.webp&quot; alt=&quot;C&quot; width=&quot;80&quot; height=&quot;100&quot; decoding=&quot;async&quot;&gt;&lt;span class=&quot;mca-r&quot;&gt;réation&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;mca-l&quot;&gt;&lt;span class=&quot;mca-v&quot;&gt;vos&lt;/span&gt;&lt;img class=&quot;mca-i&quot; src=&quot;s/mca/lettre-a.webp&quot; alt=&quot;A&quot; width=&quot;80&quot; height=&quot;100&quot; decoding=&quot;async&quot;&gt;&lt;span class=&quot;mca-r&quot;&gt;ffichages&lt;/span&gt;&lt;/span&gt;"
-          data-en="&lt;span class=&quot;h1-mot&quot;&gt;&lt;img class=&quot;mca-tete&quot; src=&quot;s/mca/le-groupe-mca.webp&quot; alt=&quot;Le Groupe MCA&quot; width=&quot;1400&quot; height=&quot;159&quot; decoding=&quot;async&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mca-l&quot;&gt;&lt;span class=&quot;mca-v&quot;&gt;your&lt;/span&gt;&lt;img class=&quot;mca-i&quot; src=&quot;s/mca/lettre-m.webp&quot; alt=&quot;M&quot; width=&quot;80&quot; height=&quot;100&quot; decoding=&quot;async&quot;&gt;&lt;span class=&quot;mca-r&quot;&gt;arketing&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;mca-l&quot;&gt;&lt;span class=&quot;mca-v&quot;&gt;your&lt;/span&gt;&lt;img class=&quot;mca-i&quot; src=&quot;s/mca/lettre-c.webp&quot; alt=&quot;C&quot; width=&quot;80&quot; height=&quot;100&quot; decoding=&quot;async&quot;&gt;&lt;span class=&quot;mca-r&quot;&gt;reation&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;mca-l&quot;&gt;&lt;span class=&quot;mca-v&quot;&gt;your&lt;/span&gt;&lt;img class=&quot;mca-i&quot; src=&quot;s/mca/lettre-a.webp&quot; alt=&quot;A&quot; width=&quot;80&quot; height=&quot;100&quot; decoding=&quot;async&quot;&gt;&lt;span class=&quot;mca-r&quot;&gt;dvertising&lt;/span&gt;&lt;/span&gt;"><span class="h1-mot"><img class="mca-tete" src="s/mca/le-groupe-mca.webp" alt="Le Groupe MCA" width="1400" height="159" decoding="async"></span><span class="mca-l"><span class="mca-v">votre</span><img class="mca-i" src="s/mca/lettre-m.webp" alt="M" width="80" height="100" decoding="async"><span class="mca-r">arque</span></span><span class="mca-l"><span class="mca-v">votre</span><img class="mca-i" src="s/mca/lettre-c.webp" alt="C" width="80" height="100" decoding="async"><span class="mca-r">réation</span></span><span class="mca-l"><span class="mca-v">vos</span><img class="mca-i" src="s/mca/lettre-a.webp" alt="A" width="80" height="100" decoding="async"><span class="mca-r">ffichages</span></span></h1>
-      <p class="h1-sous" data-fr="Drapeaux publicitaires, cartes d&#x27;affaires et imprimés de toutes sortes, pour les commerces du Québec et de l&#x27;Ontario." data-en="Advertising flags, business cards and all kinds of printing, for businesses in Quebec and Ontario.">Drapeaux publicitaires, cartes d'affaires et imprimés de toutes sortes, pour les commerces du Québec et de l'Ontario.</p>
-      <div>
-        <a class="cta" href="#soumission" data-fr="Obtenir mon prix" data-en="Get my price">Obtenir mon prix</a>
-        <a class="cta ghost" href="#realisations" data-fr="Voir 19 installations" data-en="See 19 installs">Voir 19 installations</a>
-      </div>
-      <div class="qr-bloc">
+<div class="av-livr"><div class="fond" aria-hidden="true"></div><div class="tx"><h2 data-fr="Livraison partout au Canada" data-en="Delivery across Canada">Livraison partout au Canada</h2><p data-fr="Du Québec à l&#x27;Ontario, votre commande arrive à votre porte." data-en="From Quebec to Ontario, your order arrives at your door.">Du Québec à l'Ontario, votre commande arrive à votre porte.</p></div>
+<svg viewBox="0 0 430 190" aria-hidden="true"><rect x="6" y="20" width="270" height="124" rx="10" fill="#fff"/><rect x="6" y="104" width="270" height="12" fill="#CD0C18"/><text x="26" y="78" font-family="Inter,Arial" font-weight="800" font-size="23" fill="#14161c">LE GROUPE <tspan fill="#CD0C18">MCA</tspan></text><path d="M282 54h74c12 0 20 6 26 16l22 34c4 6 6 10 6 18v22H282z" fill="#fff"/><path d="M300 66h52c6 0 10 2 13 7l14 24h-79z" fill="#9db7d9"/><rect x="282" y="132" width="146" height="12" fill="#CD0C18"/><circle cx="76" cy="152" r="24" fill="#14161c"/><circle cx="76" cy="152" r="10" fill="#cfd3da"/><circle cx="360" cy="152" r="24" fill="#14161c"/><circle cx="360" cy="152" r="10" fill="#cfd3da"/></svg></div>
+
+<section class="av-qr"><div class="qr-bloc">
         <div class="qr-tete">
           <img src="s/hero/qr-mca.webp" alt="Code QR du Groupe MCA" width="360" height="360" loading="lazy" decoding="async">
           <span data-fr="Faites fabriquer votre <b>code QR personnalisé</b>" data-en="Have your <b>custom QR code</b> made">Faites fabriquer votre <b>code QR personnalisé</b></span>
@@ -692,10 +704,9 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
           <li data-fr="Votre logo au centre, si vous le voulez." data-en="Your logo in the center, if you wish.">Votre logo au centre, si vous le voulez.</li>
         </ul>
         <a class="cta" href="#soumission" data-fr="Demander mon code QR" data-en="Request my QR code">Demander mon code QR</a>
-      </div>
-    </div>
-
-        <div class="tuiles">
+      </div></section>
+<section class="av-essai"><h2 data-fr="Essayez votre logo sur un drapeau" data-en="Try your logo on a flag">Essayez votre logo sur un drapeau</h2>
+<div class="tuiles">
       <a class="tuile t-drap" href="#produits" id="tuile-drap">
         <span class="affiche" aria-hidden="true"><img src="s/hero/drapeau-affiche.webp" alt="" width="170" height="550" loading="lazy"></span>
         <span class="scene-place" id="scene-place-tuile">
@@ -716,8 +727,7 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
         <img src="s/hero/carte-postale.webp" alt="Cartes postales publicitaires imprimées — Le Groupe MCA, entreprise du Québec" width="800" height="684" loading="lazy" fetchpriority="low" decoding="async">
         <span class="etiq" data-fr="Cartes postales" data-en="Postcards">Cartes postales</span>
       </a>
-    </div>
-  </div>
+    </div></section>
 </div>
 
 <section id="pourquoi">
@@ -1936,5 +1946,6 @@ devis.addEventListener('submit', e => {
   });
 })();
 </script>
+<script src="s/entete-v2.js" defer></script>
 </body>
 </html>

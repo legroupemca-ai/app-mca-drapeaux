@@ -113,12 +113,13 @@ footer{background:#0a0a0b;color:#f3f2ef}
 <style>.avis-ligne{display:flex;justify-content:center;padding:8px 24px 28px}.avis-haut{justify-content:flex-start;padding:0 0 16px}.avis-pied{justify-content:flex-start;padding:18px 0 0}.avis-btn{display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:52px;padding:6px 24px;border-radius:100px;text-decoration:none;color:#fff;font-family:var(--f,inherit);font-weight:600;font-size:16px;border:2.5px solid transparent;background:linear-gradient(180deg,#14214e,#0a1230) padding-box,linear-gradient(115deg,#ffb400,#ffd34d 50%,#ff9a1f) border-box;box-shadow:0 4px 0 #a86a00,0 14px 26px -10px rgba(255,170,0,.5);transition:transform .18s,box-shadow .18s}.avg-b{color:#4285F4}.avg-r{color:#EA4335}.avg-j{color:#FBBC05}.avg-v{color:#34A853}.avis-btn:hover{transform:translateY(-2px)}.avis-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a00}.avis-btn:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}.avis-btn .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.avis-et{color:#ffc83d;letter-spacing:2px;font-size:19px;text-shadow:0 0 10px rgba(255,200,61,.55)}.avis-btn span:not(.sr){white-space:nowrap}.avis-haut{padding-bottom:20px}@media(max-width:420px){.avis-btn{gap:8px;padding:6px 14px;font-size:14.5px}.avis-et{letter-spacing:0;font-size:14px}}.racc{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;line-height:1.35}.racc a{display:block}.racc a{padding:8px 0}.plan{margin-top:10px}.plan>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px;border-radius:100px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#f3f2ef;font-weight:600;font-size:14.5px;line-height:1.2;font-family:inherit;-webkit-tap-highlight-color:transparent}.plan>summary::-webkit-details-marker{display:none}.plan>summary::marker{content:""}.plan>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}.plan[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}.plan>summary:hover{border-color:var(--rouge-lisible,#FF5A64)}.plan>summary:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}.plan .racc{grid-template-columns:1fr;gap:0;margin-top:8px}.plan .racc a{padding:12px 4px;min-height:44px;box-sizing:border-box;border-bottom:1px solid var(--ligne,rgba(255,255,255,.09))}@media(min-width:700px){.plan .racc{grid-template-columns:1fr 1fr;gap:0 24px}}</style>
 <style>h2[id]{scroll-margin-top:84px}.villes{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;max-width:46em}.villes li{border:1px solid var(--ligne-2);border-radius:100px;padding:3px 14px;font-size:15px;color:var(--gris)}.filles{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0 0;max-width:var(--large)}.filles li{border:1px solid var(--ligne);border-radius:16px;padding:16px 18px}.filles a{font-weight:700;color:var(--blanc)}.filles p{margin:6px 0 0;font-size:15px}.apv{font-size:14px;color:var(--gris);border-left:3px solid var(--rouge);padding-left:12px}</style>
 <style>.exs{display:grid;gap:28px;margin:16px 0 8px;max-width:var(--large,1100px)}.ex{margin:0}.ex .tri{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.ex figure{margin:0;text-align:center}.ex img{display:block;height:360px;width:auto;max-width:100%;border-radius:12px;border:1px solid var(--ligne)}.ex figure figcaption{font-size:13px;color:var(--gris);margin-top:6px}.ex>p{margin:10px 0 0;font-size:15px;color:var(--gris)}@media(max-width:600px){.ex img{height:260px}}</style>
+<link rel="stylesheet" href="s/entete-v2.css">
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="marque" href="/"><img class="ico" src="s/logo-chrome-barre.png" alt="Le Groupe MCA" width="33" height="40"><b>Le Groupe MCA</b></a>
-    <nav>
+    <a class="marque" href="/"><img class="ico" src="s/logo-chrome.png" alt="Le Groupe MCA" width="43" height="52"><b>Le Groupe MCA</b></a>
+    <nav id="menu-nav">
       <a href="/">Accueil</a>
       <a href="drapeau-publicitaire.html">Drapeaux</a>
       <a href="beach-flag.html">Beach flag</a>
@@ -128,6 +129,7 @@ footer{background:#0a0a0b;color:#f3f2ef}
       <a href="cartes-postales.html">Cartes postales</a>
       <a class="btn-app" href="app.html" aria-label="Ouvrir l'application MCA">Ouvrir l'APP</a>
     </nav>
+    <a class="app-mob" href="app.html" aria-label="Ouvrir l'application MCA">Ouvrir l'APP</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu-nav" aria-label="Ouvrir le menu"><span></span></button>
   </div>
 </header>
 <main id="contenu">
@@ -185,5 +187,6 @@ footer{background:#0a0a0b;color:#f3f2ef}
   <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path fill="#fff" d="M256 0C114.6 0 0 106.6 0 238.1c0 74.9 37.2 141.7 95.4 185.4V512l87.3-47.9c23.3 6.5 48 10 73.3 10 141.4 0 256-106.6 256-238.1S397.4 0 256 0z"/><path fill="#0a1230" d="m282.1 321.3-65.2-69.6-127.2 69.6 139.9-148.5 66.8 69.6 125.6-69.6z"/></svg></span>
   <span class="p-txt"><span class="p-go" data-fr="Parlez-nous" data-en="Talk to us">Parlez-nous</span><span class="sr" data-fr="(ouvre Messenger dans un nouvel onglet)" data-en="(opens Messenger in a new tab)">(ouvre Messenger dans un nouvel onglet)</span></span>
 </a>
+<script src="s/entete-v2.js" defer></script>
 </body>
 </html>

@@ -10,6 +10,9 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
 <title data-fait="idx_titre">Le Groupe MCA | Marque, Création, Affichage — drapeaux et imprimés</title>
 <meta name="description" data-fait="idx_desc" content="Votre Marque, votre Création, vos Affichages : drapeau personnalisé et drapeaux publicitaires, cartes d&#x27;affaires et imprimés, livrés au Québec et en Ontario.">
 <link rel="canonical" href="https://legroupemca.com/">
+<link rel="alternate" hreflang="fr-CA" href="https://legroupemca.com/">
+<link rel="alternate" hreflang="en-CA" href="https://legroupemca.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://legroupemca.com/">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="s/logo-chrome-barre.png">
 <link rel="apple-touch-icon" href="s/app-icon.png">
@@ -1051,15 +1054,15 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
           <option value="Autre" data-fr="Autre projet" data-en="Other project">Autre projet</option>
         </select></div>
       <div class="si-drapeau"><label for="f-type" data-fr="Type" data-en="Type">Type</label>
-        <select name="Type" id="f-type"><option>Beach</option><option>Rectangulaire</option></select></div>
+        <select name="Type" id="f-type"><option value="Beach" data-fr="Beach" data-en="Beach">Beach</option><option value="Rectangulaire" data-fr="Rectangulaire" data-en="Rectangular">Rectangulaire</option></select></div>
       <div class="si-drapeau"><label for="f-grandeur" data-fr="Grandeur" data-en="Size">Grandeur</label>
-        <select name="Grandeur" id="f-grandeur" data-fait="form_grandeur"><option>1 m</option><option>2,5 m</option><option>3,5 m</option><option selected>4,5 m</option><option>5,5 m</option></select></div>
+        <select name="Grandeur" id="f-grandeur" data-fait="form_grandeur"><option value="1 m" data-fr="1 m" data-en="1 m">1 m</option><option value="2,5 m" data-fr="2,5 m" data-en="2.5 m">2,5 m</option><option value="3,5 m" data-fr="3,5 m" data-en="3.5 m">3,5 m</option><option selected value="4,5 m" data-fr="4,5 m" data-en="4.5 m">4,5 m</option><option value="5,5 m" data-fr="5,5 m" data-en="5.5 m">5,5 m</option></select></div>
       <div class="si-drapeau"><label for="f-impression" data-fr="Impression" data-en="Printing">Impression</label>
-        <select name="Impression" id="f-impression"><option>1 côté</option><option>2 côtés</option></select></div>
+        <select name="Impression" id="f-impression"><option value="1 côté" data-fr="1 côté" data-en="1 side">1 côté</option><option value="2 côtés" data-fr="2 côtés" data-en="2 sides">2 côtés</option></select></div>
       <div class="si-drapeau"><label for="f-decoupe" data-fr="Découpe" data-en="Cut">Découpe</label>
-        <select name="Découpe" id="f-decoupe" data-fait="form_decoupe"><option>Concave</option><option>Convexe</option><option>Flamme</option><option>Droite</option></select></div>
+        <select name="Découpe" id="f-decoupe" data-fait="form_decoupe"><option value="Concave" data-fr="Concave" data-en="Concave">Concave</option><option value="Convexe" data-fr="Convexe" data-en="Convex">Convexe</option><option value="Flamme" data-fr="Flamme" data-en="Flame">Flamme</option><option value="Droite" data-fr="Droite" data-en="Straight">Droite</option></select></div>
       <div class="si-drapeau"><label for="f-base" data-fr="Base" data-en="Base">Base</label>
-        <select name="Base" id="f-base"><option>Piquet à pelouse</option><option>Croix</option><option>Plaque</option><option>Base voiture</option><option>45°</option><option>90°</option><option>Aucune</option></select></div>
+        <select name="Base" id="f-base"><option value="Piquet à pelouse" data-fr="Piquet à pelouse" data-en="Lawn spike">Piquet à pelouse</option><option value="Croix" data-fr="Croix" data-en="Cross">Croix</option><option value="Plaque" data-fr="Plaque" data-en="Plate">Plaque</option><option value="Base voiture" data-fr="Base voiture" data-en="Car base">Base voiture</option><option value="45°" data-fr="45°" data-en="45°">45°</option><option value="90°" data-fr="90°" data-en="90°">90°</option><option value="Aucune" data-fr="Aucune" data-en="None">Aucune</option></select></div>
       <div><label for="f-quantite" data-fr="Quantité" data-en="Quantity">Quantité</label><input type="number" name="Quantité" id="f-quantite" min="1" value="1"></div>
       <div><label for="f-nom" data-fr="Nom" data-en="Name">Nom</label><input name="Nom" id="f-nom" autocomplete="name" required></div>
       <div><label for="f-entreprise" data-fr="Entreprise (facultatif)" data-en="Company (optional)">Entreprise (facultatif)</label><input name="Entreprise" id="f-entreprise" autocomplete="organization"></div>
@@ -1115,7 +1118,7 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
     <div><h3 class="h-pied">Contact</h3>
       <p><a href="tel:+15149166162">514 916-6162</a><br><a href="mailto:info@legroupemca.com">info@legroupemca.com</a><br>
          <a href="https://www.facebook.com/MCAdrapeau/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/legroupemca/" target="_blank" rel="noopener">Instagram</a></p><details class="plan heures"><summary data-fr="Heures d'ouverture" data-en="Opening hours">Heures d'ouverture</summary><p data-fait="heures" data-fr="Lundi au dimanche : 7 h à 21 h&lt;br&gt;Messenger et l&#x27;app : en tout temps&lt;br&gt;Réponse en moins de 24 h" data-en="Monday to Sunday: 7 am to 9 pm&lt;br&gt;Messenger and the app: anytime&lt;br&gt;Reply within 24 hours" style="margin-top:6px">Lundi au dimanche : 7 h à 21 h<br>Messenger et l'app : en tout temps<br>Réponse en moins de 24 h</p></details></div>
-    <div><h3 class="h-pied" data-fr="Raccourcis" data-en="Links">Raccourcis</h3><div class="racc"><a href="/">Accueil</a><a href="drapeau-publicitaire.html" data-fr="Drapeaux publicitaires" data-en="Advertising flags">Drapeaux publicitaires</a><a href="beach-flag.html">Beach flag</a><a href="cartes-d-affaires.html" data-fr="Cartes d'affaires" data-en="Business cards">Cartes d'affaires</a><a href="flyers.html">Flyers</a></div><details class="plan"><summary data-fr="Plan du site" data-en="Site map">Plan du site</summary><div class="racc"><a href="/">Accueil</a><a href="#realisations" data-fr="Réalisations" data-en="Our work">Réalisations</a><a href="drapeau-publicitaire.html" data-fr="Drapeaux publicitaires" data-en="Advertising flags">Drapeaux publicitaires</a><a href="beach-flag.html">Beach flag</a><a href="cartes-d-affaires.html" data-fr="Cartes d'affaires" data-en="Business cards">Cartes d'affaires</a><a href="flyers.html">Flyers</a><a href="accroche-portes.html" data-fr="Accroche-portes" data-en="Door hangers">Accroche-portes</a><a href="cartes-postales.html" data-fr="Cartes postales" data-en="Postcards">Cartes postales</a><a href="scannez-votre-carte.html" data-fr="Scannez votre carte" data-en="Scan your card">Scannez votre carte</a><a href="beach-flag-tailles.html">Beach flag : les tailles</a><a href="beach-flag-decoupes.html">Beach flag : les découpes</a><a href="drapeau-rectangulaire.html">Drapeau rectangulaire</a><a href="badges-cordons-porte-cles.html">Badges, cordons et porte-clés</a><a href="fanions.html">Fanions</a><a href="fabrication.html">Fabrication</a><a href="drapeaux-imprimes-chateauguay.html">Châteauguay</a><a href="drapeaux-imprimes-rive-sud.html">Rive-Sud</a><a href="drapeaux-imprimes-monteregie.html">Montérégie</a><a href="drapeaux-imprimes-quebec.html">Partout au Québec</a><a href="drapeaux-imprimes-montreal.html">Montréal</a><a href="drapeaux-imprimes-laval.html">Laval</a><a href="drapeaux-imprimes-lanaudiere.html">Lanaudière</a><a href="drapeaux-imprimes-laurentides.html">Laurentides</a><a href="drapeaux-imprimes-outaouais.html">Outaouais</a><a href="drapeaux-imprimes-capitale-nationale.html">Capitale-Nationale</a><a href="drapeaux-imprimes-estrie.html">Estrie</a><a href="drapeaux-imprimes-gaspesie.html">Gaspésie</a><a href="drapeaux-imprimes-saguenay-lac-saint-jean.html">Saguenay–Lac-Saint-Jean</a><a href="drapeaux-imprimes-chaudiere-appalaches.html">Chaudière-Appalaches</a><a href="drapeaux-imprimes-mauricie.html">Mauricie</a><a href="drapeaux-courtiers-immobiliers.html">Courtiers immobiliers</a><a href="#app" data-fr="L'application" data-en="The app">L'application</a><a href="#soumission" data-fr="Soumission" data-en="Quote">Soumission</a><a href="#payer" data-fr="Payer ma facture" data-en="Pay my invoice">Payer ma facture</a><a href="confidentialite.html" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</a><a href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Conditions de vente</a></div></details></div>
+    <div><h3 class="h-pied" data-fr="Raccourcis" data-en="Links">Raccourcis</h3><div class="racc"><a href="/" data-fr="Accueil" data-en="Home">Accueil</a><a href="drapeau-publicitaire.html" data-fr="Drapeaux publicitaires" data-en="Advertising flags">Drapeaux publicitaires</a><a href="beach-flag.html">Beach flag</a><a href="cartes-d-affaires.html" data-fr="Cartes d'affaires" data-en="Business cards">Cartes d'affaires</a><a href="flyers.html">Flyers</a></div><details class="plan"><summary data-fr="Plan du site" data-en="Site map">Plan du site</summary><div class="racc"><a href="/" data-fr="Accueil" data-en="Home">Accueil</a><a href="#realisations" data-fr="Réalisations" data-en="Our work">Réalisations</a><a href="drapeau-publicitaire.html" data-fr="Drapeaux publicitaires" data-en="Advertising flags">Drapeaux publicitaires</a><a href="beach-flag.html">Beach flag</a><a href="cartes-d-affaires.html" data-fr="Cartes d'affaires" data-en="Business cards">Cartes d'affaires</a><a href="flyers.html">Flyers</a><a href="accroche-portes.html" data-fr="Accroche-portes" data-en="Door hangers">Accroche-portes</a><a href="cartes-postales.html" data-fr="Cartes postales" data-en="Postcards">Cartes postales</a><a href="scannez-votre-carte.html" data-fr="Scannez votre carte" data-en="Scan your card">Scannez votre carte</a><a href="beach-flag-tailles.html" data-fr="Beach flag : les tailles" data-en="Beach flag: sizes">Beach flag : les tailles</a><a href="beach-flag-decoupes.html" data-fr="Beach flag : les découpes" data-en="Beach flag: shapes">Beach flag : les découpes</a><a href="drapeau-rectangulaire.html" data-fr="Drapeau rectangulaire" data-en="Rectangular flag">Drapeau rectangulaire</a><a href="badges-cordons-porte-cles.html" data-fr="Badges, cordons et porte-clés" data-en="Badges, lanyards and key chains">Badges, cordons et porte-clés</a><a href="fanions.html" data-fr="Fanions" data-en="Pennants">Fanions</a><a href="fabrication.html" data-fr="Fabrication" data-en="How it's made">Fabrication</a><a href="drapeaux-imprimes-chateauguay.html">Châteauguay</a><a href="drapeaux-imprimes-rive-sud.html" data-fr="Rive-Sud" data-en="South Shore">Rive-Sud</a><a href="drapeaux-imprimes-monteregie.html">Montérégie</a><a href="drapeaux-imprimes-quebec.html" data-fr="Partout au Québec" data-en="Everywhere in Québec">Partout au Québec</a><a href="drapeaux-imprimes-montreal.html">Montréal</a><a href="drapeaux-imprimes-laval.html">Laval</a><a href="drapeaux-imprimes-lanaudiere.html">Lanaudière</a><a href="drapeaux-imprimes-laurentides.html">Laurentides</a><a href="drapeaux-imprimes-outaouais.html">Outaouais</a><a href="drapeaux-imprimes-capitale-nationale.html">Capitale-Nationale</a><a href="drapeaux-imprimes-estrie.html">Estrie</a><a href="drapeaux-imprimes-gaspesie.html">Gaspésie</a><a href="drapeaux-imprimes-saguenay-lac-saint-jean.html">Saguenay–Lac-Saint-Jean</a><a href="drapeaux-imprimes-chaudiere-appalaches.html">Chaudière-Appalaches</a><a href="drapeaux-imprimes-mauricie.html">Mauricie</a><a href="drapeaux-courtiers-immobiliers.html" data-fr="Courtiers immobiliers" data-en="Real estate brokers">Courtiers immobiliers</a><a href="#app" data-fr="L'application" data-en="The app">L'application</a><a href="#soumission" data-fr="Soumission" data-en="Quote">Soumission</a><a href="#payer" data-fr="Payer ma facture" data-en="Pay my invoice">Payer ma facture</a><a href="confidentialite.html" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</a><a href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Conditions de vente</a></div></details></div>
   </div>
   <div class="fin">© 2026 Le Groupe MCA</div>
 </footer>
@@ -1850,10 +1853,75 @@ addEventListener('scroll', () => {
 })();
 
 const bt = document.getElementById('lang');
+// Descriptions d'images et libellés (alt, aria-label, title) : leur version anglaise.
+const ATTR_EN = {
+  "Le Groupe MCA sur Facebook": "Le Groupe MCA on Facebook",
+  "Le Groupe MCA sur Instagram": "Le Groupe MCA on Instagram",
+  "Payer ma facture par carte": "Pay my invoice by card",
+  "Voir la promo du moment sur notre page Facebook": "See the current promo on our Facebook page",
+  "Ouvrir le menu": "Open the menu",
+  "Drapeau publicitaire en situation": "Advertising flag in use",
+  "Drapeau publicitaire installé": "Advertising flag installed",
+  "Beach flag imprimé": "Printed beach flag",
+  "Code QR du Groupe MCA": "Le Groupe MCA QR code",
+  "Drapeau MCA animé — déposez votre logo pour le voir dessus": "Animated MCA flag — drop your logo to see it on the flag",
+  "Cartes d'affaires imprimées pour entreprises — Le Groupe MCA, entreprise du Québec": "Printed business cards for businesses — Le Groupe MCA, a Québec business",
+  "Cartes postales publicitaires imprimées — Le Groupe MCA, entreprise du Québec": "Printed advertising postcards — Le Groupe MCA, a Québec business",
+  "Beach flags Ouvert à l'année plantés au bord de la route": "“Ouvert à l'année” beach flags planted by the roadside",
+  "Drapeau rectangulaire vertical d'un salon de coiffure": "Vertical rectangular flag for a hair salon",
+  "Base piquet à pelouse pour drapeau publicitaire": "Lawn spike base for an advertising flag",
+  "Base en croix pour drapeau publicitaire": "Cross base for an advertising flag",
+  "Base à plaque pour drapeau publicitaire": "Plate base for an advertising flag",
+  "Base voiture pour drapeau publicitaire": "Car base for an advertising flag",
+  "Base à 45° pour drapeau publicitaire": "45° base for an advertising flag",
+  "Base à 90° pour drapeau publicitaire": "90° base for an advertising flag",
+  "Bingo Sherbrooke — derrière": "Bingo Sherbrooke — back",
+  "Beach flag, découpe concave du bas": "Beach flag, concave bottom cut",
+  "Beach flag, découpe convexe du bas": "Beach flag, convex bottom cut",
+  "Beach flag, découpe flamme du bas": "Beach flag, flame bottom cut",
+  "Beach flag, découpe droite du bas": "Beach flag, straight bottom cut",
+  "Couleur du drapeau": "Flag colour",
+  "Force du vent": "Wind strength",
+  "Visa et Mastercard acceptées": "Visa and Mastercard accepted",
+  "Écrivez-nous sur Messenger": "Write to us on Messenger",
+  "Fermer la galerie": "Close the gallery",
+  "Précédente": "Previous",
+  "Suivante": "Next",
+  "Fermer": "Close",
+  "Photo agrandie": "Enlarged photo",
+  "Galerie": "Gallery",
+  "Ouvrir l'application MCA": "Open the MCA app",
+  "Type d'impression": "Print type",
+  "Bingo Sherbrooke — devant": "Bingo Sherbrooke — front",
+  "Carte professionnelle Le Groupe MCA — recto": "Le Groupe MCA business card — front",
+  "Carte professionnelle Le Groupe MCA — verso": "Le Groupe MCA business card — back",
+  "Application MCA Drapeaux": "MCA Flags app"
+};
+function traduireAttributs(){
+  document.querySelectorAll('[alt],[aria-label],[title]').forEach(el => ['alt','aria-label','title'].forEach(a => {
+    if (!el.hasAttribute(a) || (a === 'aria-label' && el.hasAttribute('data-fr-label'))) return;
+    const cle = 'fr' + a.replace('-', '');
+    const fr = el.dataset[cle] || el.getAttribute(a);
+    if (!(fr in ATTR_EN)) return;
+    el.dataset[cle] = fr;
+    el.setAttribute(a, LANG === 'en' ? ATTR_EN[fr] : fr);
+  }));
+}
 bt.addEventListener('click', () => {
   LANG = LANG === 'fr' ? 'en' : 'fr';
   bt.textContent = LANG === 'fr' ? 'EN' : 'FR';
   document.documentElement.lang = LANG;
+  traduireAttributs();
+  // Liens vers les pages : la version /en/ quand l'accueil est en anglais (l'app reste unique).
+  document.querySelectorAll('a[href]').forEach(a => {
+    const fr = a.dataset.hrefFr || a.getAttribute('href');
+    if (!/^[a-z0-9-]+\.html(#.*)?$/.test(fr) || fr.startsWith('app.html')) return;
+    a.dataset.hrefFr = fr;
+    a.setAttribute('href', LANG === 'en' ? 'en/' + fr : fr);
+  });
+  if (!document.body.dataset.titreFr) document.body.dataset.titreFr = document.title;
+  document.title = LANG === 'en' ? 'Le Groupe MCA | Brand, Creation, Display — flags and printing' : document.body.dataset.titreFr;
+  try { history.replaceState(null, '', LANG === 'en' ? '/?lang=en' + location.hash : '/' + location.hash); } catch (e) {}
   document.querySelectorAll('[data-fr]').forEach(el => el.innerHTML = el.dataset[LANG]);
   document.querySelectorAll('[data-fr-label]').forEach(el =>
     el.setAttribute('aria-label', LANG === 'fr' ? el.dataset.frLabel : el.dataset.enLabel));
@@ -1863,6 +1931,9 @@ bt.addEventListener('click', () => {
   if (devis.dataset.etat === 'envoi') envoi.textContent = LANG === 'fr' ? 'Envoi en cours…' : 'Sending…';
   if (devis.dataset.etat === 'envoye') envoi.textContent = LANG === 'fr' ? 'Envoyée ✓' : 'Sent ✓';
 });
+// Arrivée depuis une page anglaise (/?lang=en) : l'accueil s'ouvre en anglais.
+// (après la fin du script : le formulaire de soumission doit exister avant la bascule)
+if (new URLSearchParams(location.search).get('lang') === 'en') queueMicrotask(() => bt.click());
 
 const devis = document.getElementById('devis'), recap = document.getElementById('recap');
 const choixProduit = document.getElementById('f-produit');
@@ -1879,7 +1950,7 @@ function majRecap(){
     ? (LANG==='fr' ? 'logo déposé — joignez-le au courriel' : 'logo dropped — attach it to the email')
     : (LANG==='fr' ? 'aucun logo déposé' : 'no logo dropped');
   recap.innerHTML = (LANG==='fr' ? 'Votre configuration : ' : 'Your setup: ')
-    + `<b>${d.get('Type')} · ${d.get('Grandeur')} · ${d.get('Impression')} · ${d.get('Découpe')} · ${d.get('Base')} · ×${d.get('Quantité')}</b>`
+    + `<b>${['Type','Grandeur','Impression','Découpe','Base'].map(n => devis.elements[n].selectedOptions[0].textContent).join(' · ')} · ×${d.get('Quantité')}</b>`
     + ` — ${etat.teinte.toUpperCase()}, ${logo}.`;
 }
 devis.addEventListener('change', majRecap);

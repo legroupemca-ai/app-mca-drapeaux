@@ -41,5 +41,15 @@
     <a class="go" href="/">Ouvrir le configurateur</a>
     <a class="alt" href="mailto:info@legroupemca.com">ou écrivez-nous : info@legroupemca.com</a>
   </div>
+  <script>
+  // Une adresse /en/ introuvable : la page parle anglais et ramène à l'accueil anglais.
+  if (location.pathname.indexOf('/en/') === 0) {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-en'); });
+    document.querySelector('.b p').textContent = 'This page doesn’t exist. Our flag configurator is one click away.';
+    var go = document.querySelector('a.go'); go.textContent = 'Open the configurator'; go.setAttribute('href', '/?lang=en');
+    document.querySelector('a.alt').textContent = 'or write to us: info@legroupemca.com';
+  }
+  </script>
 </body>
 </html>

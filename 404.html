@@ -47,7 +47,7 @@
     document.documentElement.lang = 'en';
     document.querySelectorAll('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-en'); });
     document.querySelector('.b p').textContent = 'This page doesn’t exist. Our flag configurator is one click away.';
-    var go = document.querySelector('a.go'); go.textContent = 'Open the configurator'; go.setAttribute('href', '/?lang=en');
+    var go = document.querySelector('a.go'); go.textContent = 'Open the configurator'; go.setAttribute('href', '/en/');
     document.querySelector('a.alt').textContent = 'or write to us: info@legroupemca.com';
   }
   </script>

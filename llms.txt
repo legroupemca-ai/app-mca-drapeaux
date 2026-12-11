@@ -3,6 +3,7 @@
 > MCA veut dire Marque, Création, Affichage. Le Groupe MCA est une équipe créative qui bâtit l'image de marque des entreprises et crée leurs affichages : drapeaux publicitaires (beach flags, oriflammes, drapeaux rectangulaires), cartes d'affaires, flyers, cartes postales, accroche-portes, cordons porte-badge (lanyards) et imprimés de toutes sortes, pour les entreprises du Québec et de l'Ontario. Basé à Châteauguay, Québec. Service en français.
 
 - Site : https://legroupemca.com/
+- English site: https://legroupemca.com/?lang=en
 - Application (configurer son drapeau et voir le prix) : https://legroupemca.com/app.html
 - Courriel : info@legroupemca.com
 - Téléphone : 514 916-6162
@@ -81,5 +82,18 @@ drapeau publicitaire, beach flag, oriflamme, drapeau plume, drapeau personnalis�
 - Flags for real estate brokers: https://legroupemca.com/en/drapeaux-courtiers-immobiliers.html
 - Scan your business card for a free review: https://legroupemca.com/en/scannez-votre-carte.html
 - Everywhere in Québec and Ontario: https://legroupemca.com/en/drapeaux-imprimes-quebec.html
-- Regions: Châteauguay, South Shore, Montérégie, Montréal, Laval and the North Shore, Laurentides, Lanaudière, Mauricie, Estrie, Capitale-Nationale, Chaudière-Appalaches, Saguenay–Lac-Saint-Jean, Gaspésie, Outaouais — https://legroupemca.com/en/drapeaux-imprimes-<region>.html
+- Châteauguay: https://legroupemca.com/en/drapeaux-imprimes-chateauguay.html
+- South Shore of Montréal: https://legroupemca.com/en/drapeaux-imprimes-rive-sud.html
+- Montérégie: https://legroupemca.com/en/drapeaux-imprimes-monteregie.html
+- Montréal: https://legroupemca.com/en/drapeaux-imprimes-montreal.html
+- Laval and the North Shore: https://legroupemca.com/en/drapeaux-imprimes-laval.html
+- Lanaudière: https://legroupemca.com/en/drapeaux-imprimes-lanaudiere.html
+- Laurentides: https://legroupemca.com/en/drapeaux-imprimes-laurentides.html
+- Capitale-Nationale: https://legroupemca.com/en/drapeaux-imprimes-capitale-nationale.html
+- Mauricie: https://legroupemca.com/en/drapeaux-imprimes-mauricie.html
+- Estrie: https://legroupemca.com/en/drapeaux-imprimes-estrie.html
+- Gaspésie: https://legroupemca.com/en/drapeaux-imprimes-gaspesie.html
+- Saguenay–Lac-Saint-Jean: https://legroupemca.com/en/drapeaux-imprimes-saguenay-lac-saint-jean.html
+- Chaudière-Appalaches: https://legroupemca.com/en/drapeaux-imprimes-chaudiere-appalaches.html
+- Outaouais: https://legroupemca.com/en/drapeaux-imprimes-outaouais.html
 - Terms of sale: https://legroupemca.com/en/conditions.html · Privacy policy: https://legroupemca.com/en/confidentialite.html

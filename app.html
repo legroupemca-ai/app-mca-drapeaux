@@ -141,8 +141,13 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .fgrp{margin-bottom:16px}
 .flbl{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--wh5);margin-bottom:7px;font-weight:700}
 .finp{width:100%;background:rgba(26,26,26,.9);border:2px solid rgba(255,255,255,.1);border-radius:var(--r);padding:13px 15px;color:var(--wh);font-size:16px;font-family:inherit;transition:border-color .2s;-webkit-appearance:none;backdrop-filter:blur(4px)}
-.finp:focus{outline:none;border-color:var(--red)}
-.finp::placeholder{color:rgba(255,255,255,.2)}.ftxt{width:100%;background:rgba(26,26,26,.9);border:2px solid rgba(255,255,255,.1);border-radius:var(--r);padding:13px 15px;color:var(--wh);font-size:14px;font-family:inherit;transition:border-color .2s;resize:vertical;min-height:90px;backdrop-filter:blur(4px)}.ftxt:focus{outline:none;border-color:var(--red)}.ftxt::placeholder{color:rgba(255,255,255,.2)}
+.finp:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
+.finp.inval{border-color:#e5484d}
+.ferr{display:none;align-items:center;gap:6px;margin:6px 0 0;color:#ff8a8f;font-size:14px}
+.ferr.on{display:flex}
+.manque6{display:none;margin:0 0 10px;color:#ff8a8f;font-size:14px}
+.manque6.on{display:block}
+.finp::placeholder{color:rgba(255,255,255,.2)}.ftxt{width:100%;background:rgba(26,26,26,.9);border:2px solid rgba(255,255,255,.1);border-radius:var(--r);padding:13px 15px;color:var(--wh);font-size:16px;font-family:inherit;transition:border-color .2s;resize:vertical;min-height:90px;backdrop-filter:blur(4px)}.ftxt:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}.ftxt::placeholder{color:rgba(255,255,255,.2)}
 .snav{display:flex;gap:10px;margin-top:4px}
 .bbk{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);color:#fff;padding:13px 22px;font-size:13px;font-weight:700;cursor:pointer;border-radius:var(--r);transition:all .18s;font-family:inherit}
 .bbk:hover{border-color:rgba(255,255,255,.35);color:var(--wh)}
@@ -268,8 +273,9 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .photo-confirm-ic{font-size:32px;display:block;margin-bottom:8px}
 .fgrp{margin-bottom:10px}
 .flbl{display:block;font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;letter-spacing:.5px}
-.finp{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:10px 12px;color:#fff;font-size:16px;box-sizing:border-box;font-family:inherit}
-.finp:focus{outline:none;border-color:rgba(255,255,255,.3)}
+.finp{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:10px 12px;color:#fff;font-size:16px;box-sizing:border-box;font-family:inherit;min-height:44px}
+.finp:focus,.ftxt:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
+.finp.inval{border-color:#e5484d}
 
 .promo-avatar{position:absolute;bottom:0;left:0;height:520px;object-fit:contain;z-index:0;pointer-events:none}
 @media(max-width:600px){
@@ -590,10 +596,11 @@ window.addEventListener('load',function(){
         <label class="flbl" data-t="qty_other">Indiquez votre quantité :</label>
         <input type="number" id="qtyInp" class="finp" min="1" max="9999" placeholder="ex. 10, 49, 100…" style="max-width:200px" oninput="onQtyInp()">
       </div>
-      <div class="fgrp"><label class="flbl" data-t="lbl_name">Votre nom complet</label><input type="text" id="cname" class="finp" placeholder="Jean Tremblay" oninput="chk6()"></div>
-      <div class="fgrp"><label class="flbl" data-t="lbl_commerce">Nom du commerce <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="ccommerce" class="finp" placeholder="Ex. : Café Roxane, Garage St-Jean…" oninput="chk6()" autocomplete="organization"></div>
-      <div class="fgrp"><label class="flbl" data-t="lbl_email">Votre adresse courriel</label><input type="email" id="cemail" class="finp" placeholder="jean@moncommerce.com" oninput="chk6()"></div>
-      <div class="fgrp"><label class="flbl" data-t="lbl_phone">Téléphone <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="tel" id="cphone" class="finp" placeholder="514 555-1234" oninput="chk6()" autocomplete="tel"></div><div class="fgrp"><label class="flbl" data-t="lbl_addr">Adresse de livraison <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="caddr" class="finp" placeholder="123, rue Principale" autocomplete="street-address"></div><div style="display:flex;gap:12px;"><div class="fgrp" style="flex:2"><label class="flbl" data-t="lbl_ville">Ville <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="cville" class="finp" placeholder="Montréal" autocomplete="address-level2"></div><div class="fgrp" style="flex:1"><label class="flbl" data-t="lbl_zip">Code postal <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="czip" class="finp" placeholder="H1A 1A1" autocomplete="postal-code" style="text-transform:uppercase"></div></div><div class="fgrp"><label class="flbl" data-t="lbl_note">Autre demande ou commentaire <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><textarea id="cnote" class="ftxt" data-t-placeholder="lbl_note_ph" placeholder="Ex. : logo à envoyer, délai souhaité, question sur la toile…" oninput="chk6()"></textarea></div>
+      <div class="fgrp"><label class="flbl" for="cname" data-t="lbl_name">Votre nom complet</label><input type="text" id="cname" class="finp" placeholder="Jean Tremblay" autocomplete="name" aria-describedby="e-cname" oninput="chk6()" onblur="valChamp('cname')"><p class="ferr" id="e-cname"><span aria-hidden="true">⚠</span><span data-t="err_name">Indiquez votre nom complet</span></p></div>
+      <div class="fgrp"><label class="flbl" for="ccommerce" data-t="lbl_commerce">Nom du commerce <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="ccommerce" class="finp" placeholder="Ex. : Café Roxane, Garage St-Jean…" oninput="chk6()" autocomplete="organization"></div>
+      <div class="fgrp"><label class="flbl" for="cemail" data-t="lbl_email">Votre adresse courriel</label><input type="email" id="cemail" class="finp" placeholder="jean@moncommerce.com" autocomplete="email" aria-describedby="e-cemail" oninput="chk6()" onblur="valChamp('cemail')"><p class="ferr" id="e-cemail"><span aria-hidden="true">⚠</span><span data-t="err_email">Entrez un courriel valide, ex. jean@moncommerce.com</span></p></div>
+      <div class="fgrp"><label class="flbl" for="cphone" data-t="lbl_phone">Téléphone <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="tel" id="cphone" class="finp" placeholder="514 555-1234" oninput="chk6()" autocomplete="tel"></div><div class="fgrp"><label class="flbl" for="caddr" data-t="lbl_addr">Adresse de livraison <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="caddr" class="finp" placeholder="123, rue Principale" autocomplete="street-address"></div><div style="display:flex;gap:12px;"><div class="fgrp" style="flex:2"><label class="flbl" for="cville" data-t="lbl_ville">Ville <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="cville" class="finp" placeholder="Montréal" autocomplete="address-level2"></div><div class="fgrp" style="flex:1"><label class="flbl" for="czip" data-t="lbl_zip">Code postal <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><input type="text" id="czip" class="finp" placeholder="H1A 1A1" autocomplete="postal-code" style="text-transform:uppercase"></div></div><div class="fgrp"><label class="flbl" for="cnote" data-t="lbl_note">Autre demande ou commentaire <span style="color:rgba(255,255,255,.3);font-weight:400">(optionnel)</span></label><textarea id="cnote" class="ftxt" data-t-placeholder="lbl_note_ph" placeholder="Ex. : logo à envoyer, délai souhaité, question sur la toile…" oninput="chk6()"></textarea></div>
+      <p class="manque6" id="m6" aria-live="polite"></p>
       <div class="snav"><button class="bbk" onclick="ps(6)" data-t="btn_back">← Retour</button><button class="bnt" id="n6" onclick="ns(6)" disabled data-t="btn_summary">Voir le résumé →</button></div>
     </div>
 
@@ -895,6 +902,7 @@ fr:{
   t_beach:"Beach Flag",t_beach_s:"Forme arquée · 2,5 m à 5,5 m",t_rect:"Rectangulaire",t_rect_s:"Oriflamme droite · 1 m · 2,5 m · 3,5 m",t_flag:"Drapeau",t_flag_s:"3'×6' · 4'×8' · 5'×10'",t_toile:"Toile de remplacement",t_toile_s:"Vous avez déjà le mât — toile seulement",t_cartes:"Cartes professionnelles",t_cartes_s:"3,5 × 2 po · Recto-verso",t_autre:"Autre demande",t_autre_s:"Question ou service sur mesure",sc_h:"Quelle quantité ?",sc_p:"Choisissez le nombre de cartes. Un estimé vous sera envoyé.",scf_h:"Options d'impression",scf_p:"Choisissez vos préférences pour vos cartes.",scf_face_h:"Impression",scf_coins_h:"Coins",scf_info_h:"Fichier graphique",scf_info_note:"⚠️ Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.",sk_info:"Fichier / Infographie",qty_autres:"Autres",
   c_concave:"Concave",c_concave_s:"Courbe rentrante",c_convexe:"Convexe",c_convexe_s:"Courbe sortante",c_flamme:"Flamme",c_flamme_s:"Forme effilée",c_droit:"Droit",c_droit_s:"Bord carré net",
   b_cross:"Croix",b_cross_s:"Surface dure · béton / pavé",b_plate:"Plaque de sol",b_plate_s:"Surface dure · montage permanent",b_spike:"Piquet à pelouse",b_spike_s:"Gazon · sol meuble",
+  err_name:"Indiquez votre nom complet",err_name_court:"Votre nom semble incomplet",err_email_vide:"Indiquez votre courriel pour recevoir votre soumission",err_email:"Ce courriel semble incomplet, ex. jean@moncommerce.com",mq_prefix:"Il manque :",mq_name:"votre nom",mq_email:"un courriel valide",mq_qty:"la quantité",
   lbl_name:"Votre nom complet",lbl_commerce:"Nom du commerce",lbl_email:"Votre adresse courriel",lbl_phone:"Téléphone",lbl_addr:"Adresse de livraison",lbl_ville:"Ville",lbl_zip:"Code postal",lbl_note:"Autre demande ou commentaire",lbl_note_ph:"Ex. : logo à envoyer, délai souhaité, question sur la toile…",
   gal_title:"📸 Galerie clients",gal_sub:"Des exemples réels de drapeaux installés chez nos clients.",tab_gal:"📸 Galerie",
     install_btn:"Installer l\'app",notif_btn:"Recevoir les notifications",install_title:"📲 Installer l\'app sur ton téléphone",install_sub:"Gratuit · Accès rapide · Fonctionne hors ligne",
@@ -968,6 +976,7 @@ en:{
   t_beach:"Beach Flag",t_beach_s:"Arched shape · 2.5 m to 5.5 m",t_rect:"Rectangular",t_rect_s:"Straight feather flag · 1 m · 2.5 m · 3.5 m",t_flag:"Flag",t_flag_s:"3'×6' · 4'×8' · 5'×10'",t_toile:"Fabric only",t_toile_s:"Replacement · no pole",t_autre:"Other request",t_autre_s:"Custom question or service",t_cartes:"Business cards",t_cartes_s:"3.5 × 2 in · Double-sided",sc_h:"What quantity?",sc_p:"Choose the number of cards. An estimate will be sent to you.",scf_h:"Print options",scf_p:"Choose your preferences for your cards.",scf_face_h:"Print side",scf_coins_h:"Corners",scf_info_h:"Artwork file",scf_info_note:"⚠️ Already have your artwork? We check it for free and point out what we spot.",sk_info:"File / Design",qty_autres:"Other",
   c_concave:"Concave",c_concave_s:"Inward curve",c_convexe:"Convex",c_convexe_s:"Outward curve",c_flamme:"Flame",c_flamme_s:"Tapered shape",c_droit:"Straight",c_droit_s:"Square edge",
   b_cross:"Cross base",b_cross_s:"Hard surface · indoors",b_plate:"Floor plate",b_plate_s:"Hard floor · permanent mount",b_spike:"Ground spike",b_spike_s:"Lawn · soft ground",
+  err_name:"Please enter your full name",err_name_court:"Your name looks incomplete",err_email_vide:"Enter your email to receive your quote",err_email:"This email looks incomplete, e.g. jean@mybusiness.com",mq_prefix:"Missing:",mq_name:"your name",mq_email:"a valid email",mq_qty:"the quantity",
   lbl_name:"Your full name",lbl_commerce:"Business name",lbl_email:"Your email address",lbl_phone:"Phone number",lbl_addr:"Delivery address",lbl_ville:"City",lbl_zip:"Postal code",lbl_note:"Additional request or comment",lbl_note_ph:"E.g.: logo to send, desired timeline, question about the fabric…",
   gal_title:"📸 Client gallery",gal_sub:"Real examples of flags installed at our clients.",tab_gal:"📸 Gallery",
   install_btn:"Install app",notif_btn:"Get notifications",install_title:"📲 Install the app on your phone",install_sub:"Free · Quick access · Works offline",
@@ -1242,10 +1251,34 @@ function updateProg(){
   for(let i=1;i<=6;i++){const d=document.getElementById("d"+i);if(d)d.className="pdot"+(i<cur?" dn":i===cur?" ac":"")}
 }
 
+// Christian, 2026-12-22 14 h 02 : « quand un champ n'est pas rempli, que ce soit rouge juste le champ, pas tous les champs,
+// puis expliquer quel champ n'est pas rempli » — WCAG 3.3.1 : le champ en erreur est nommé et décrit en mots, jamais la couleur seule.
+const touche6={};
+function okChamp(id){
+  const v=document.getElementById(id).value.trim();
+  return id==="cemail"?(v.includes("@")&&v.includes(".")):v.length>1;
+}
+function majChamp(id){
+  const el=document.getElementById(id),er=document.getElementById("e-"+id);
+  const bad=!!touche6[id]&&!okChamp(id);
+  el.classList.toggle("inval",bad);
+  el.setAttribute("aria-invalid",bad?"true":"false");
+  if(er){
+    er.classList.toggle("on",bad);
+    // Baymard : message ADAPTÉ au problème exact — vide ≠ incomplet.
+    const s=er.querySelector("span[data-t]"),t=T[lang]||T.fr,vide=!el.value.trim();
+    if(s&&bad)s.textContent=id==="cemail"?(vide?t.err_email_vide:t.err_email):(vide?t.err_name:t.err_name_court);
+  }
+}
+function valChamp(id){touche6[id]=1;chk6();}
 function chk6(){
-  const n=document.getElementById("cname").value.trim();
-  const e=document.getElementById("cemail").value.trim();
-  document.getElementById("n6").disabled=!(n.length>1&&e.includes("@")&&e.includes(".")&&sel["qty"]);
+  const okN=okChamp("cname"),okE=okChamp("cemail"),okQ=!!sel["qty"];
+  majChamp("cname");majChamp("cemail");
+  document.getElementById("n6").disabled=!(okN&&okE&&okQ);
+  const t=T[lang]||T.fr,m=[];
+  if(!okN)m.push(t.mq_name);if(!okE)m.push(t.mq_email);if(!okQ)m.push(t.mq_qty);
+  const box=document.getElementById("m6");
+  if(box){const voir=m.length>0&&!!(touche6.cname||touche6.cemail);box.textContent=voir?t.mq_prefix+" "+m.join(", ")+".":"";box.classList.toggle("on",voir);}
 }
 
 function buildSum(){

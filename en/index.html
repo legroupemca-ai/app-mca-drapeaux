@@ -450,8 +450,10 @@ h2{font-family:var(--titre);font-variation-settings:"wdth" 108;font-size:clamp(1
 label{display:block;font-size:13px;color:var(--gris);margin-bottom:8px}
 input,select,textarea{width:100%;padding:13px 14px;background:var(--noir);color:var(--blanc);
   border:1px solid var(--ligne-2);border-radius:12px;font-size:16px;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rouge);box-shadow:0 0 0 4px rgba(205,12,24,.16)}
-input:user-invalid{border-color:#e5484d}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blanc);outline-offset:2px;border-color:var(--blanc);box-shadow:none}
+input:user-invalid,input.inval{border-color:#e5484d}
+.ferr{display:none;align-items:center;gap:6px;margin:6px 0 0;color:#ff8a8f;font-size:14px}
+.ferr.on{display:flex}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),
   linear-gradient(135deg,var(--gris) 50%,transparent 50%);
   background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;
@@ -1065,9 +1067,9 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
       <div class="si-drapeau"><label for="f-base" data-fr="Base" data-en="Base">Base</label>
         <select name="Base" id="f-base"><option value="Piquet à pelouse" data-fr="Piquet à pelouse" data-en="Lawn spike">Lawn spike</option><option value="Croix" data-fr="Croix" data-en="Cross">Cross</option><option value="Plaque" data-fr="Plaque" data-en="Plate">Plate</option><option value="Base voiture" data-fr="Base voiture" data-en="Car base">Car base</option><option value="45°" data-fr="45°" data-en="45°">45°</option><option value="90°" data-fr="90°" data-en="90°">90°</option><option value="Aucune" data-fr="Aucune" data-en="None">None</option></select></div>
       <div><label for="f-quantite" data-fr="Quantité" data-en="Quantity">Quantity</label><input type="number" name="Quantité" id="f-quantite" min="1" value="1"></div>
-      <div><label for="f-nom" data-fr="Nom" data-en="Name">Name</label><input name="Nom" id="f-nom" autocomplete="name" required></div>
+      <div><label for="f-nom" data-fr="Nom" data-en="Name">Name</label><input name="Nom" id="f-nom" autocomplete="name" required aria-describedby="e-f-nom"><p class="ferr" id="e-f-nom"><span aria-hidden="true">⚠</span><span class="ferr-t"></span></p></div>
       <div><label for="f-entreprise" data-fr="Entreprise (facultatif)" data-en="Company (optional)">Company (optional)</label><input name="Entreprise" id="f-entreprise" autocomplete="organization"></div>
-      <div><label for="f-courriel" data-fr="Courriel" data-en="Email">Email</label><input type="email" name="Courriel" id="f-courriel" autocomplete="email" required></div>
+      <div><label for="f-courriel" data-fr="Courriel" data-en="Email">Email</label><input type="email" name="Courriel" id="f-courriel" autocomplete="email" required aria-describedby="e-f-courriel"><p class="ferr" id="e-f-courriel"><span aria-hidden="true">⚠</span><span class="ferr-t"></span></p></div>
       <div><label for="f-telephone" data-fr="Téléphone (facultatif)" data-en="Phone (optional)">Phone (optional)</label><input type="tel" name="Téléphone" id="f-telephone" autocomplete="tel"></div>
       <div><label for="f-ville" data-fr="Ville (facultatif)" data-en="City (optional)">City (optional)</label><input name="Ville" id="f-ville" autocomplete="address-level2"></div>
       <div class="pleine"><label for="f-message" data-fr="Message" data-en="Message">Message</label><textarea name="Message" id="f-message" rows="3"></textarea></div>
@@ -2011,6 +2013,36 @@ devis.addEventListener('submit', e => {
     corps.hidden = !ouvre; b.setAttribute('aria-expanded', ouvre);
     placer(ouvre ? bas : haut);
     if (ouvre) setTimeout(() => corps.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+  });
+})();
+</script>
+<script>
+/* Christian, 2026-12-22 14 h 02 : « quand un champ n'est pas rempli, que ce soit rouge juste le champ, pas tous
+   les champs, puis expliquer quel champ n'est pas rempli ». WCAG 3.3.1 (le champ nommé, l'erreur dite en mots) ·
+   Baymard : en quittant le champ, jamais pendant la frappe ; message adapté (vide ≠ incomplet) ; parti dès que corrigé. */
+(() => {
+  const M = {
+    'f-nom': {vide: {fr: 'Indiquez votre nom', en: 'Please enter your name'}},
+    'f-courriel': {vide: {fr: 'Indiquez votre courriel pour recevoir votre soumission', en: 'Enter your email to receive your quote'},
+                   faux: {fr: 'Ce courriel semble incomplet, ex. jean@moncommerce.com', en: 'This email looks incomplete, e.g. jean@mybusiness.com'}}
+  };
+  const vu = {};
+  const langue = () => document.documentElement.lang === 'en' ? 'en' : 'fr';
+  function maj(id) {
+    const el = document.getElementById(id), er = document.getElementById('e-' + id);
+    if (!el || !er) return;
+    let k = null;
+    if (vu[id]) { if (!el.value.trim()) k = 'vide'; else if (el.type === 'email' && !el.validity.valid) k = 'faux'; }
+    el.classList.toggle('inval', !!k);
+    el.setAttribute('aria-invalid', k ? 'true' : 'false');
+    er.classList.toggle('on', !!k);
+    if (k) er.querySelector('.ferr-t').textContent = M[id][k][langue()];
+  }
+  Object.keys(M).forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.addEventListener('blur', () => { vu[id] = 1; maj(id); });
+    el.addEventListener('input', () => maj(id));
+    el.addEventListener('invalid', () => { vu[id] = 1; maj(id); });
   });
 })();
 </script>

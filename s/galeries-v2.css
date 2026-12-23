@@ -62,10 +62,28 @@
 #loupe-bases::backdrop{background:rgba(15,20,25,.9)}
 #loupe-bases img{display:block;max-width:100%;max-height:78svh;margin:0 auto;border-radius:14px;border:2px solid var(--accent-pale)}
 #loupe-bases p{margin:12px 0 0;text-align:center;font-size:15px}
-#loupe-bases .lb-fermer{position:absolute;top:-52px;right:0;width:46px;height:46px;border-radius:50%;background:#fff;color:#0F1419;border:2px solid var(--accent-pale);
+#loupe-bases .lb-fermer{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:2;width:46px;height:46px;border-radius:50%;background:#fff;color:#0F1419;border:2px solid var(--accent-pale);
  font-size:18px;cursor:pointer;display:grid;place-items:center;transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
 @media (hover:hover){#loupe-bases .lb-fermer:hover{border-color:#A8EEE4;box-shadow:0 0 22px rgba(18,176,160,.55);transform:translateY(-2px)}}
 #loupe-bases .lb-fermer:active{transform:translateY(1px);box-shadow:0 0 0 4px rgba(18,176,160,.35)}
 @media (prefers-reduced-motion:reduce){#loupe-bases .lb-fermer{transition:none}#loupe-bases .lb-fermer:hover,#loupe-bases .lb-fermer:active{transform:none}}
 
 .prod.bases .car-item.contenir img{object-fit:contain;background:#fff}
+/* Bouton ovale « ← Retour » en bas de chaque fenêtre (galerie, photo agrandie, bases) — Christian 2026-12-23 16 h 39 */
+.retour-pilule{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;
+ display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;cursor:pointer;
+ background:#fff;color:#0F1419;border:2px solid var(--accent-pale,#7FD1C6);font-family:inherit;font-weight:700;font-size:17px;line-height:1;
+ box-shadow:0 8px 24px rgba(0,0,0,.45);transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+.retour-pilule span{font-size:20px}
+@media (hover:hover){.retour-pilule:hover{border-color:#A8EEE4;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 4px rgba(18,176,160,.35),0 0 22px rgba(18,176,160,.55);transform:translateX(-50%) translateY(-2px)}}
+.retour-pilule:active{transform:translateX(-50%) translateY(1px);box-shadow:0 0 0 4px rgba(18,176,160,.45)}
+.retour-pilule:focus-visible{outline:3px solid #12B0A0;outline-offset:3px}
+#loupe .compte{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.retour-pilule{transition:none}.retour-pilule:hover,.retour-pilule:active{transform:translateX(-50%)}}
+/* Bases agrandies : flèches ‹ › et compteur (glisser aussi) — Christian 2026-12-23 16 h 47 */
+#loupe-bases .lb-fleche{position:fixed;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;cursor:pointer;
+ background:rgba(255,255,255,.92);color:#0F1419;border:2px solid var(--accent-pale,#7FD1C6);font-size:28px;line-height:1;display:grid;place-items:center}
+#loupe-bases .lb-prec{left:10px}
+#loupe-bases .lb-suiv{right:10px}
+#loupe-bases .lb-compte{text-align:center;font-size:13px;color:#a3a3a8;margin-top:6px}
+#loupe-bases{padding-bottom:84px}

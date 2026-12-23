@@ -74,3 +74,7 @@ header .burger{flex-shrink:0;min-width:44px}
  .av-btn:hover,.cta:hover,.btn-app:hover,.app-mob:hover,.btn-promo:hover,.av-btn:active,.cta:active,.btn-app:active,.app-mob:active,.btn-promo:active{transform:none}
  .cta:hover::after{transform:none}
 }
+/* 2026-12-23 — trouvé par la vague 11 (alignement) : sur téléphone, les boutons passent l'un sous l'autre ;
+   la marge de 10 px du 2e bouton le décalait et le faisait dépasser de son bloc (64 pages). Même chose pour
+   « Demander mon code QR » (6 px). */
+@media (max-width:700px){.cta.ghost{margin-left:0}.qr-bloc .cta{margin-left:0}}

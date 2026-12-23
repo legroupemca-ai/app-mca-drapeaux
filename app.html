@@ -44,10 +44,10 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .logo{display:flex;align-items:center;gap:12px}
 .logo img{height:70px;width:auto;display:block;flex-shrink:0}
 .hdr-right{display:flex;align-items:center;gap:14px}
-.hdr-contact{text-align:right;font-size:11px;line-height:1.8;color:var(--wh5)}
-.hdr-contact a{color:var(--red);text-decoration:none;font-weight:700}
+.hdr-contact{text-align:right;font-size:12px;line-height:1.8;color:var(--wh5)}
+.hdr-contact a{color:var(--red);text-decoration:none;font-weight:700;display:inline-block;min-height:24px;line-height:24px}
 .lang-toggle{display:flex;background:var(--blk3);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;flex-shrink:0}
-.lang-btn{padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:1px;border:none;background:transparent;color:var(--wh5);cursor:pointer;transition:all .2s;font-family:inherit}
+.lang-btn{min-height:24px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:1px;border:none;background:transparent;color:var(--wh5);cursor:pointer;transition:all .2s;font-family:inherit}
 .lang-btn.active{background:var(--red);color:#fff}
 .tabs{display:flex;background:#0d0d0d;border-bottom:2px solid var(--red);overflow-x:auto;position:relative;z-index:10}
 .tab{flex:1;min-width:130px;padding:16px 10px;border:none;background:transparent;color:rgba(255,255,255,.9);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;font-family:inherit}
@@ -67,20 +67,20 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 @keyframes ep{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes bannerFlash{0%,100%{background-color:rgba(205,12,24,.05);border-color:rgba(205,12,24,.2)}50%{background-color:rgba(205,12,24,.28);border-color:rgba(205,12,24,.8)}}
 .banner-soumission{animation:bannerFlash 1.8s ease-in-out infinite}
-.pkick{position:relative;display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:900;letter-spacing:4px;text-transform:uppercase;padding:5px 22px;margin-bottom:24px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.pkick{position:relative;display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase;padding:5px 22px;margin-bottom:24px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .pttl{position:relative;font-family:var(--font-dsp);font-size:clamp(28px,5.5vw,62px);font-weight:900;text-transform:uppercase;letter-spacing:-2px;line-height:1;margin-bottom:14px}
 .pttl em{font-style:normal;color:var(--red);display:block}
 .pttl .psub{font-size:clamp(16px,3vw,32px);color:var(--wh5);letter-spacing:-1px}
 .pdesc{position:relative;font-size:14px;color:var(--wh5);max-width:500px;line-height:1.7;margin-bottom:30px}
 .prize-box{position:relative;background:var(--blk3);border:1px solid rgba(205,12,24,.3);border-left:5px solid var(--red);border-radius:var(--r);padding:22px 26px;text-align:left;max-width:460px;width:100%;margin-bottom:30px}
-.pztag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:8px}
+.pztag{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:8px}
 .pzval{font-size:clamp(20px,3.5vw,28px);font-weight:900;line-height:1.2;font-family:var(--font-dsp)}
 .pzsub{font-size:12px;color:var(--wh5);margin-top:6px}
 .pbtn{position:relative;display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:15px 40px;text-decoration:none;cursor:pointer;border:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:all .2s;font-family:inherit}
 .pbtn:hover{background:var(--red-dk);transform:translateY(-2px)}
 .pbtn-2{background:transparent;border:1px solid rgba(255,255,255,.35);margin-top:12px;padding:12px 30px;font-size:12px}
 .pbtn-2:hover{background:rgba(255,255,255,.08)}
-.pfine{position:relative;font-size:11px;color:rgba(255,255,255,.25);margin-top:14px;max-width:380px;line-height:1.6}
+.pfine{position:relative;font-size:12px;color:rgba(255,255,255,.25);margin-top:14px;max-width:380px;line-height:1.6}
 .ve-bloc{max-width:360px;margin:22px auto 6px;text-align:center}.ve-bloc img{width:100%;height:auto;border-radius:12px;display:block;margin:0 auto 10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .qr-bloc{max-width:460px;margin:22px auto 6px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.04);color:#fff;font-size:15px;line-height:1.35}
 .qr-tete{display:flex;align-items:center;gap:14px}
@@ -99,7 +99,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .feat-tooltip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(8px);width:320px;max-width:calc(100vw - 16px);background:#161616;border:1px solid rgba(205,12,24,.5);border-top:4px solid var(--red);border-radius:10px;padding:20px 22px;box-shadow:0 16px 48px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:100}
 .feat-tooltip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1a1a1a;filter:drop-shadow(0 2px 0 rgba(205,12,24,.3))}
 .feat-tooltip-title{font-size:15px;font-weight:900;color:#fff;letter-spacing:.3px;margin-bottom:12px;font-family:var(--font-dsp);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
-.feat-tooltip-body{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.7}.feat-tooltip-body ul{list-style:none;padding:0;margin:0}.feat-tooltip-body ul li{padding:3px 0;padding-left:16px;position:relative}.feat-tooltip-body ul li::before{content:"▸";position:absolute;left:0;color:var(--red);font-size:10px;top:5px}.feat-tooltip-body .tip-badge{display:inline-block;background:rgba(240,165,0,.12);border:1px solid rgba(240,165,0,.3);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:4px;margin-top:8px;text-transform:uppercase}
+.feat-tooltip-body{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.7}.feat-tooltip-body ul{list-style:none;padding:0;margin:0}.feat-tooltip-body ul li{padding:3px 0;padding-left:16px;position:relative}.feat-tooltip-body ul li::before{content:"▸";position:absolute;left:0;color:var(--red);font-size:12px;top:5px}.feat-tooltip-body .tip-badge{display:inline-block;background:rgba(240,165,0,.12);border:1px solid rgba(240,165,0,.3);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:4px;margin-top:8px;text-transform:uppercase}
 .feat.open .feat-tooltip{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 @media(hover:hover){.feat:hover .feat-tooltip{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}}
 
@@ -109,7 +109,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .cfg-bg-img.show{opacity:1}
 .cfg-wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:36px 20px 68px}
 .prog-wrap{margin-bottom:32px}
-.prog-meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--wh5);margin-bottom:10px;font-weight:700}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--wh5);margin-bottom:10px;font-weight:700}
 .prog-track{height:3px;background:var(--blk4);border-radius:2px;overflow:hidden}
 .prog-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s cubic-bezier(.4,0,.2,1);position:relative}
 .prog-dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
@@ -129,17 +129,17 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .ocard.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 4px 20px rgba(205,12,24,.25)}
 .ocard.sel::before{opacity:.12}
 .ocard.sel .ochk{opacity:1;transform:scale(1)}
-.ochk{position:absolute;top:7px;right:7px;width:17px;height:17px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;opacity:0;transform:scale(.5);transition:all .2s}
+.ochk{position:absolute;top:7px;right:7px;width:17px;height:17px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;opacity:0;transform:scale(.5);transition:all .2s}
 .oic{font-size:20px;margin-bottom:4px;display:block;position:relative}
 .olbl{font-size:13px;font-weight:700;display:block;margin-bottom:2px;position:relative}
-.osub{font-size:10px;color:var(--wh5);position:relative}
+.osub{font-size:12px;color:var(--wh5);position:relative}
 .oprice{font-size:13px;color:var(--gold);font-weight:700;margin-top:5px;position:relative;display:block}
 .qty-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .qbtn{width:60px;height:60px;border:2px solid rgba(255,255,255,.1);background:rgba(20,20,20,.9);color:var(--wh);font-size:20px;font-weight:900;cursor:pointer;border-radius:var(--r);transition:all .18s;font-family:inherit;backdrop-filter:blur(4px)}
 .qbtn:hover{border-color:rgba(205,12,24,.5);transform:translateY(-2px)}
 .qbtn.sel{background:var(--red);border-color:var(--red)}
 .fgrp{margin-bottom:16px}
-.flbl{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--wh5);margin-bottom:7px;font-weight:700}
+.flbl{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--wh5);margin-bottom:7px;font-weight:700}
 .finp{width:100%;background:rgba(26,26,26,.9);border:2px solid rgba(255,255,255,.1);border-radius:var(--r);padding:13px 15px;color:var(--wh);font-size:16px;font-family:inherit;transition:border-color .2s;-webkit-appearance:none;backdrop-filter:blur(4px)}
 .finp:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
 .finp.inval{border-color:#e5484d}
@@ -155,7 +155,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .bnt:hover:not(:disabled){background:var(--red-dk);transform:translateY(-1px)}
 .bnt:disabled{opacity:.35;cursor:not-allowed}
 .scard{background:rgba(20,20,20,.92);border:1px solid rgba(255,255,255,.08);border-top:4px solid var(--red);border-radius:var(--r);padding:24px;margin-bottom:18px;backdrop-filter:blur(4px)}
-.stit{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:16px}
+.stit{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:16px}
 .srow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px}
 .srow:last-child{border-bottom:none}
 .sk{color:var(--wh5)}
@@ -176,10 +176,10 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .price-est.visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 .pe-icon{font-size:20px;flex-shrink:0}
 .pe-body{flex:1}
-.pe-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700;display:block;margin-bottom:1px}
+.pe-lbl{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700;display:block;margin-bottom:1px}
 .pe-val{font-size:26px;font-weight:900;color:#fff;font-family:var(--font-dsp);letter-spacing:-0.5px;line-height:1}
 .pe-val span{font-size:14px;color:var(--gold);font-weight:700;margin-left:4px}
-.pe-qty{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+.pe-qty{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px}
 .cfg-step.on{display:block;animation:stepIn .3s cubic-bezier(.4,0,.2,1)}
 @keyframes stepIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 .tab.on{color:var(--wh);border-bottom-color:var(--red);background:rgba(205,12,24,.1);text-shadow:0 0 20px rgba(205,12,24,.4)}
@@ -190,7 +190,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 
 .inst-wrap{max-width:660px;margin:0 auto;padding:36px 20px 68px}
 .itype-row{display:flex;gap:6px;background:var(--blk2);border-radius:var(--r);padding:5px;margin-bottom:28px}
-.itype-btn{flex:1;padding:11px 8px;border:none;background:transparent;color:var(--wh5);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:calc(var(--r) - 3px);transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+.itype-btn{flex:1;padding:11px 8px;border:none;background:transparent;color:var(--wh5);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:calc(var(--r) - 3px);transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
 .itype-btn.on{background:var(--red);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .inst-type{display:none}
 .inst-type.on{display:block;animation:fi .2s ease}
@@ -204,7 +204,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .ihdr p{font-size:13px;color:var(--wh5)}
 .wbox{background:rgba(205,12,24,.1);border:2px solid var(--red);border-left:6px solid var(--red);border-radius:var(--r);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;margin-bottom:32px}
 .wic{font-size:28px;flex-shrink:0;line-height:1;margin-top:2px}
-.wttl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:7px}
+.wttl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:7px}
 .wtxt{font-size:14px;font-weight:600;line-height:1.6}
 .wtxt strong{color:var(--red);font-weight:900}
 .ilist{display:flex;flex-direction:column;gap:10px}
@@ -213,25 +213,25 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .inum{background:var(--red);color:#fff;font-size:17px;font-weight:900;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-dsp)}
 .it{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.3}
 .id{font-size:13px;color:var(--wh5);line-height:1.6}
-.itag{display:inline-block;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:4px;margin-top:7px}
+.itag{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:4px;margin-top:7px}
 .tw{background:rgba(205,12,24,.1);border:1px solid rgba(205,12,24,.3);color:var(--red)}
 .tg{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:var(--grn)}
 .ft{background:var(--blk2);border-top:1px solid var(--wh1);padding:20px;text-align:center;font-size:12px;color:rgba(255,255,255,.28)}
-.ft a{color:var(--red);text-decoration:none}
+.ft a{color:var(--red);text-decoration:none;display:inline-block;min-height:24px;line-height:24px}
 @media(max-width:520px){.hdr{padding:10px 14px}.hdr-right{flex-wrap:wrap;gap:8px}.hdr-contact{display:none}.ogrid{grid-template-columns:1fr 1fr}.feat-row{grid-template-columns:1fr 1fr}}@media(max-width:380px){.feat-row{grid-template-columns:1fr}}
 .oic svg{display:block;margin:0 auto}.oic img{display:block;width:100%;height:70px;object-fit:contain;border-radius:4px;margin:0}
 .ocard[data-s="4"]{overflow:visible}.ocard[data-s="5"]{overflow:visible}
 .decoupe-clip{clip-path:inset(14% 0 0 0);margin-top:-8px}
 .btip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);width:220px;background:#161616;border:1px solid rgba(205,12,24,.4);border-top:3px solid var(--red);border-radius:8px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.85);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);z-index:200}
 .btip img{width:100%;border-radius:5px;display:block;background:#1a1a1a}
-.btip-lbl{font-size:10px;color:rgba(255,255,255,.4);text-align:center;margin-top:6px;letter-spacing:1.5px;text-transform:uppercase}
+.btip-lbl{font-size:12px;color:rgba(255,255,255,.4);text-align:center;margin-top:6px;letter-spacing:1.5px;text-transform:uppercase}
 .ocard:hover .btip{opacity:1;transform:translateX(-50%) translateY(0);z-index:300}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px}
 .gal-item{position:relative;cursor:pointer;border-radius:10px;overflow:hidden;background:var(--blk3);aspect-ratio:3/4}
 .gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
 .gal-item:hover img{transform:scale(1.04)}
 .gal-item:hover .gal-lbl{opacity:1}
-.gal-lbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:11px;padding:18px 8px 8px;text-align:center;letter-spacing:.5px;opacity:0;transition:opacity .2s}
+.gal-lbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:12px;padding:18px 8px 8px;text-align:center;letter-spacing:.5px;opacity:0;transition:opacity .2s}
 .gal-lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;flex-direction:column}
 .gal-lb.open{display:flex}
 .gal-lb img{max-width:92vw;max-height:82vh;border-radius:10px;object-fit:contain}
@@ -261,7 +261,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .photo-drop-ic{font-size:36px;display:block;margin-bottom:10px}
 .photo-drop-main{font-size:15px;font-weight:700;margin-bottom:4px;color:#fff}
 .photo-drop-or{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:4px}
-.photo-drop-sub{font-size:11px;color:rgba(255,255,255,.25)}
+.photo-drop-sub{font-size:12px;color:rgba(255,255,255,.25)}
 .photo-preview-wrap{text-align:center;margin-bottom:16px}
 .photo-preview-img{max-width:100%;max-height:220px;border-radius:8px;object-fit:contain;border:2px solid rgba(34,197,94,.3)}
 .photo-preview-reset{display:block;margin:8px auto 0;background:transparent;border:none;color:rgba(255,255,255,.4);font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline}
@@ -272,7 +272,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .photo-confirm{text-align:center;padding:20px;margin-top:12px}
 .photo-confirm-ic{font-size:32px;display:block;margin-bottom:8px}
 .fgrp{margin-bottom:10px}
-.flbl{display:block;font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;letter-spacing:.5px}
+.flbl{display:block;font-size:12px;color:rgba(255,255,255,.4);margin-bottom:4px;letter-spacing:.5px}
 .finp{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:10px 12px;color:#fff;font-size:16px;box-sizing:border-box;font-family:inherit;min-height:44px}
 .finp:focus,.ftxt:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
 .finp.inval{border-color:#e5484d}
@@ -291,7 +291,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 
 
 @media(max-width:430px){
-  .tab{min-width:0;padding:14px 6px;font-size:10px;letter-spacing:.5px}
+  .tab{min-width:0;padding:14px 6px;font-size:12px;letter-spacing:.5px}
   .tab::before{display:none}
 }
 
@@ -309,12 +309,12 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 @media(max-width:480px){
   .cfg-step .shd h2{font-size:18px}
   .ocard .olbl{font-size:13px}
-  .ocard .osub{font-size:11px}
+  .ocard .osub{font-size:12px}
   .btip{display:none!important}
 }
 #prodPeek{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#161616;border:2px solid var(--red);border-radius:12px;padding:10px;z-index:9999;width:200px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.75);pointer-events:none;animation:peekIn .2s ease}
 #prodPeekImg{width:100%;border-radius:8px;display:block}
-#prodPeekLbl{font-size:11px;color:rgba(255,255,255,.45);margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+#prodPeekLbl{font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;letter-spacing:1px;text-transform:uppercase}
 @keyframes peekIn{from{opacity:0;transform:translateX(-50%) scale(.88)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 
 @media(max-width:380px){
@@ -331,7 +331,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .btn-install{background:#CD0C18;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .2s;flex-shrink:0}
 .btn-install:hover{opacity:.85}
 #flashBanner{position:fixed;top:0;left:0;right:0;z-index:9998;background:linear-gradient(135deg,#8B0000,#CD0C18);color:#fff;padding:9px 14px;display:none;align-items:center;gap:10px;box-shadow:0 3px 14px rgba(0,0,0,.6);font-family:inherit;min-height:44px}
-.flash-badge{background:#FFD600;color:#000;font-weight:900;font-size:10px;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;flex-shrink:0}
+.flash-badge{background:#FFD600;color:#000;font-weight:900;font-size:12px;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;flex-shrink:0}
 .flash-title{flex:1;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #flashCountdown{font-family:monospace;font-size:16px;font-weight:900;letter-spacing:1px;white-space:nowrap;color:#FFD600;flex-shrink:0}
 .flash-x{opacity:.45;cursor:pointer;font-size:17px;padding:2px 3px;flex-shrink:0;line-height:1;background:none;border:none;color:#fff}
@@ -341,7 +341,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 #adminBox{background:#1a1a1a;border:2px solid #CD0C18;border-radius:14px;padding:24px 22px;width:93%;max-width:450px;max-height:90vh;overflow-y:auto}
 #adminBox h2{color:#CD0C18;margin:0 0 16px;font-size:16px;letter-spacing:.3px}
 .af{margin-bottom:12px}
-.af label{display:block;color:rgba(255,255,255,.5);font-size:11px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.af label{display:block;color:rgba(255,255,255,.5);font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
 .af input,.af textarea{width:100%;background:#111;border:1px solid rgba(255,255,255,.13);border-radius:6px;padding:8px 10px;color:#fff;font-size:16px;box-sizing:border-box;font-family:inherit}
 .af textarea{height:68px;resize:vertical}
 .dur-btns{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
@@ -351,7 +351,7 @@ html{overflow-x:hidden}body{background:var(--blk);color:var(--wh);font-family:va
 .ab-send{background:#CD0C18;color:#fff}.ab-send:hover{background:#a80a14}
 .ab-stop{background:#252525;color:rgba(255,255,255,.6)}.ab-stop:hover{background:#2e2e2e;color:#fff}
 .ab-close{background:transparent;color:rgba(255,255,255,.3);font-size:12px}
-.adm-info{font-size:11px;color:rgba(255,255,255,.3);margin-top:6px;text-align:center}
+.adm-info{font-size:12px;color:rgba(255,255,255,.3);margin-top:6px;text-align:center}
 #adminMsg{font-size:12px;margin-top:9px;padding:7px 10px;border-radius:6px;display:none}
 #adminMsg.ok{background:rgba(13,156,73,.16);color:#0fba56;display:block}
 #adminMsg.err{background:rgba(205,12,24,.16);color:#f05060;display:block}
@@ -451,7 +451,7 @@ window.addEventListener('load',function(){
 
 <div class="banner-soumission" style="border-bottom:1px solid rgba(205,12,24,.25);text-align:center;padding:10px 16px;">
   <span style="color:#fff;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Demandez votre soumission gratuite</span>
-  <span style="color:rgba(255,255,255,.5);font-size:11px;margin-left:10px;">— Aucune&nbsp;obligation · Réponse dans les 24h</span>
+  <span style="color:rgba(255,255,255,.5);font-size:12px;margin-left:10px;">— Aucune&nbsp;obligation · Réponse dans les 24h</span>
 </div>
 </div>
 <nav class="tabs">
@@ -496,7 +496,7 @@ window.addEventListener('load',function(){
   <div class="feat-row">
     <div class="feat"><div class="feat-ic">🚀</div><div class="feat-t" data-t="f1t">Livraison rapide</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f1t">Livraison rapide</div><div class="feat-tooltip-body" data-t="f1d"><ul><li>7 à 10 jours ouvrables après approbation de l'épreuve</li><li>Expédition partout au Canada</li><li>Numéro de suivi fourni dès l'envoi</li><li>Signature requise à la livraison</li><li>Emballage sécurisé protégeant les drapeaux</li></ul><span class="tip-badge">Livraison au Québec et Canada</span></div></div></div>
     <div class="feat"><div class="feat-ic">✏️</div><div class="feat-t" data-t="f5t">Votre fichier, vérifié gratuitement</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f5t">Votre fichier, vérifié gratuitement</div><div class="feat-tooltip-body" data-t="f5d"><ul><li><strong style="color:#fff">Vous avez votre visuel ?</strong> On le vérifie gratuitement avant l'impression et on vous signale ce qu'on y repère.</li><li>C'est vous qui faites les corrections.</li><li><strong style="color:#fff">Vous ne pouvez pas les faire, ou vous n'avez pas de visuel ?</strong> Notre équipe s'en occupe, moyennant des frais annoncés et acceptés avant de commencer.</li></ul><span class="tip-badge">Vérification gratuite</span></div></div></div>
-    <div class="feat"><div class="feat-ic">🎨</div><div class="feat-t" data-t="f2t">Impression haute définition</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f2t">Impression haute définition</div><div class="feat-tooltip-body" data-t="f2d"><ul><li>Impression par <strong style="color:#fff">sublimation haute définition</strong></li><li>Tissu <strong style="color:#fff">polyester 110 g</strong> de base — résistant aux intempéries</li><li>Couleurs éclatantes, tenues en plein air</li><li>Impression pleine surface, bords compris</li></ul><span class="tip-badge">⭐ Option 130 g Glossy disponible</span><div style="font-size:11.5px;color:rgba(255,255,255,.55);margin-top:6px">Le 130 g Glossy fait ressortir les couleurs davantage — idéal pour un impact visuel maximum.</div></div></div></div>
+    <div class="feat"><div class="feat-ic">🎨</div><div class="feat-t" data-t="f2t">Impression haute définition</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f2t">Impression haute définition</div><div class="feat-tooltip-body" data-t="f2d"><ul><li>Impression par <strong style="color:#fff">sublimation haute définition</strong></li><li>Tissu <strong style="color:#fff">polyester 110 g</strong> de base — résistant aux intempéries</li><li>Couleurs éclatantes, tenues en plein air</li><li>Impression pleine surface, bords compris</li></ul><span class="tip-badge">⭐ Option 130 g Glossy disponible</span><div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:6px">Le 130 g Glossy fait ressortir les couleurs davantage — idéal pour un impact visuel maximum.</div></div></div></div>
     <div class="feat"><div class="feat-ic">🏳️</div><div class="feat-t" data-t="f3t">Beach &amp; Rectangulaire</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f3t">Beach &amp; Rectangulaire</div><div class="feat-tooltip-body" data-t="f3d"><ul><li><strong style="color:#fff">Beach Flag</strong> — forme arquée, mât fibre de verre courbe</li><li>Formats : <strong style="color:#fff">2,5 m · 3,5 m · 4,5 m</strong></li><li><strong style="color:#fff">Rectangulaire</strong> — oriflamme droite, poteau droit</li><li>Formats : <strong style="color:#fff">1m · 2,5m · 3,5m</strong></li><li>Découpes : concave, convexe, flamme ou droit</li><li>Simple ou double face au choix</li></ul><span class="tip-badge">Personnalisation complète</span></div></div></div>
     <div class="feat"><div class="feat-ic">💰</div><div class="feat-t" data-t="f4t">À partir de 178,95 $</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f4t">À partir de 178,95 $</div><div class="feat-tooltip-body" data-t="f4d"><ul><li>Beach Flag 3,5 m simple face à partir de <strong style="color:#fff">178,95 $</strong></li><li>Kit : toile + mât fibre de verre + base pic à pelouse</li><li>Option double face disponible</li><li>Paiement complet par carte de crédit ou virement Interac</li><li><strong style="color:#fff">Vérification de votre fichier</strong> incluse</li></ul><span class="tip-badge">+ taxes applicables</span><div style="margin-top:10px;padding:8px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:6px;font-size:12px;color:rgba(255,255,255,.5);text-align:center;letter-spacing:.3px">📖 Catalogue produits — <em>à venir</em></div></div></div></div>
     <div class="feat"><div class="feat-ic">🔩</div><div class="feat-t" data-t="f6t">Accessoires & Bases</div><div class="feat-tooltip"><div class="feat-tooltip-title" data-t="f6t">Accessoires & Bases</div><div class="feat-tooltip-body" data-t="f6d"><ul><li><strong style="color:#fff">Base spike</strong> — s'enfonce dans le sol (pelouse, terre)</li><li><strong style="color:#fff">Base croix</strong> — stable sur surface dure (béton, pavé)</li><li>Mât <strong style="color:#fff">fibre de verre</strong> 3 sections (2,5m–3,5m) · 4 sections (4,5m) · 5 sections (5,5m)</li><li>Housse de transport incluse selon le modèle</li></ul><span class="tip-badge">Base incluse selon la configuration</span></div></div></div>
@@ -549,7 +549,7 @@ window.addEventListener('load',function(){
       <div class="ogrid" id="carteCoinOpts"></div>
       <p class="step-sublbl" data-t="scf_info_h" style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 10px">Fichier graphique</p>
       <div class="ogrid" id="carteInfoOpts"></div>
-      <p id="infoNote" style="display:none;font-size:11px;color:rgba(255,210,0,.8);margin:10px 0 0;padding:9px 12px;background:rgba(255,210,0,.07);border-radius:8px;border:1px solid rgba(255,210,0,.2)" data-t="scf_info_note">⚠️ Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.</p>
+      <p id="infoNote" style="display:none;font-size:12px;color:rgba(255,210,0,.8);margin:10px 0 0;padding:9px 12px;background:rgba(255,210,0,.07);border-radius:8px;border:1px solid rgba(255,210,0,.2)" data-t="scf_info_note">⚠️ Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.</p>
       <div class="snav"><button class="bbk" onclick="showStep('scarte');updateProg()" data-t="btn_back">← Retour</button><button class="bnt" id="ncartef" onclick="goS6fromCarteFace()" disabled data-t="btn_next">Continuer →</button></div>
     </div>
 
@@ -632,7 +632,7 @@ window.addEventListener('load',function(){
   </div>
   <div style="padding:4px 16px 16px;text-align:center">
     <button class="btn-submit-photo" onclick="openPhotoModal()"><span data-t="gal_submit_btn">📷 Soumettre ma photo</span></button>
-    <p style="font-size:11px;color:rgba(255,255,255,.3);margin-top:8px" data-t="gal_submit_hint">Vous avez installé un drapeau MCA ? Partagez votre photo !</p>
+    <p style="font-size:12px;color:rgba(255,255,255,.3);margin-top:8px" data-t="gal_submit_hint">Vous avez installé un drapeau MCA ? Partagez votre photo !</p>
   </div>
   <div class="gal-grid" id="galGrid"></div>
 </div>
@@ -653,7 +653,7 @@ window.addEventListener('load',function(){
         <span>🖼️ Choisir dans la galerie</span>
         <input type="file" id="pmMobileInput" accept="image/*" onchange="pmHandleFile(this.files[0])">
       </label>
-      <p class="pm-mobile-hint" style="font-size:11px;color:#888;margin-top:6px">📷 Appareil photo = meilleure qualité</p>
+      <p class="pm-mobile-hint" style="font-size:12px;color:#888;margin-top:6px">📷 Appareil photo = meilleure qualité</p>
     </div>
     <div id="pmDesktopSection">
     <div id="photoDropZone" class="photo-drop-zone" ondragover="photoDragOver(event)" ondragleave="photoDragLeave(event)" ondrop="photoDrop(event)">
@@ -713,13 +713,13 @@ window.addEventListener('load',function(){
 
 
             <div class="ilist">
-        <div class="iitem"><div class="inum">1</div><div style="flex:1"><div class="it">Déposez les sections dans l'ordre</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Lay out pole sections from smallest to largest</div><div class="id">Organisez les 4 sections du mât du plus petit (base) au plus grand (pointe courbée).</div><img loading="lazy" src="img_app/8bd36ad2f7.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">2</div><div style="flex:1"><div class="it">Assemblez toutes les sections du mât</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Assemble all pole sections together</div><div class="id">Emboîtez chaque section dans la suivante. Appuyez fermement jusqu'à ce que chaque joint soit bien engagé.</div><img loading="lazy" src="img_app/df58d1e3ef.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">3</div><div style="flex:1"><div class="it">Insérez le mât dans le fourreau du drapeau</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Slide the pole into the flag sleeve</div><div class="id">Insérez le mât assemblé dans le fourreau en commençant par le bas. Poussez jusqu'à ce qu'il soit bien en place.</div><img loading="lazy" src="img_app/89e196d481.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">4</div><div style="flex:1"><div class="it">Glissez le mât jusqu'à la pointe supérieure</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Slide the pole all the way to the top tip</div><div class="id">Faites glisser le mât jusqu'à ce que la pointe courbée atteigne complètement le haut du drapeau.</div><img loading="lazy" src="img_app/1ec033ccfc.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">5</div><div style="flex:1"><div class="it">Fixez la boucle élastique au crochet</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Attach the flag elastic loop to the hook</div><div class="id">Fixez la boucle élastique du bas du drapeau au crochet du support rotatif.</div><img loading="lazy" src="img_app/92ae08f394.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">6</div><div style="flex:1"><div class="it">Vérifiez la tension du drapeau</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Check the tension of the flag</div><div class="id">Le drapeau doit être bien tendu sur toute sa hauteur. Ajustez si nécessaire.</div><img loading="lazy" src="img_app/d26c23c7a3.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">7</div><div style="flex:1"><div class="it">Installation terminée !</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Installation complete!</div><div class="id">Votre drapeau est prêt à être utilisé.</div><span class="itag tg">✓ Prêt à l'utilisation</span><img loading="lazy" src="img_app/f9d6d2da59.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">1</div><div style="flex:1"><div class="it">Déposez les sections dans l'ordre</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Lay out pole sections from smallest to largest</div><div class="id">Organisez les 4 sections du mât du plus petit (base) au plus grand (pointe courbée).</div><img loading="lazy" src="img_app/8bd36ad2f7.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">2</div><div style="flex:1"><div class="it">Assemblez toutes les sections du mât</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Assemble all pole sections together</div><div class="id">Emboîtez chaque section dans la suivante. Appuyez fermement jusqu'à ce que chaque joint soit bien engagé.</div><img loading="lazy" src="img_app/df58d1e3ef.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">3</div><div style="flex:1"><div class="it">Insérez le mât dans le fourreau du drapeau</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Slide the pole into the flag sleeve</div><div class="id">Insérez le mât assemblé dans le fourreau en commençant par le bas. Poussez jusqu'à ce qu'il soit bien en place.</div><img loading="lazy" src="img_app/89e196d481.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">4</div><div style="flex:1"><div class="it">Glissez le mât jusqu'à la pointe supérieure</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Slide the pole all the way to the top tip</div><div class="id">Faites glisser le mât jusqu'à ce que la pointe courbée atteigne complètement le haut du drapeau.</div><img loading="lazy" src="img_app/1ec033ccfc.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">5</div><div style="flex:1"><div class="it">Fixez la boucle élastique au crochet</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Attach the flag elastic loop to the hook</div><div class="id">Fixez la boucle élastique du bas du drapeau au crochet du support rotatif.</div><img loading="lazy" src="img_app/92ae08f394.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">6</div><div style="flex:1"><div class="it">Vérifiez la tension du drapeau</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Check the tension of the flag</div><div class="id">Le drapeau doit être bien tendu sur toute sa hauteur. Ajustez si nécessaire.</div><img loading="lazy" src="img_app/d26c23c7a3.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">7</div><div style="flex:1"><div class="it">Installation terminée !</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Installation complete!</div><div class="id">Votre drapeau est prêt à être utilisé.</div><span class="itag tg">✓ Prêt à l'utilisation</span><img loading="lazy" src="img_app/f9d6d2da59.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
 
       </div>
 
@@ -739,7 +739,7 @@ window.addEventListener('load',function(){
           <div class="inum">1</div>
           <div style="flex:1">
             <div class="it">Enfoncez le piquet de pelouse</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Install the ground spike</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Install the ground spike</div>
             <div class="id">Frappez <strong>uniquement sur le dessus de la tige principale</strong>. Ne jamais frapper sur le roulement à billes.</div>
             
             <img loading="lazy" src="img_app/994b2f938c.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -749,7 +749,7 @@ window.addEventListener('load',function(){
           <div class="inum">2</div>
           <div style="flex:1">
             <div class="it">Glissez l'attache sur la dernière section</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Slide the clip onto the last pole section</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Slide the clip onto the last pole section</div>
             <div class="id">Faites glisser le collier avec crochet sur la section par l'extrémité <strong>la plus étroite</strong>.</div>
             
             <img loading="lazy" src="img_app/b2449b9e10.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -759,7 +759,7 @@ window.addEventListener('load',function(){
           <div class="inum">3</div>
           <div style="flex:1">
             <div class="it">Crochet orienté vers le bas</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Make sure the hook is facing downward</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Make sure the hook is facing downward</div>
             <div class="id">Faites pivoter l'attache si nécessaire — le <strong>crochet doit toujours pointer vers le bas</strong>.</div>
             <span class="itag tw">⚠️ Important</span>
             <img loading="lazy" src="img_app/249f204d75.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -769,7 +769,7 @@ window.addEventListener('load',function(){
           <div class="inum">4</div>
           <div style="flex:1">
             <div class="it">Insérez le mât sur l'axe rotatif</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Insert the pole onto the rotating spindle</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Insert the pole onto the rotating spindle</div>
             <div class="id">Enfoncez le mât (attache vers le bas) sur l'axe rotatif du piquet jusqu'à ce qu'il soit bien en place.</div>
             
             <img loading="lazy" src="img_app/22c8ed3963.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -779,7 +779,7 @@ window.addEventListener('load',function(){
           <div class="inum">5</div>
           <div style="flex:1">
             <div class="it">Descendez l'attache au-dessus du roulement</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Slide the clip to rest on top of the bearing</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Slide the clip to rest on top of the bearing</div>
             <div class="id">Faites glisser l'attache vers le bas jusqu'à ce qu'elle repose <strong>juste au-dessus du roulement</strong>.</div>
             
             <img loading="lazy" src="img_app/bf85f6d1ad.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -789,7 +789,7 @@ window.addEventListener('load',function(){
           <div class="inum">6</div>
           <div style="flex:1">
             <div class="it">Accrochez l'élastique au crochet</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Attach the flag elastic to the hook</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Attach the flag elastic to the hook</div>
             <div class="id">Éttirez l'élastique du drapeau et accrochez la boucle sur le crochet. Relâchez doucement.</div>
             
             <img loading="lazy" src="img_app/17fba7a355.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -799,7 +799,7 @@ window.addEventListener('load',function(){
           <div class="inum">7</div>
           <div style="flex:1">
             <div class="it">Vérifiez le montage et la tension</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Check the assembly and tension</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Check the assembly and tension</div>
             <div class="id">Le mât doit tourner librement à 360°, l'attache repose au-dessus du roulement, et l'élastique est bien tendu.</div>
             
             <img loading="lazy" src="img_app/4ed2b3e9ef.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -809,7 +809,7 @@ window.addEventListener('load',function(){
           <div class="inum">8</div>
           <div style="flex:1">
             <div class="it">Vérifiez la rotation et ajustez</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">Check rotation and adjust if necessary</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">Check rotation and adjust if necessary</div>
             <div class="id">Faites pivoter le mât à la main dans les deux sens. Si la rotation est difficile, vérifiez les points listés.</div>
             
             <img loading="lazy" src="img_app/f9667fe43e.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -819,7 +819,7 @@ window.addEventListener('load',function(){
           <div class="inum">9</div>
           <div style="flex:1">
             <div class="it">Pour retirer le drapeau</div>
-            <div class="id" style="color:rgba(255,255,255,.45);font-size:11px;margin-bottom:4px">To remove the flag and pole</div>
+            <div class="id" style="color:rgba(255,255,255,.45);font-size:12px;margin-bottom:4px">To remove the flag and pole</div>
             <div class="id">1. Décrochez l'élastique · 2. Remontez l'attache au-dessus du roulement · 3. Tirez le mât vers le haut · 4. Le piquet reste en place.</div>
             
             <img loading="lazy" src="img_app/30b336d467.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/>
@@ -842,17 +842,17 @@ window.addEventListener('load',function(){
       </div>
 
       <div class="ilist">
-        <div class="iitem"><div class="inum">1</div><div style="flex:1"><div class="it">Assemblez les 3 sections du mât principal</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Assemble the 3 main pole sections in order</div><div class="id">Vissez les 3 sections les unes dans les autres dans l'ordre indiqué. Serrez fermement.</div><img loading="lazy" src="img_app/5d192b9c70.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">2</div><div style="flex:1"><div class="it">Insérez la tige horizontale en aluminium</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Insert the aluminum horizontal rod into the top sleeve</div><div class="id">Insérez la tige horizontale complètement dans le fourreau supérieur du drapeau.</div><img loading="lazy" src="img_app/3bdc0012b5.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">3</div><div style="flex:1"><div class="it">Poussez jusqu'à l'emplacement complet</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Push the rod until fully seated</div><div class="id">Aucune partie de la tige ne doit être visible à l'extérieur du fourreau.</div><img loading="lazy" src="img_app/3992f65408.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">4</div><div style="flex:1"><div class="it">Fixez le drapeau sur le mât via le support rotatif</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Attach the flag to the pole using the rotating clip</div><div class="id">Ouvrez le support rotatif et insérez l'embout de la tige horizontale dedans.</div><img loading="lazy" src="img_app/b9d305d536.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">5</div><div style="flex:1"><div class="it">Installez le mât sur le piquet de pelouse</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Install the pole onto the ground spike</div><div class="id">Insérez le mât assemblé dans le piquet jusqu'au fond. Vérifiez qu'il soit bien droit.</div><img loading="lazy" src="img_app/b5351fe189.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">6</div><div style="flex:1"><div class="it">Vérifiez la tension du drapeau</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Check the tension of the flag</div><div class="id">Le drapeau doit être bien tendu et la tige horizontale bien insérée dans le fourreau.</div><img loading="lazy" src="img_app/61211f3744.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
-        <div class="iitem"><div class="inum">7</div><div style="flex:1"><div class="it">Installation terminée !</div><div class="id" style="color:rgba(255,255,255,.4);font-size:11px;margin-bottom:4px;font-style:italic">Installation complete!</div><div class="id">Votre drapeau rectangulaire est prêt à être utilisé.</div><span class="itag tg">✓ Prêt à l'utilisation</span><img loading="lazy" src="img_app/d5fb9635a9.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">1</div><div style="flex:1"><div class="it">Assemblez les 3 sections du mât principal</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Assemble the 3 main pole sections in order</div><div class="id">Vissez les 3 sections les unes dans les autres dans l'ordre indiqué. Serrez fermement.</div><img loading="lazy" src="img_app/5d192b9c70.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">2</div><div style="flex:1"><div class="it">Insérez la tige horizontale en aluminium</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Insert the aluminum horizontal rod into the top sleeve</div><div class="id">Insérez la tige horizontale complètement dans le fourreau supérieur du drapeau.</div><img loading="lazy" src="img_app/3bdc0012b5.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">3</div><div style="flex:1"><div class="it">Poussez jusqu'à l'emplacement complet</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Push the rod until fully seated</div><div class="id">Aucune partie de la tige ne doit être visible à l'extérieur du fourreau.</div><img loading="lazy" src="img_app/3992f65408.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">4</div><div style="flex:1"><div class="it">Fixez le drapeau sur le mât via le support rotatif</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Attach the flag to the pole using the rotating clip</div><div class="id">Ouvrez le support rotatif et insérez l'embout de la tige horizontale dedans.</div><img loading="lazy" src="img_app/b9d305d536.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">5</div><div style="flex:1"><div class="it">Installez le mât sur le piquet de pelouse</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Install the pole onto the ground spike</div><div class="id">Insérez le mât assemblé dans le piquet jusqu'au fond. Vérifiez qu'il soit bien droit.</div><img loading="lazy" src="img_app/b5351fe189.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">6</div><div style="flex:1"><div class="it">Vérifiez la tension du drapeau</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Check the tension of the flag</div><div class="id">Le drapeau doit être bien tendu et la tige horizontale bien insérée dans le fourreau.</div><img loading="lazy" src="img_app/61211f3744.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
+        <div class="iitem"><div class="inum">7</div><div style="flex:1"><div class="it">Installation terminée !</div><div class="id" style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:4px;font-style:italic">Installation complete!</div><div class="id">Votre drapeau rectangulaire est prêt à être utilisé.</div><span class="itag tg">✓ Prêt à l'utilisation</span><img loading="lazy" src="img_app/d5fb9635a9.jpg" style="width:100%;border-radius:8px;display:block;margin-top:12px"/></div></div>
       </div>
 
       <div style="margin:28px 0 20px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px">Photos d'assemblage</div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px">Photos d'assemblage</div>
         <div style="display:flex;gap:10px;margin-bottom:14px">
           <button onclick="showRectPhoto(1)" id="rpb1" style="width:38px;height:38px;border-radius:50%;background:var(--red);border:none;color:#fff;font-size:15px;font-weight:900;cursor:pointer;font-family:var(--font-dsp);transition:all .18s;opacity:.5" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">1</button>
           <button onclick="showRectPhoto(2)" id="rpb2" style="width:38px;height:38px;border-radius:50%;background:var(--red);border:none;color:#fff;font-size:15px;font-weight:900;cursor:pointer;font-family:var(--font-dsp);transition:all .18s;opacity:.5" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">2</button>
@@ -889,7 +889,7 @@ fr:{
   promo_cta:"Voir la promo du moment →",promo_cta2:"Configurer ma commande",promo_fine:"La promo s'ouvre sur Facebook, dans un nouvel onglet.",
   qr_t:"Faites fabriquer votre <b>code QR personnalisé</b>",qr_l1:"Une fiche contact à votre image, hébergée chez nous : un scan, et vos coordonnées entrent dans le téléphone de vos clients.",qr_l2:"<b>15 $ par année</b>, taxes en sus : on met votre fiche à jour sans réimprimer vos cartes.",qr_l3:"Votre logo au centre, si vous le voulez.",qr_cta:"Demander mon code QR",
   f1t:"Livraison rapide",f1d:"<ul><li>7 à 10 jours ouvrables après réception du paiement et approbation de l'épreuve</li><li>Expédition partout au Canada</li><li>Numéro de suivi fourni dès l'envoi</li><li>Signature requise à la livraison</li><li>Emballage sécurisé protégeant les drapeaux</li></ul><span class='tip-badge'>Livraison au Québec et Canada</span>",
-  f2t:"Impression HD couleur",f2d:"<ul><li>Impression par <strong style='color:#fff'>sublimation haute définition</strong></li><li>Tissu <strong style='color:#fff'>polyester 110 g</strong> de base — résistant aux intempéries</li><li>Couleurs éclatantes, tenues en plein air</li><li>Impression pleine surface, bords compris</li></ul><span class='tip-badge'>⭐ Option 130 g Glossy disponible</span><div style=='font-size:11.5px;color:rgba(255,255,255,.55);margin-top:6px'>Le 130 g Glossy fait ressortir les couleurs davantage — idéal pour un impact visuel maximum.</div>",
+  f2t:"Impression HD couleur",f2d:"<ul><li>Impression par <strong style='color:#fff'>sublimation haute définition</strong></li><li>Tissu <strong style='color:#fff'>polyester 110 g</strong> de base — résistant aux intempéries</li><li>Couleurs éclatantes, tenues en plein air</li><li>Impression pleine surface, bords compris</li></ul><span class='tip-badge'>⭐ Option 130 g Glossy disponible</span><div style=='font-size:12px;color:rgba(255,255,255,.55);margin-top:6px'>Le 130 g Glossy fait ressortir les couleurs davantage — idéal pour un impact visuel maximum.</div>",
   f3t:"Beach & Rectangulaire",f3d:"<ul><li><strong style='color:#fff'>Beach Flag</strong> — forme arquée, mât fibre de verre<ul style='margin-top:4px;color:rgba(255,255,255,.7)'><li>Formats : 2,5 m · 3,5 m · 4,5 m · 5,5 m</li><li>Découpes : concave, convexe, flamme ou droite</li></ul></li><li><strong style='color:#fff'>Rectangulaire</strong> — oriflamme droite, poteau droit<ul style='margin-top:4px;color:rgba(255,255,255,.7)'><li>Formats : 1 m · 2,5 m · 3,5 m</li></ul></li></ul><span class='tip-badge'>Personnalisation complète</span>",
   f4t:"À partir de 178,95 $",f5t:"Votre fichier, vérifié gratuitement",f5d:"<ul><li><strong style='color:#fff'>Vous avez votre visuel ?</strong> On le vérifie gratuitement avant l'impression et on vous signale ce qu'on y repère.</li><li>C'est vous qui faites les corrections.</li><li><strong style='color:#fff'>Vous ne pouvez pas les faire, ou vous n'avez pas de visuel ?</strong> Notre équipe s'en occupe, moyennant des frais annoncés et acceptés avant de commencer.</li></ul><span class='tip-badge'>Vérification gratuite</span>",f6t:"Accessoires & Bases",f6d:"<ul><li><strong style='color:#fff'>Base spike</strong> — s'enfonce dans le sol (pelouse, terre)</li><li><strong style='color:#fff'>Base croix</strong> — stable sur surface dure (béton, pavé)</li><li>Mât <strong style='color:#fff'>fibre de verre</strong> 3&nbsp;sections (2,5m &amp; 3,5m) ·&nbsp;4&nbsp;sections&nbsp;(4,5m) ·&nbsp;5&nbsp;sections&nbsp;(5,5m)</li><li>Housse de transport incluse selon le modèle</li></ul><span class='tip-badge'>Base incluse selon la configuration</span>",f4d:"<ul><li>Beach Flag 3,5 m simple face à partir de <strong style='color:#fff'>178,95 $</strong></li><li>Kit : toile + mât fibre de verre + base pic à pelouse</li><li>Double face disponible en option</li><li>Paiement complet par carte de crédit ou virement Interac</li><li><strong style='color:#fff'>Vérification de votre fichier</strong> incluse</li></ul><span class='tip-badge'>+ taxes applicables</span>",
   s1h:"Quel type de drapeau ?",s1p:"Choisissez le format adapté à votre espace.",

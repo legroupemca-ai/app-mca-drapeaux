@@ -87,3 +87,9 @@
 #loupe-bases .lb-suiv{right:10px}
 #loupe-bases .lb-compte{text-align:center;font-size:13px;color:#a3a3a8;margin-top:6px}
 #loupe-bases{padding-bottom:84px}
+/* Formulaire : erreurs lisibles sur le fond pâle sarcelle + résumé « il manque » au-dessus du bouton (Christian 2026-12-23 17 h 04) */
+#devis .ferr{color:#B42318;font-weight:600}
+#devis .inval{border-color:#B42318 !important;box-shadow:0 0 0 3px rgba(180,35,24,.15)}
+#devis .form-manque{width:100%;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#FDECEA;color:#8A1C12;
+ border:2px solid #B42318;font-weight:700;font-size:16px;line-height:1.35}
+#devis .form-manque[hidden]{display:none}

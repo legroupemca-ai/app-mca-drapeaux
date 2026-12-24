@@ -349,9 +349,13 @@ h2{font-family:var(--titre);font-variation-settings:"wdth" 108;font-size:clamp(1
 .carte-flip{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1400px;
   transform:rotate(-3deg);transition:transform .6s var(--ease)}@media(hover:hover){.cartes-bloc:hover .carte-flip{transform:rotate(0)}}
 .carte-flip .carte-photo{transform:none}@media(hover:hover){.cartes-bloc:hover .carte-flip .carte-photo{transform:none}}
-.carte-int{display:grid;width:100%;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.carte-int{display:grid;width:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.65,0,.35,1)}
 .carte-int img{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  transition:opacity 0s linear .4s}
+  transition:opacity 0s linear .3s}
+.carte-flip.vol{animation:carte-leve .6s cubic-bezier(.65,0,.35,1)}
+.carte-flip.vol .carte-photo{animation:carte-ombre .6s cubic-bezier(.65,0,.35,1)}
+@keyframes carte-leve{50%{scale:1.08}}
+@keyframes carte-ombre{50%{box-shadow:0 44px 70px -18px rgba(0,0,0,.5)}}
 .carte-int .carte-verso{opacity:0}
 .carte-flip[aria-pressed="true"] .carte-recto{opacity:0}
 .carte-flip[aria-pressed="true"] .carte-verso{opacity:1}
@@ -371,7 +375,7 @@ h2{font-family:var(--titre);font-variation-settings:"wdth" 108;font-size:clamp(1
 @keyframes onglet-tour{to{transform:rotate(360deg)}}
 @keyframes onglet-pouls{0%,100%{box-shadow:0 0 0 0 rgba(11,122,112,.45)}60%{box-shadow:0 0 0 10px rgba(11,122,112,0)}}
 @media(prefers-reduced-motion:reduce){.onglet-ico,.carte-onglet{animation:none}}
-@media(prefers-reduced-motion:reduce){.carte-int{transition:none}}
+@media(prefers-reduced-motion:reduce){.carte-int{transition:none}.carte-int img{transition:opacity .25s linear 0s}.carte-flip.vol,.carte-flip.vol .carte-photo{animation:none}}
 .carte-opts{display:grid;gap:18px}
 .carte-opts .rangee{display:flex;flex-direction:column;gap:8px}
 .carte-opts .et{font-size:12px;color:var(--gris-fonce)}
@@ -1824,7 +1828,11 @@ addEventListener('scroll', () => {
     tab.classList.toggle('est-verso', v);
     tab.setAttribute('aria-label', tab.dataset[(LANG==='fr'?'fr':'en') + (v ? 'Label2' : 'Label')]);
   }
-  function basculer(){ flip.setAttribute('aria-pressed', verso() ? 'false' : 'true'); maj(); }
+  function basculer(){
+    flip.setAttribute('aria-pressed', verso() ? 'false' : 'true'); maj();
+    if(!reduit){ flip.classList.remove('vol'); void flip.offsetWidth; flip.classList.add('vol');
+      clearTimeout(flip._vol); flip._vol = setTimeout(() => flip.classList.remove('vol'), 650); }
+  }
   window.majCarteOnglet = maj;
   function boucle(){
     clearTimeout(timer);

@@ -1588,7 +1588,7 @@ const onglets = document.getElementById('onglets');
 const portes = document.getElementById('portes-gal');
 const apercu = document.getElementById('apercu-gal');
 
-fetch('galerie.json?v=2').then(r => r.json()).then(d => {
+fetch('galerie.json?v=3').then(r => r.json()).then(d => {
   if (Array.isArray(d)) d = {drapeaux: {fr: 'Drapeaux', en: 'Flags', photos: d}};
   GALS = d; CAT = Object.keys(d)[0];
   const dr = GAL_DE(CAT), ca = GAL_DE('cartes');
@@ -1614,7 +1614,7 @@ function rendreGalerie(){
   onglets.innerHTML = cats.map(c =>
     `<button type="button" role="tab" data-cat="${c}" aria-selected="${c === CAT}">${GALS[c][LANG]}<span>${GAL_DE(c).length}</span></button>`).join('');
   gal.innerHTML = GAL_DE(CAT).map((p,i) =>
-    `<figure data-i="${i}" tabindex="0" role="button" aria-label="${p[LANG]}"><img src="${wp('s/gal/'+p.f)}" alt="${p[LANG]}" loading="lazy" decoding="async">
+    `<figure data-i="${i}" tabindex="0" role="button" aria-label="${p[LANG]}"><img src="${wp('s/gal/'+p.f)}" alt="${p[LANG]}" loading="lazy" decoding="async"${p.w ? ` width="${p.w}" height="${p.h}" style="background:url(${p.lq}) center/cover"` : ''}>
      <figcaption>${p[LANG]}</figcaption></figure>`).join('');
   gal.querySelectorAll('figure').forEach((f,i) => {
     f.style.transitionDelay = (i%3)*70 + 'ms';
@@ -1662,7 +1662,15 @@ function ouvrir(i){
   const GAL = GAL_DE(CAT);
   iCourant = (i + GAL.length) % GAL.length;
   const p = GAL[iCourant];
+  /* Aperçu flou TOUT DE SUITE, à la bonne taille, pendant que la grande photo arrive (2026-12-24) */
+  if (p.w) {
+    const marge = 2 * Math.min(48, Math.max(12, innerWidth * .04));
+    const k = Math.min((innerWidth - marge) / p.w, innerHeight * .8 / p.h, 1);
+    loupeImg.style.width = Math.round(p.w * k) + 'px'; loupeImg.style.height = Math.round(p.h * k) + 'px';
+    loupeImg.style.background = `url(${p.lq}) center/cover`;
+  } else { loupeImg.style.width = loupeImg.style.height = loupeImg.style.background = ''; }
   loupeImg.src = wp(`s/gal/${p.f}`); loupeImg.alt = p[LANG];
+  [iCourant - 1, iCourant + 1].forEach(j => { new Image().src = wp(`s/gal/${GAL[(j + GAL.length) % GAL.length].f}`); });
   loupeLeg.textContent = p[LANG];
   loupeCpt.textContent = `${iCourant+1} / ${GAL.length}`;
   if (!loupe.classList.contains('ouvert')) {

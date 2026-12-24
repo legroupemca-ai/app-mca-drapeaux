@@ -1,199 +1,310 @@
 {
-  "drapeaux": {
-    "fr": "Drapeaux",
-    "en": "Flags",
-    "photos": [
-      {
-        "f": "g01.jpg",
-        "fr": "Drapeau bord de route",
-        "en": "Roadside flag"
-      },
-      {
-        "f": "g02.jpg",
-        "fr": "Drapeau · entrée boutique",
-        "en": "Store entrance flag"
-      },
-      {
-        "f": "g03.jpg",
-        "fr": "Drapeau couleurs Québec",
-        "en": "Quebec colors flag"
-      },
-      {
-        "f": "g04.jpg",
-        "fr": "Drapeau impression couleur",
-        "en": "Full color print flag"
-      },
-      {
-        "f": "g05.jpg",
-        "fr": "Drapeau résidentiel",
-        "en": "Residential flag"
-      },
-      {
-        "f": "g06.jpg",
-        "fr": "Uniburger · drapeau rouge",
-        "en": "Uniburger · red flag"
-      },
-      {
-        "f": "g07.jpg",
-        "fr": "Concessionnaire auto",
-        "en": "Car dealership"
-      },
-      {
-        "f": "g08.jpg",
-        "fr": "Salon de coiffure",
-        "en": "Hair salon"
-      },
-      {
-        "f": "g09.jpg",
-        "fr": "Béton provincial",
-        "en": "Concrete company"
-      },
-      {
-        "f": "g10.jpg",
-        "fr": "Drapeau plume · extérieur",
-        "en": "Feather flag · outdoor"
-      },
-      {
-        "f": "g11.jpg",
-        "fr": "Car show · drapeaux",
-        "en": "Car show · flags"
-      },
-      {
-        "f": "g12.jpg",
-        "fr": "Camion béton · drapeau",
-        "en": "Concrete truck flag"
-      },
-      {
-        "f": "g13.jpg",
-        "fr": "Liquidation · drapeau",
-        "en": "Liquidation flag"
-      },
-      {
-        "f": "g16.jpg",
-        "fr": "Tires and Wheels Sales",
-        "en": "Tires and Wheels Sales"
-      },
-      {
-        "f": "g17.jpg",
-        "fr": "Marchés publics",
-        "en": "Public markets"
-      },
-      {
-        "f": "g18.jpg",
-        "fr": "À vendre · drapeaux",
-        "en": "For sale · flags"
-      },
-      {
-        "f": "g19.jpg",
-        "fr": "Commerce · drapeau",
-        "en": "Business flag"
-      },
-      {
-        "f": "g20.jpg",
-        "fr": "Camion · drapeau bleu",
-        "en": "Truck · blue flag"
-      },
-      {
-        "f": "g22.jpg",
-        "fr": "Service événementiel et traiteur",
-        "en": "Catering & event service"
-      }
-    ]
-  },
-  "cartes": {
-    "fr": "Cartes, menus et imprimés",
-    "en": "Cards, menus and prints",
-    "photos": [
-      {
-        "f": "c12.jpg",
-        "fr": "Cartes Le Groupe MCA",
-        "en": "Le Groupe MCA business cards"
-      },
-      {
-        "f": "c02.jpg",
-        "fr": "Menus Famous Dog",
-        "en": "Famous Dog menus"
-      },
-      {
-        "f": "c03.jpg",
-        "fr": "Cartes Fringues et Vous & Filles",
-        "en": "Fringues et Vous & Filles business cards"
-      },
-      {
-        "f": "c04.jpg",
-        "fr": "Cartes Service de Pneus MG",
-        "en": "Service de Pneus MG business cards"
-      },
-      {
-        "f": "c05.jpg",
-        "fr": "Certificats-cadeaux Liquidation Lise",
-        "en": "Liquidation Lise gift certificates"
-      },
-      {
-        "f": "c06.jpg",
-        "fr": "Cartes de fidélité Touched by Luce",
-        "en": "Touched by Luce loyalty cards"
-      },
-      {
-        "f": "c07.jpg",
-        "fr": "Cartes Rachel Beauregard, coiffeuse",
-        "en": "Rachel Beauregard hairstylist business cards"
-      },
-      {
-        "f": "c08.jpg",
-        "fr": "Cartes K&Z Boutique",
-        "en": "K&Z Boutique business cards"
-      },
-      {
-        "f": "c09.jpg",
-        "fr": "Cartes rendez-vous Styliste Jade",
-        "en": "Styliste Jade appointment cards"
-      },
-      {
-        "f": "c10.jpg",
-        "fr": "Cartes Idée Propre",
-        "en": "Idée Propre business cards"
-      },
-      {
-        "f": "c11.jpg",
-        "fr": "Cartes de fidélité Jardins J&B",
-        "en": "Jardins J&B loyalty cards"
-      },
-      {
-        "f": "c13.jpg",
-        "fr": "Cartes Animo & Compagnie",
-        "en": "Animo & Compagnie business cards"
-      },
-      {
-        "f": "c14.jpg",
-        "fr": "Dépliant La Société du Pinball",
-        "en": "La Société du Pinball brochure"
-      },
-      {
-        "f": "c19.jpg",
-        "fr": "Dépliant La Société du Pinball (intérieur)",
-        "en": "La Société du Pinball brochure (inside)"
-      },
-      {
-        "f": "c17.jpg",
-        "fr": "Cordons La Société du Pinball",
-        "en": "La Société du Pinball lanyards"
-      },
-      {
-        "f": "c18.jpg",
-        "fr": "Cordon La Société du Pinball",
-        "en": "La Société du Pinball lanyard"
-      },
-      {
-        "f": "c15.jpg",
-        "fr": "Cartes PVC — passes VIP Salon du Pinball",
-        "en": "PVC cards — Salon du Pinball VIP passes"
-      },
-      {
-        "f": "c16.jpg",
-        "fr": "Affiche Salon du Pinball",
-        "en": "Salon du Pinball poster"
-      }
-    ]
-  }
+ "drapeaux": {
+  "fr": "Drapeaux",
+  "en": "Flags",
+  "photos": [
+   {
+    "f": "g01.jpg",
+    "fr": "Drapeau bord de route",
+    "en": "Roadside flag",
+    "w": 900,
+    "h": 900,
+    "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACQBQCdASoYABgAPu1eqE6ppKOiMBgMATAdiUAABbbh3R9I8Yd4YJmy/eA9yPHuYvHNBPjmAAD+0ysYtQEjY2S8P1oz0fJKxvCXUF8FxFe9r/qaYF+rATyVL+46juEhht0J8Xiroip/cY/YmvE7R+ctS3RdnKxhDnzDlFeSD5Yd4hZuAQjQu8Z0wJWUBEAUw5kQmfaeyxDYAe+WddHWcAUZeLpJL9c+c1Fll5PS0ytuDmJxoGhYmNQAAAA="
+   },
+   {
+    "f": "g02.jpg",
+    "fr": "Drapeau · entrée boutique",
+    "en": "Store entrance flag",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASoYABgAPu1sq1EppiOiqAqpMB2JZADMXa5AcbvM3zvOWFlpb09TQeV/96u2nU7yAAD94hT6X3Qld2z/NtHLG4HzoJb3WtrpXSTa5BAvBNbeyFdkp7dkeaT7otueCO3uLuyavUVnMdoOCmNB7L/icRk4qLBkI+FVIvmfXDkbvZ9T13P9nEOi1LFaOM4A/klKFTMtqQuxKwuB9japd4GD5e5OUZOrP8qIHLX8b8LbJV1mWzMAWuDpP0dti1C4dxYAAAA="
+   },
+   {
+    "f": "g03.jpg",
+    "fr": "Drapeau couleurs Québec",
+    "en": "Quebec colors flag",
+    "w": 787,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRm4BAABXRUJQVlA4IGIBAACwBwCdASoYACsAPu1msFEppSSiqrgKATAdiWoAuzMEwH3/7NQWwHXkQxyLjh/sBlRa80qpNHOqsYj94TTX3CLMIwpYC21YAM4qg9Wk7YCeSl3bgI5DxPa6CRloJYO+3cl8OjejP0kULkl6RULn1cVEKw7IUl/dvyY1OyC1L8nP/OuUikDb5W5g5zrDedl+AAbMvuKkSB8v391Q3tjGOcIgqBBUg7EYrmGcYTXOb30rgbx+Ubp80IE4eLjWdOkaWc+1DtBro1hb9F63k3M0YTV9EmABcPTDhZln9bOU5s081E7igGU7NTpu8Evcf/CYksLUtiwLkT9fe/LJSBd8MLvqF1emUi9e2ilAP3RJ55DQ8oYny5Wu+6qFi9ldrg4wQUSDjUDs+nr5l7kuZ9er93KnODDy1ewHeLNHof1jlIsAjHYN74PrYZX4Pax/1ON70d1M4kgJ4jeoieh6veEZRc3jAAA="
+   },
+   {
+    "f": "g04.jpg",
+    "fr": "Drapeau impression couleur",
+    "en": "Full color print flag",
+    "w": 787,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAABQBgCdASoYACsAPuliqU2pJaQiKq35IB0JYgDA3BAbYTEYwnPmvyeSH9QCJg4j6tWwAu863p92PwmAAAD+6CeZ8r74lZM8vPgpDP7hW8AnJonRbTB8KHWsryxO6r68S3aX1mVbRdU5wKoFpPWiLw3m6xjQFQvkfUf8ons4WO3vFgZHQ7CUlUzLxr/PeWu0j6ihbdyCM05zD5CQsJn1X6LKlqOtJwsFlEPFP5yHlxyZvuzv5lDOpj+ezXqvxLk0hCvmo2wMbCmXCkcl9ShibTtd6QrZ2/O5VL6MQOWCx9+YgKSjS8FoAZN2ZaFKgN20pQ9LP7Etmijfmc9LoULtpGPoAAA="
+   },
+   {
+    "f": "g05.jpg",
+    "fr": "Drapeau résidentiel",
+    "en": "Residential flag",
+    "w": 787,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRlYBAABXRUJQVlA4IEoBAAAQBwCdASoYACsAPu1mrlKppKQiqrgIATAdiWIAwdK5HZZjVREknHfzFwoohSoO+E0Pp4ODE1q0KqhKEod0reMtwADONLqhm9uGOCF1Gcz/IajNFLXOF13AZLUYRG06Yt639Muo3U+lf4Esz+CDzyeLJizTXGZ7eb0JLa14ctAEj+yYVs5nXHtV/iL3wfV8LBozuJw9lP0Tl8BA+OaO6DRMYrLrxkEJEUCZaskmxsasujwmGbdMbpZ4ZYf4WoceaUCijxQ1HKEL2L3w4j7CZEriYiRHYyH429+h1rsL9JEAs/NPQ1E5ZlZw9C4neflK2ZEcKSG07R4cEpg2u32c99oUuNezQmIqDIX8PZ/GXXTzSUEdBsbKh1tYZ/XiptYUC0seekrJueENJO5eczrqPSVWJYh/0ZTBfitn47RBBGgd8IoRxK9AbYnhAAA="
+   },
+   {
+    "f": "g06.jpg",
+    "fr": "Uniburger · drapeau rouge",
+    "en": "Uniburger · red flag",
+    "w": 1050,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAABQBQCdASoYACAAPu1gqE2ppaOiMAgBMB2JbAC+SYz4ZnrhEr5fXzzKSeHx0puHVwjSeKAA3iNRlxdeXISwLaFW+Yx/wp+OXNTdx3hJT6s90SOkqFrXRoZ70/mNpX0vxIzh1zjTO6NMcExvENsdC/y5tuUtnEpE2fe3/hY4hS1Zhyt2u9ci8/KdltRSCRUJ9yM+AI9R72Szbjusvi1GkwhBH31fL5yX5DfW2khguNHutBi7CZYNpmaXA16p5phrkJPb96w6aobAkoXlt6YcD2/CWnF6vl1riw9FLxQ8FkQZ1KtllYuSaHVWaxogCeldVxllGAAA"
+   },
+   {
+    "f": "g07.jpg",
+    "fr": "Concessionnaire auto",
+    "en": "Car dealership",
+    "w": 1400,
+    "h": 1050,
+    "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBACdASoYABIAPu1orlCppaQiqAqpMB2JYgCsAAlest9NSae+Ek99Q+AA/tlZ7nYMWMbF4lXmJ0Ck5zLn0kw6RfQFeVY75+iL1JUI+ffdsHFshlQ1L3tClW5k20X+3nKlG2br1OjwRRNVRwBimUebVz+jIthmpdnRZ6Q9QRxkChjZlCkNubYkx7GmjHUT7FhoxV4IK0kNX7xQzbUGogwA"
+   },
+   {
+    "f": "g08.jpg",
+    "fr": "Salon de coiffure",
+    "en": "Hair salon",
+    "w": 649,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAACwCQCdASoYADQAPu1mqk+ppSOiLBVcyTAdiUAX3no424yPs7zIFd/e8gRejyB26R1kC/RycGMxXhxCWRgB/6BLz1+lo2lqnGS7nKBJTyxDT1vpuK5nAAD97il7nX7azaCpjLN9Rjv9SJMoDzUtMK/CcXUXfFSm3YSFe9WzfIBW8MhnUQ6E78dOJfrZ313iEakT5PkkocK1nBLcMU4Z3Fq6qo1fbV22EgIixlhlFuugLL0Od3vD+LUm8LLA4bpl5aYePkv9H2KFRpPquYcvD3qN16CE1KGWhoAvG5SzWffr16FmeNnlLC75x3ozMFGxxWj1G+dRtcDp2AHu38NYiPMyEXYOmStVgCLPQSyT6Peg4mjaUBIEhoqikBirohoqcqrBIKq1DTT3Bdhq4xlkeJ6s+Yg62vLjCoepSwUoeKTs46UmBdhOyBsQv35btlJXGnwPVHZ0vvjAsPJw4zZLR23ZgMjarcz3VZc9YpZjbA2CsPJgRLyvqyKMVQou+0nHryrlHYaAJo2+GCLVU+QgsYhkW6iduYTWDcRTyJXAytsiILTx+iGA2HhDCmsQqrDMlsXGDwgAAAA="
+   },
+   {
+    "f": "g09.jpg",
+    "fr": "Béton provincial",
+    "en": "Concrete company",
+    "w": 1400,
+    "h": 1050,
+    "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAwBQCdASoYABIAPu1sq1EppaOiqAqpMB2JYwDE2BEdTFEofuQjwvk+awPQUHAFlu4EcAD+x3neAjLQ0/9kA7ZSfhdc8QGtgaitfE2EfENA3cF81wX/tjsBEp/s1wVRXdLNez0SXumgc9u6HKwCRv+CCliXjB+c9XnYTFmkdL/wJI7KjHpzhPYy88A5VKDuPdbhP5Ejg2Tmy0xygMfL/G+SlkQ37pjjlhNtBnzDQ5kwgOOXZz5WSgQTAAA="
+   },
+   {
+    "f": "g10.jpg",
+    "fr": "Drapeau plume · extérieur",
+    "en": "Feather flag · outdoor",
+    "w": 1050,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAABwBQCdASoYACAAPu1kqE2ppaOiMAgBMB2JbACxDMoIAAHVxji/qm9z8OhRjLYRA32THKwAAPW2w+CbCgdnefxh+y62ZdYCDh+FhOgYsgoa7dVK3gV6P+1PYqN4Kr0zDPDtzc0MiLRwVEyjR4WgGR8mWnKfTZWIEvpcVqiQx0csSDAPQ5zSuxKB8LPyRu4oN+zwCzJ39xCl/MJY2C1F2bM4HEXxu+QP5KjzzTbX83D190W34VQ+33P4awp+U2FRsntHa+kHHu0hXlWSwZpRn3TuqSjjR/34B4fWRSAx/yoiswYFH8OmajjLwFjcrjBB0WSB/9lddv/YAAAA"
+   },
+   {
+    "f": "g11.jpg",
+    "fr": "Car show · drapeaux",
+    "en": "Car show · flags",
+    "w": 1050,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAABwBQCdASoYACAAPu1iqU2ppaQiMAgBMB2JYgCsBa9xgKpParlGlBPNyZWsg7ti6wzFUg4MAP6iahBFGHD9jR28e1ZOKNCJyE58RAbG79W6K19zgB6VoPSEt9vCL8kmX+ZGubXHIMnhmsjwX2/nOOfbHzkbblYuhcmYlrm8vm/z9B5Dv82iqLB5DOkwutY5e180xnuqvognwUxailg4QtJk5px0671968lF+E26chtNa6YojJkp7aqBpePZv0zbawebUFMS1dkKEWTvemt+cS+t9fLdkvQLLEAx5ap6sys1YJ28etQCZr5Q/5krvgxuN7P6x+zPV0PzlCKqTlCHYH1Y4k9Q0Vu7oI0yMo6z24T3C3jscy+HDlUwAAA="
+   },
+   {
+    "f": "g12.jpg",
+    "fr": "Camion béton · drapeau",
+    "en": "Concrete truck flag",
+    "w": 1400,
+    "h": 1050,
+    "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASoYABIAPu1aq04ppKQiMBgMATAdiWMArhwNusy9/M7Njz2sEo/YFkEXAAD+bQRZyCkJC6/Y61pXNiqVCXybuwQ54kgWpy8NofYzGz16xnhRjMok1Etgm3WT8QZ8wPwKcLJk103xZPpjtkusoIHY1WgphBzL40mq0Ky6CyJxL7JPrQDrxdDDgXzpoXN8xSz6hv36k1rChSZcAAAA"
+   },
+   {
+    "f": "g13.jpg",
+    "fr": "Liquidation · drapeau",
+    "en": "Liquidation flag",
+    "w": 574,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAABQCgCdASoYADsAPu1oq1AppaOirAgBMB2JZADK58GEiJAt1jWjysge6+ZlI11ozjbLGHvuJtoy8+JPK9lwriVxQVRmJo1ZoC9wmZc5aU8P8PhMFyUuJ81cMnz4APqcJxxvFSHXFPLg3TheF0zq/Y1Z1zx38+oZTtSvdSPkeq3qYkXiz50cM0y8q1FLlep2wa6hLWnUYyzIGHqU1CVhhrbyf13lXsDZrdy/Gu4BSk8wB3wtoCXejPs0828TunOMYQLuVxS+9LnhwhmXaR6+lUUlnRXx/0LZaCTJ1U6RblhURRnkpErpBH4AfGg3dTu4zGA+PkwuAq0i5c4MVyhoYQuT94fFUQnMjqoTAIuwgYOCyg+LW43wmO3ze4m55LTtvlA8XGVGZbEW8ejBZ8OwdF3PkCqX6acvDxldraH6vn7nz/uuUj3fl3NDtiF5cjdTrOEPjLe3ivuf3iP66nsug8lcpCdRN/kCOlZ5fne5hYcIM1qu2+7eMX3ebV9sdE/MvmOo92O5mXK/zwDQztiEf06yED0n2L5SmRszCMOiOUjGbI348L2i7SCDLemytRKUxScJujeQAAA="
+   },
+   {
+    "f": "g16.jpg",
+    "fr": "Tires and Wheels Sales",
+    "en": "Tires and Wheels Sales",
+    "w": 933,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAACQBgCdASoYACQAPu1oq0+ppaOiJW5hMB2JZQC7AEe6JuqeSiBVc8TwlvbItGiEhpSSvC+AE3Wp6Mz3nv4AAP7zy+tq1/m/zA5LbPwLCd2B27CEzceC4uZVpAJ9R+EqFxAVk1AFl+NAmUHY+IOSelfw654FmDGxUTZbQ4oR7seqONK+O1WqGYZvYdcFdYXF6HfC6uh69W+U52er2YIZOPvwcZSULMHpVXfT3XL3sd+jrjYEpdUJXZNj8jBHUBE75Vr1Bj0JlG/1koIBF+cKtZ6dHT0FNhRMwwWnh21bRST/ERaJdoOfHuEKWrFvmFiVPsIglXgAAAA="
+   },
+   {
+    "f": "g17.jpg",
+    "fr": "Marchés publics",
+    "en": "Public markets",
+    "w": 1050,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRmoBAABXRUJQVlA4IF4BAADQBgCdASoYACAAPu1gp02ppSOiMAgBMB2JbACsMyX/baAlklQAWCxvSRZ/m7n3ppcl21hNOi+j42Lc6kSfd4AA8mRkPsXeToqUx/OaTs9zvYwwMXtTcWUn+UYeDPPFwmqshN5Ng8/AWJ8LNA99BW5cVfjx18e8+6hobRg0baq0WBR/Ga7gNmVPB7u0spzsuj6MRdM2P+BXO2DCr2M7JvN+f3zCfVw4DZyMQqiu137mcNE4Xd6pYnTMb6EhkwniUIuMIGTd9TvL8XPHq9ryKzXMN7Lr0A4VhYZq1vTbUK6p4EHs1v8x/T9ApgbcuXr57YftSNUXLHBQpJVA8/tbN2JWfdUJJAqH2zfqf/KMcIpjhuk+XPTsV+jDIFHgjGFcfraR+H6pxuZKq9sKdat7OPdBPXp/9wgNbKc7OONGI5zNM1vUBLKXGiG1Ke34SQN5iBMDFIUhBypN9/Jj6rAAAA=="
+   },
+   {
+    "f": "g18.jpg",
+    "fr": "À vendre · drapeaux",
+    "en": "For sale · flags",
+    "w": 1400,
+    "h": 933,
+    "lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBhQBA/4fs9Bg1tzw+cWDXAA/uZPpPqtNDx0puidpt9aKgs28+xOCkn1ZPI6H1k2xQ2UUr7Ov+z1GdOhJTrtAmEvJsuYdNk0Nfb7xIT8kacE24UDs1Sltf1NTHANKHwGVXmAh7+B3Tm333aNEq9oprinKg5fesCfEyAA"
+   },
+   {
+    "f": "g19.jpg",
+    "fr": "Commerce · drapeau",
+    "en": "Business flag",
+    "w": 1400,
+    "h": 630,
+    "lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAAsAPu1iqU2ppaOiMAgBMB2JZQAAUrmvHaYT9B/+dhcZAAD+apY0boiXWULhx8+0y29Xkiq4GCN2m0YYArKRak4R3C5Ff9fUNqYamiu5j06UKVdrkc0vHERz/jmq9c2wAA=="
+   },
+   {
+    "f": "g20.jpg",
+    "fr": "Camion · drapeau bleu",
+    "en": "Truck · blue flag",
+    "w": 1400,
+    "h": 1050,
+    "lq": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoYABIAPu1krVAppSQjMBgIATAdiUAWHbGVC6yKizR2mG4xgIaiLz0AAP67Dkfx5Nk6tgl/RO4i5FydgvfSJ1CDz7viY7uiD+nAKbwCNZbTtcf9CoN52bQ5DoARLtXN0++nRtc7JSHuUqXjSHazmimhJAfMMd7f1WRFdrItU9I83QEYyKNX9DrfAd0rTaEL5mt+89ulJEzjf2hYJ2csAAAA"
+   },
+   {
+    "f": "g22.jpg",
+    "fr": "Service événementiel et traiteur",
+    "en": "Catering & event service",
+    "w": 1120,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAADwBQCdASoYAB4APu1gp02ppSMiMAgBMB2JYgC09BACv2t/hlQX9Kq+WGuXZauOT/ZU9K26KfikAAD+3yWPXI4/vWDj9DAzedtpZdQYyhypRurrVbSa/QgVVPM5PfeADRexxHrZg7vBBXxsg0KSuYs+33wcarUY1HqMnM6Hrg9R9vbUDQh9hRFsal+Ml5bTd0CXmrqClP+9aqI5h3rTAGULBCQd6RgjUPfShfHdxm3AKh8IAkOHtEjTXg+fA3CSe+BqDxMkoBEbLFXlCt4mhoCIMTDL6ybgMOpc0Z5atLVf3Q9agujoKD10riv/1OTP4N8L3IZ93XRuUHT3FbnwAAAA"
+   }
+  ]
+ },
+ "cartes": {
+  "fr": "Cartes, menus et imprimés",
+  "en": "Cards, menus and prints",
+  "photos": [
+   {
+    "f": "c12.jpg",
+    "fr": "Cartes Le Groupe MCA",
+    "en": "Le Groupe MCA business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBQCdASoYABgAPu1urVKppiQiqAgBMB2JagC7My/ltQdm0h7Az8qbbmFPp1YRIH6bwAD+jOvtyjaD6gXekyS+B22Y3p/Q+t+E32ZTylbBwpcwtMQ/EWcMtaBO3NXPyblTTNAY12GC/E+c8ypHfJ0sTWYxcyKDtJUTIeunmzUtqS4KBEHuD0BKgE2yGpVfSaIXW5ikVT/HPtPCIAqFBcjUnDzNoIGL6AAAAA=="
+   },
+   {
+    "f": "c02.jpg",
+    "fr": "Menus Famous Dog",
+    "en": "Famous Dog menus",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAAAQBgCdASoYABgAPu1urlIppiQiqAgBMB2JYgCdMsxOPZANbCLNyoHyVXGmJ+VFAed4LfwBYIwtXmAA1fYpqoDvJyddjOCQGbfkppuD+Wx/dL+8SHl6bnoe0b9hf1CJcj7XinNnPr+bPm1jAlhAJfvw3MmP1ayO27V9F1EVST1+XVhFor8iCFnCQHcxCsRxP81/qTVCnbVPyK4t9v7JYkp0N/dF10pPJo4xF4cSa7GbUgpAQ9RfSJ4VhtcgTOJAwudWYACXViqbTa7bxE3L5C54EIB3cErkoKMxHafNMCIUheTJKTnyuz8AAAA="
+   },
+   {
+    "f": "c03.jpg",
+    "fr": "Cartes Fringues et Vous & Filles",
+    "en": "Fringues et Vous & Filles business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoYABgAPt1apE2opSOiN/qoARAbiWUAzFgT1CgzuPRGserdy/FsvF8DKIAA4jIJMDFo1PHsf/8k8Epf9sDYUN+V0rddcYARiUt/IPFfnjZj5Bbc/iZJHExOg8q4ONSSSVgw/4hD+KNemvefdsCODDaDx2QmTohEKKO4F+JdrOozPJSVR+8pBWOVcNJT2F75uccixmOi5kCqQAAA"
+   },
+   {
+    "f": "c04.jpg",
+    "fr": "Cartes Service de Pneus MG",
+    "en": "Service de Pneus MG business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBACdASoYABgAPu1srVEppaQiqAqpMB2JZgAALm31A9MLA7/Nk13pwc5ugoAA/PJl2HWMJ0UHXjF1TH/bk0h7WIxFEzSGBVvIN8orlazJ1PNtlTNIXeIeBbS9A/RsylGAjSZPDUsaJ6CSnwmlaXXQuCFY9cjBdeNtXtNAJZtmUUH3cp+09j5HL1tiREW9XVi/L2H4CAvfH1EmHINrr0LvAtim03YnqeduAKNzNZoHcVLGAAA="
+   },
+   {
+    "f": "c05.jpg",
+    "fr": "Certificats-cadeaux Liquidation Lise",
+    "en": "Liquidation Lise gift certificates",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABQBQCdASoYABgAPu1wsFKppiSiqAgBMB2JbACdOUFS2hE3Lgd7sO+UwCJiMcTSlxB5JyAA/oLK6MBsPYpfp0PlvihGJAyHuwk8+Y8lxFCflXi2upxOuYsFNFA/QVEBNWz/d3zr0Du09REz0Y/B10y5e9LPOE0uUv3ZB+CcB65AoZYSuTwaZgjbeGGqsjTPDH6j4vw7ptfiP5xlHt33Di7sF4VxQZMJ8c72YJGMv8CtQVPWNwHW0GgZf0Ga76aK4shuns3nqWZcjG/tXIsAAA=="
+   },
+   {
+    "f": "c06.jpg",
+    "fr": "Cartes de fidélité Touched by Luce",
+    "en": "Touched by Luce loyalty cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBQCdASoYABgAPu1irVAppSQisBgIATAdiWIAnTMJwanwmTG/PY6T8xY1+aQ4aPTzKQAA/syUlF/R637JezbK4tVM8iy90fWj/sFOtijYJMYSQarECFY5X1xcG1j4tgE9WPpvCbPBGNUUxVwTrp02khVGsEPAiFB7jw+L5/h14C/q2Rc2n+od37sAVWnCHxw7lcnTX9g44BFRotLOLQQdxfBAAA=="
+   },
+   {
+    "f": "c07.jpg",
+    "fr": "Cartes Rachel Beauregard, coiffeuse",
+    "en": "Rachel Beauregard hairstylist business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACQBgCdASoYABgAPu1oqU+ppiOiKA1RMB2JbACdMwTGd6nxAYloE4OcmcoKPktwvVfdW0hiPvnWgPeBJ07gAM2J24PY7rTam8odXa9V2KexQXwWD13KtN+NH+jSueUiXnTDOlwCrawKXhA2x8rHWSvknMLtlOjIhdHY2cWFZCeSd+dUTUfHOqo8zn+Dm7i5XaAbwzXdyoAAsA8FiwX6TfFfURA2zpFx2Kb9D5GpyEHp8Kh9sirDsCLIwfHAVwS+eTmsuGf9QByzQfCG0ItC+VbdzWUdLVQHn2N+aqcZ8LhqjI4AAAA="
+   },
+   {
+    "f": "c08.jpg",
+    "fr": "Cartes K&Z Boutique",
+    "en": "K&Z Boutique business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBQCdASoYABgAPu1oqk+ppiOiKA1RMB2JZACdMoABqADWfO+Y84ph5skAuovtW8xgYAD9y4ADf1nS3+BBy4Aj6dyRz6sdO6U44hXxvWShBzidx28u4kk0SFGQ2CT7HUMqop8JEFsfgVDvtqrkFrq5No+DnKDIdb4P3hn+PVOEWCnvwXvxxzbINJiTwLxO524OePekR++Nh8FE7E3LmarpEGfyCYpafk55uKSOqJQv1flk4BKQMtAA"
+   },
+   {
+    "f": "c09.jpg",
+    "fr": "Cartes rendez-vous Styliste Jade",
+    "en": "Styliste Jade appointment cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAADQBQCdASoYABgAPu1qrlCppaQiqAqpMB2JYgCdMuur7CU/U20ZeVHzZaG5w4oZjcVxaMROygQAAPsFebVjMnHpCo5PwCZIqDC+Rg55xssg6KE2dLg8fWUzfNyTU+DHZL1OkNyba+eFr+0Ku1r0zsuTPK6WDmi4NJWEMW4yt+WygPN1UDvbtsMPO5Px4ri7KI/8/ndc79HpNeeSoM/VI7R6ZeIgCyfTqAYFHLelNcbQrTwwGhvnOsNGNDrDngdLSmI7IodEqyRW+7BPeQ0bHwAAAAA="
+   },
+   {
+    "f": "c10.jpg",
+    "fr": "Cartes Idée Propre",
+    "en": "Idée Propre business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAACQBgCdASoYABgAPu1ur1IppiQiqAgBMB2JbACdMoM6LKBdku8xgNLtxvtAb1cb2+i9odp8gF3Fo7f8dxaAAP5+RgEsiHcoJj5fmYbF+SjdbKG6N9bpzpH2YiDA442i7uaWyKH0zeS+0dUWoyRmiMB0VTnSxsCq1tCa87oPHt9mG717wxroxKO6Fp1CbPHTdzE90a8m6O8rRkH43n5/6H+DsP0rTmixzFBihq+xh4fIbGL57r/8JFTD4X/eVcfRmPVBp7fvPMz4YujudRwKMuCnSmNTOzWyMSDpSPoUO2x0mRKs9xMfNv92KF8v6LkqfqJYAA=="
+   },
+   {
+    "f": "c11.jpg",
+    "fr": "Cartes de fidélité Jardins J&B",
+    "en": "Jardins J&B loyalty cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADQBQCdASoYABgAPu1oqk+ppiOiKA1RMB2JagCsMt8lygtwgWK6c0Wz/bpYWEE2d8uNUDAO6vWAANtN8ApF+thnEVABW7TaVHs936yhHAjWcufUCaOBw23/VHvAsjUaQ+toPYFU6Mbz2QCCYF90m6HKB88tjnXMvjVXxktHrQCNjZ3ABFp6nulYEHN+Q3sUpxpFMF9xMmMSpb9bnjbRKX4ipn479ZpdX1NFO/UGCq7kINJRxDUUTrfE/Zw2zVn/D/b1BST62u1ZjXDv0v7Jiv5tseAQAA=="
+   },
+   {
+    "f": "c13.jpg",
+    "fr": "Cartes Animo & Compagnie",
+    "en": "Animo & Compagnie business cards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADQBQCdASoYABgAPu1orlCppaQiqAqpMB2JagCdMoCGte4AdG7vgZh9AAliNpSbNTYJLRKsS3YgANPaObPP0RN/Gtcgptwy6quoXnrfJFW2yhUKBCWG0bVlgtWOtQy38iq8LKbsk8ez7xXqWZG+80TIIa83YoZCUjSOuP2V3o6FJo09yzqGiILW2JvQ0MKB/u53ew5UormoBuppNIeVDAaODuGhaqQvTlIzxVRAssOp+7HrJJfBboGGwsx5FN8uRnh+9qMcDygAAA=="
+   },
+   {
+    "f": "c14.jpg",
+    "fr": "Dépliant La Société du Pinball",
+    "en": "La Société du Pinball brochure",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYABgAPu1srVCppaQiqAqpMB2JZQAAJcA2xir5gCUus5cSnDDwAAD+0z7JLA7yPLTgrGM4l4y87Lp3bYvdL4h13XK8h4bvQ0oovbotPtj9g071r53ZtlvdOhehkgisScI39tgJSm3Zs99ZeoMnR7ulMhbz3kZ7RfShr3nzjN+AeUIyB7QuRPyx14IHpne/2bfrAgAA"
+   },
+   {
+    "f": "c19.jpg",
+    "fr": "Dépliant La Société du Pinball (intérieur)",
+    "en": "La Société du Pinball brochure (inside)",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAAAwBQCdASoYABgAPu1ur1IppiQiqAgBMB2JQBg5sZUO8rfsK+29wWrvoDaXlfDVcy6AAAD+lMsX2Tqjwch1VJCqMR8VvZhktcyNoBOI3bd0QUqDhWZkbSvdyaQPQLJDepKzmpkzlvjVGRLRCVeP8IFlHkxkMXdI7zxX8LgEOpUeQFeMBcn9oB9ddYwZSdfRC1On0AFwTMSQOqUJU7PgAYHAzJ6T46A/UKjdPevNs99tzj1NEgjrj7PFo4M1nSMt5sDk6BD/P+CGDCXXOwtW4AAA"
+   },
+   {
+    "f": "c17.jpg",
+    "fr": "Cordons La Société du Pinball",
+    "en": "La Société du Pinball lanyards",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAADwBACdASoYABgAPu1qqVAppiOiqA1RMB2JQBajdDy1wJ3O2o88xenyiJnTSyJ5VgAAvPikeIhGzHn3IbiTlGdWOvpK//Fu5XYKOVczdPUJx/qzPMg97vwYNwhFZGKtUj9XisHynK1FVqLhmOuuFDjQsIIMh/Z1jx3evwx5/Y6mGu7qmJzOQ0oWfDLlUk70Q93mFG5dY+H8eFIDB2+Iq2eZunuMch1pgPoEk+vDlChzWAl8yQ1vzxSfnNekjNxEH1hWsKChEj+NPa65sU0r42VOf8sgabi/9mBU25ADJbwAAA=="
+   },
+   {
+    "f": "c18.jpg",
+    "fr": "Cordon La Société du Pinball",
+    "en": "La Société du Pinball lanyard",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASoYABgAPu1oq08ppiOiMBgIATAdiWcAuDArTG/oLK1g5CozsXbAAMzox2wwVgjEdxvMxh0DROWeAjzRagTCFjQHTN7fz9XcOtJW1eulDdjiK8VaYN1ZJVwZlWzlw5xojew+K6y5QePvTtrgAAA="
+   },
+   {
+    "f": "c15.jpg",
+    "fr": "Cartes PVC — passes VIP Salon du Pinball",
+    "en": "PVC cards — Salon du Pinball VIP passes",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABgAPu1mqk6ppaOiKA1RMB2JYgCdMuiBb51+2TUu+xhVwAAArPWgkpqDs9/oV8/PWmnp3xYc9l34Xi7na00p79RfzfETm9q1OaEFcowzQcZ2PMRiaXBtGTrwijdSXQfK/W3KQilwY27Ws1AJL83jEJqSAAAA"
+   },
+   {
+    "f": "c16.jpg",
+    "fr": "Affiche Salon du Pinball",
+    "en": "Salon du Pinball poster",
+    "w": 1400,
+    "h": 1400,
+    "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAACwBQCdASoYABgAPu1ur1IppiQiqAgBMB2JZACsMoM6A+tA4SpuCms0Q2+8S5MmtJZIehXC8tAA/WaRDK/PNWVXB1/kx3v+5QakBjo6aOuGv038YMhmLm98/oBW/eCmwGYDYFv5M7JMuA/ZFt+afNIRv41JaU84sBL6PeoNJSwmB/ISLHuRdKCVZRyvj1KuWN4R5k1ZvmwRU9luiOQmrOwQc70roMXhlXEnA58IFB1Sp4Yz/E4Du8FWYJvsceqUAmeQDOU38x2YrDIwdPE+CVgi0GiQR0ZvGKuj+fADANTbmIAA"
+   }
+  ]
+ }
 }

@@ -1587,13 +1587,13 @@ const onglets = document.getElementById('onglets');
 const portes = document.getElementById('portes-gal');
 const apercu = document.getElementById('apercu-gal');
 
-fetch('galerie.json?v=3').then(r => r.json()).then(d => {
+fetch('galerie.json?v=4').then(r => r.json()).then(d => {
   if (Array.isArray(d)) d = {drapeaux: {fr: 'Drapeaux', en: 'Flags', photos: d}};
   GALS = d; CAT = Object.keys(d)[0];
   const dr = GAL_DE(CAT), ca = GAL_DE('cartes');
   const trio = ca.length ? [dr[0], ca[0], dr[2] || dr[1]] : dr.slice(0, 3);
   apercu.innerHTML = trio.filter(Boolean)
-    .map(p => `<img src="${wp('s/gal/'+p.f)}" alt="" loading="lazy" decoding="async" data-gal="${ca.includes(p) ? 'cartes' : CAT}">`).join('');
+    .map(p => `<img src="${wp('s/gal/'+(p.a || p.f))}" alt="" loading="lazy" decoding="async" data-gal="${ca.includes(p) ? 'cartes' : CAT}">`).join('');
   rendreGalerie();
   const h = location.hash.match(/^#galerie-(\w+)$/);   // lien direct : #galerie-cartes
   if (h && GALS[h[1]]) ouvrirSalle(h[1]);

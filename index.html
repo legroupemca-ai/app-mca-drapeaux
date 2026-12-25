@@ -488,17 +488,47 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .joint.fini .anneau{stroke-dashoffset:0}
 .joint.fini .coche{transition:stroke-dashoffset .2s ease-out;stroke-dashoffset:0}
 @keyframes joint-flotte{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
-@keyframes joint-descend{to{transform:translateY(7px);opacity:0}}
+@keyframes joint-descend{to{transform:translateY(-7px);opacity:0}}
 .joint-t{display:block;color:var(--blanc);font-weight:600;font-size:14.5px}
 .joint-s{display:block;font-size:12.5px;line-height:1.45;margin-top:3px}
-.joint-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.joint-liste li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--ligne);border-radius:10px;font-size:13px;color:var(--blanc)}
+.joint-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.joint-liste li{display:flex;align-items:center;gap:8px;padding:4px 2px 4px 8px;border:1px solid var(--ligne);border-radius:10px;font-size:13px;color:var(--blanc)}
 .joint-liste .nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.joint-liste button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--gris);font-size:18px;cursor:pointer}
+.joint-liste button{flex:0 0 auto;min-width:36px;min-height:40px;border:0;border-radius:8px;background:transparent;color:var(--gris);font-size:18px;cursor:pointer}
 @media(hover:hover){.joint-liste button:hover{color:var(--blanc);background:var(--ligne)}}
 .joint-err{margin:8px 0 0;font-size:12.5px;color:#ff8a80}
 .joint-err:empty{display:none}
 @media(prefers-reduced-motion:reduce){.joint,.joint *{animation:none!important;transition:none!important}.joint.survol{transform:none}}
+/* 21 h 00 — le carré à GAUCHE, les fichiers à DROITE dans des rectangles à bordure verte (Christian) */
+.joint-rangee{display:flex;gap:14px;align-items:flex-start}
+.joint-rangee .joint{flex:0 0 118px;width:118px;height:118px;flex-direction:column;justify-content:center;gap:8px;padding:10px;overflow:visible}
+.joint-bouton{color:var(--blanc);font-weight:600;font-size:13.5px}
+.joint-droite{flex:1;min-width:0}
+.joint-aide{margin:2px 0 0;color:var(--gris)}
+.joint-rangee.a-fichiers .joint-s{display:none}
+.joint-liste li{border:1.5px solid #1f9d55;background:rgba(31,157,85,.08)}
+@media(min-width:600px){.joint-liste li::before{content:"✓";color:#1f9d55;font-weight:700;margin-right:-2px}}
+/* reel n° 5 « Lift, then land » : soulevé à 110 %, atterrit à 55 % avec un léger rebond, puis le crochet */
+.joint-vol{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;pointer-events:none;opacity:0;z-index:2}
+.joint-vol-im{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;background:#fff center/cover no-repeat;
+  border:1px solid var(--ligne-2);box-shadow:0 18px 34px -10px rgba(0,0,0,.45);color:#b3261e;font:700 15px/1 system-ui}
+.joint-vol-ok{position:absolute;right:-10px;top:-10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:#1f9d55;color:#fff;font-size:16px;font-weight:700;transform:scale(0)}
+.joint.vole .joint-vol{animation:joint-atterrit .9s cubic-bezier(.2,.7,.3,1) forwards}
+.joint.vole .joint-vol-im{animation:joint-ombre .9s ease forwards}
+.joint.vole .joint-vol-ok{animation:joint-ok .3s cubic-bezier(.3,1.6,.5,1) .75s forwards}
+.joint.vole .joint-ico{opacity:0}
+.joint.vole .joint-bouton{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--gris)}
+.joint.vole .joint-vol{top:44%}
+@keyframes joint-atterrit{0%{opacity:0;transform:translateY(-26px) scale(1)}18%{opacity:1;transform:translateY(-26px) scale(1.1)}
+  45%{transform:translateY(-22px) scale(1.1)}78%{transform:translateY(0) scale(.5)}90%{transform:translateY(0) scale(.58)}
+  100%{opacity:1;transform:translateY(0) scale(.55)}}
+@keyframes joint-ombre{0%,45%{box-shadow:0 18px 34px -10px rgba(0,0,0,.45)}100%{box-shadow:0 2px 6px -2px rgba(0,0,0,.25)}}
+@keyframes joint-ok{to{transform:scale(1.6)}}
+.joint-liste .mini{flex:0 0 28px;width:28px;height:28px;border-radius:6px;background:#fff center/cover no-repeat;border:1px solid var(--ligne);
+  display:grid;place-items:center;color:#b3261e;font:700 9px/1 system-ui}
+@media(prefers-reduced-motion:reduce){.joint.vole .joint-vol{opacity:1;transform:scale(.55)}.joint.vole .joint-vol-ok{transform:scale(1.6)}}
+
 
 .etat-envoi{width:100%;font-size:14.5px;padding:14px 16px;border-radius:12px;display:none}
 .etat-envoi.ok{display:block;background:rgba(62,207,106,.08);border:1px solid rgba(62,207,106,.3);color:#0b5a2a}
@@ -1098,8 +1128,14 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
         <select name="Produit" id="f-produit">
           <option value="Drapeau" data-fr="Drapeau publicitaire" data-en="Advertising flag">Drapeau publicitaire</option>
           <option value="Cartes professionnelles" data-fr="Cartes professionnelles" data-en="Business cards">Cartes professionnelles</option>
+          <option value="Flyers" data-fr="Flyers" data-en="Flyers">Flyers</option>
+          <option value="Accroche-portes" data-fr="Accroche-portes" data-en="Door hangers">Accroche-portes</option>
+          <option value="Cartes postales" data-fr="Cartes postales" data-en="Postcards">Cartes postales</option>
+          <option value="Cordons" data-fr="Cordons (lanyards)" data-en="Lanyards">Cordons (lanyards)</option>
+          <option value="Porte-clés" data-fr="Porte-clés" data-en="Keychains">Porte-clés</option>
           <option value="Autre" data-fr="Autre projet" data-en="Other project">Autre projet</option>
         </select></div>
+      <div class="si-format pleine" hidden><label for="f-format" data-fr="Format" data-en="Size">Format</label><select name="Format" id="f-format" disabled></select></div>
       <div class="si-drapeau"><label for="f-type" data-fr="Type" data-en="Type">Type</label>
         <select name="Type" id="f-type"><option value="Beach" data-fr="Beach" data-en="Beach">Beach</option><option value="Rectangulaire" data-fr="Rectangulaire" data-en="Rectangular">Rectangulaire</option></select></div>
       <div class="si-drapeau"><label for="f-grandeur" data-fr="Grandeur" data-en="Size">Grandeur</label>
@@ -1117,13 +1153,15 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
       <div><label for="f-telephone" data-fr="Téléphone (facultatif)" data-en="Phone (optional)">Téléphone (facultatif)</label><input type="tel" name="Téléphone" id="f-telephone" autocomplete="tel"></div>
       <div><label for="f-ville" data-fr="Ville (facultatif)" data-en="City (optional)">Ville (facultatif)</label><input name="Ville" id="f-ville" autocomplete="address-level2"></div>
       <div class="pleine"><label for="f-message" data-fr="Message" data-en="Message">Message</label><textarea name="Message" id="f-message" rows="3"></textarea></div>
-      <div class="pleine"><label class="joint" id="f-joint-zone" for="f-joint">
-          <svg class="joint-ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="anneau-fond" cx="24" cy="24" r="21"/><circle class="anneau" cx="24" cy="24" r="21"/><path class="fleche" d="M24 14v16M17 23l7 7 7-7"/><path class="coche" d="M15.5 24.5l5.5 5.5L32.5 19"/></svg>
-          <span><span class="joint-t" data-fr="Joignez ce que vous avez (facultatif)" data-en="Attach what you have (optional)">Joignez ce que vous avez (facultatif)</span>
-          <span class="joint-s" data-fr="Pour une soumission plus précise : votre logo (vectoriel si vous l'avez), vos couleurs, une photo… JPG, PNG ou PDF." data-en="For a more accurate quote: your logo (vector if you have it), your colours, a photo… JPG, PNG or PDF.">Pour une soumission plus précise : votre logo (vectoriel si vous l'avez), vos couleurs, une photo… JPG, PNG ou PDF.</span></span>
+      <div class="pleine joint-rangee"><label class="joint" id="f-joint-zone" for="f-joint" aria-describedby="f-joint-aide">
+          <svg class="joint-ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="anneau-fond" cx="24" cy="24" r="21"/><circle class="anneau" cx="24" cy="24" r="21"/><path class="fleche" d="M24 31V15M17 22l7-7 7 7"/><path class="coche" d="M15.5 24.5l5.5 5.5L32.5 19"/></svg>
+          <span class="joint-bouton" data-fr="Téléverser" data-en="Upload">Téléverser</span>
+          <span class="joint-vol" aria-hidden="true"><span class="joint-vol-im"></span><span class="joint-vol-ok">✓</span></span>
           <input type="file" id="f-joint" accept="image/*,.pdf,application/pdf" multiple>
         </label>
-        <ul class="joint-liste" id="f-joint-liste" aria-live="polite"></ul><p class="joint-err" id="f-joint-err" role="status"></p></div>
+        <div class="joint-droite"><p class="joint-aide" id="f-joint-aide"><span class="joint-t" data-fr="Joignez ce que vous avez (facultatif)" data-en="Attach what you have (optional)">Joignez ce que vous avez (facultatif)</span>
+          <span class="joint-s" data-fr="Pour une soumission plus précise : votre logo (vectoriel si vous l'avez), vos couleurs, une photo… JPG, PNG ou PDF." data-en="For a more accurate quote: your logo (vector if you have it), your colours, a photo… JPG, PNG or PDF.">Pour une soumission plus précise : votre logo (vectoriel si vous l'avez), vos couleurs, une photo… JPG, PNG ou PDF.</span></p>
+          <ul class="joint-liste" id="f-joint-liste" aria-live="polite"></ul><p class="joint-err" id="f-joint-err" role="status"></p></div></div>
     </div>
     <div class="recap" id="recap"></div>
     <div class="envoi">
@@ -2010,7 +2048,7 @@ function majRecap(){
   devis.querySelectorAll('.si-drapeau').forEach(el => el.hidden = !drapeau);
   if (!drapeau) {
     recap.innerHTML = (LANG==='fr' ? 'Votre demande : ' : 'Your request: ')
-      + `<b>${choixProduit.selectedOptions[0].textContent} · ×${d.get('Quantité') || '?'}</b>`
+      + `<b>${choixProduit.selectedOptions[0].textContent}${d.get('Format') ? ' · ' + formatChamp.selectedOptions[0].textContent : ''} · ×${d.get('Quantité') || '?'}</b>`
       + ((window.mcaJoints || []).length ? (LANG==='fr' ? ` · ${window.mcaJoints.length} fichier(s) joint(s)` : ` · ${window.mcaJoints.length} file(s) attached`) : '')
       + (LANG==='fr' ? ' — précisez le reste dans le message.' : ' — add the rest in the message.');
     return;
@@ -2035,7 +2073,11 @@ function majRecap(){
 const TUILES = {
   'f-base': {'Piquet à pelouse':'s/base_spike.jpg','Croix':'s/base_croix.jpg','Plaque':'s/base_plaque.jpg',
              'Base voiture':'s/base_voiture.jpg','45°':'s/base_45.jpg','90°':'s/base_90.jpg','Aucune':''},
-  'f-decoupe': {'Concave':'s/decoupe_3.png','Convexe':'s/decoupe_2.png','Flamme':'s/decoupe_1.png','Droit':'s/decoupe_4.png'}
+  'f-decoupe': {'Concave':'s/decoupe_3.png','Convexe':'s/decoupe_2.png','Flamme':'s/decoupe_1.png','Droit':'s/decoupe_4.png'},
+  /* 20 h 57 — Christian : « les photos de nos flyers… le lanyard… voir un peu qu'est-ce que c'est ». NOS photos seulement. */
+  'f-produit': {'Drapeau':'s/hero/drapeau-affiche.webp','Cartes professionnelles':'s/hero/cartes-affaires.webp',
+               'Flyers':'s/produit_flyer.jpg','Accroche-portes':'','Cartes postales':'s/hero/carte-postale.webp',
+               'Cordons':'s/produit_cordons.jpg','Porte-clés':'img/porte-cles/1-imprime.jpg','Autre':''}
 };
 function tuilesSync(){
   Object.keys(TUILES).forEach(id => {
@@ -2053,7 +2095,7 @@ Object.keys(TUILES).forEach(id => {
     const src = TUILES[id][o.value] || '', nom = o.textContent.trim();
     const img = src ? `<img src="${src}" alt="" loading="lazy">` : '<span class="t-vide" aria-hidden="true">∅</span>';
     const loupe = src ? `<button type="button" class="tq-loupe" data-src="${src}" data-nom="${nom}" aria-label="${LANG==='fr'?'Voir la photo en grand':'See the photo larger'} — ${nom}">⤢</button>` : '';
-    return `<div class="tq"><button type="button" class="tq-choix${id === 'f-decoupe' ? ' contenu' : ''}" data-v="${o.value}" aria-pressed="false">${img}<span class="t-nom">${nom}</span></button>${loupe}</div>`;
+    return `<div class="tq"><button type="button" class="tq-choix${id === 'f-decoupe' || id === 'f-produit' ? ' contenu' : ''}" data-v="${o.value}" aria-pressed="false">${img}<span class="t-nom">${nom}</span></button>${loupe}</div>`;
   }).join('');
   sel.hidden = true; sel.after(g);
   g.addEventListener('click', e => {
@@ -2076,9 +2118,14 @@ Object.keys(TUILES).forEach(id => {
 const _majRecapAvantTuiles = majRecap;
 majRecap = function(){ _majRecapAvantTuiles(); tuilesSync(); };
 tuilesSync();
-const QTE = {'Drapeau': ['1','2','3'], 'Cartes professionnelles': ['250','500','1000']};
+/* 20 h 53 — Christian : « ajoute Flyer, Lanyard, toutes les différentes affaires… trois quantités, autres dans chaque
+   patente… les Lanyard, on peut peut-être faire 100, mais vas-y à 200 comme suggestion ». */
+const QTE = {'Drapeau': ['1','2','3'], 'Cartes professionnelles': ['250','500','1000'],
+  'Flyers': ['250','500','1000'], 'Accroche-portes': ['250','500','1000'], 'Cartes postales': ['250','500','1000'],
+  'Cordons': ['100','200','500'], 'Porte-clés': ['100','250','500']};
 // « Autre » : une LISTE = d'autres paliers en pastilles (les cartes se vendent par paliers) ; absent = case à chiffres
-const QTE_AUTRES = {'Cartes professionnelles': ['750','2500','5000','10000','15000','20000']};
+const QTE_AUTRES = {'Cartes professionnelles': ['750','2500','5000','10000','15000','20000'],
+  'Flyers': ['2500','5000'], 'Accroche-portes': ['2500','5000'], 'Cartes postales': ['2500','5000']};
 const qteChoix = document.getElementById('f-qte-choix'), qteChamp = document.getElementById('f-quantite');
 const qteErr = document.getElementById('e-f-quantite');
 let qteProduit = null;
@@ -2105,7 +2152,8 @@ function qteBatir(){
   // Christian 19 h 53 : « 2 par défaut… 500 par défaut… ah ouais, pourquoi pas 2 ? » — effet du choix par défaut
   const defaut = QTE_DEFAUT[p]; if (defaut) { qteChamp.value = defaut; qtePresser(defaut); }
 }
-const QTE_DEFAUT = {'Drapeau': '2', 'Cartes professionnelles': '500'};
+const QTE_DEFAUT = {'Drapeau': '2', 'Cartes professionnelles': '500', 'Flyers': '500', 'Accroche-portes': '500',
+  'Cartes postales': '500', 'Cordons': '200', 'Porte-clés': '250'};
 function qteSync(){   // une valeur posée de l'extérieur (bouton des cartes) : la pastille qui correspond, sinon « Autre »
   const v = qteChamp.value, ok = [...qteChoix.querySelectorAll('button')].some(b => b.dataset.v === v);
   const extra = qteChoix.querySelector(`[data-autre][data-v="${v}"]`);
@@ -2206,18 +2254,23 @@ function jointAfficher(){
   j.forEach((x, i) => {
     const li = document.createElement('li'), n = document.createElement('span'), b = document.createElement('button');
     n.className = 'nom'; n.textContent = x.nom;
+    const mi = document.createElement('span'); mi.className = 'mini'; mi.setAttribute('aria-hidden', 'true');
+    if (x.mime === 'image/jpeg') mi.style.backgroundImage = `url(${x.donnees})`; else mi.textContent = 'PDF';
+    li.append(mi);
     b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', jt('retirer') + ' ' + x.nom);
-    b.addEventListener('click', () => { j.splice(i, 1); if (!j.length) jointZone.classList.remove('fini'); jointAfficher(); jointIn.focus(); });
+    b.addEventListener('click', () => { j.splice(i, 1); if (!j.length) jointZone.classList.remove('fini', 'vole'); jointAfficher(); jointIn.focus(); });
     li.append(n, b); jointListe.appendChild(li);
   });
-  jointZone.querySelector('.joint-t').textContent = j.length ? jt('autre') : jt('titre');
+  document.querySelector('#f-joint-aide .joint-t').textContent = j.length ? jt('autre') : jt('titre');
+  jointZone.querySelector('.joint-bouton').textContent = j.length ? 'Ajouter' : (LANG === 'fr' ? 'Téléverser' : 'Upload');
+  jointZone.closest('.joint-rangee').classList.toggle('a-fichiers', !!j.length);
   majRecap();
 }
 async function jointAjouter(liste){
   const fichiers = [...liste]; if (!fichiers.length) return;
   jointErr.textContent = '';
   jointZone.classList.remove('fini'); void jointZone.offsetWidth; jointZone.classList.add('charge');
-  const debut = Date.now(), refus = [];
+  const debut = Date.now(), refus = [], avant = window.mcaJoints.length;
   for (const f of fichiers) {
     if (window.mcaJoints.length >= JOINT_MAX) { refus.push(jt('max')); break; }
     try { window.mcaJoints.push(await jointPreparer(f)); }
@@ -2226,6 +2279,12 @@ async function jointAjouter(liste){
   jointIn.value = '';
   setTimeout(() => {
     jointZone.classList.remove('charge');
+    if (window.mcaJoints.length > avant) {   // un fichier NEUF : il se soulève, puis atterrit dans le carré
+      const dernier = window.mcaJoints[window.mcaJoints.length - 1], im = jointZone.querySelector('.joint-vol-im');
+      im.style.backgroundImage = dernier.mime === 'image/jpeg' ? `url(${dernier.donnees})` : '';
+      im.textContent = dernier.mime === 'image/jpeg' ? '' : 'PDF';
+      jointZone.classList.remove('vole'); void jointZone.offsetWidth; jointZone.classList.add('vole');
+    }
     if (window.mcaJoints.length) jointZone.classList.add('fini');
     jointErr.textContent = refus.join(' · ');
     jointAfficher();
@@ -2254,6 +2313,27 @@ if (jointZone && jointIn) {
   ['dragleave', 'dragend', 'drop'].forEach(t => jointZone.addEventListener(t, () => jointZone.classList.remove('survol')));
   jointZone.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer) jointAjouter(e.dataTransfer.files); });
 }
+/* 20 h 54 — Christian : « les flyers, il y a différents formats. Le format idéal, c'est 8.5 × 11, donc par défaut ».
+   Les formats sont ceux écrits sur NOS pages (flyers.html, accroche-portes.html, cartes-postales.html) ; les largeurs
+   des cordons viennent du gabarit Lanyard-Template.pdf (10 à 25 mm). Le premier de chaque liste est le défaut. */
+const FORMATS = {
+  'Flyers': ['8,5 × 11', '8,5 × 5,5', '8,5 × 14', '11 × 17', '4,25 × 11'],
+  'Accroche-portes': ['4,25 × 11', '3,5 × 8,5'],
+  'Cartes postales': ['4 × 6', '5 × 7', '6 × 9', '8,5 × 5,5', '6 × 11'],
+  'Cordons': ['25 mm', '20 mm', '15 mm', '12 mm', '10 mm']
+};
+const formatChamp = document.getElementById('f-format'), formatBloc = formatChamp && formatChamp.closest('.si-format');
+let formatProduit = null;
+function formatBatir(){
+  if (!formatChamp) return;
+  const p = choixProduit.value; if (p === formatProduit) return;
+  formatProduit = p;
+  const vals = FORMATS[p] || [], unite = p === 'Cordons' ? '' : (LANG === 'fr' ? ' po' : ' in');
+  formatChamp.innerHTML = vals.map(v => `<option value="${v}${p === 'Cordons' ? '' : ' po'}">${LANG === 'fr' ? v : v.replace(/,/g, '.')}${unite}</option>`).join('');
+  formatBloc.hidden = !vals.length; formatChamp.disabled = !vals.length;
+}
+const _majRecapAvantFormat = majRecap;
+majRecap = function(){ formatBatir(); _majRecapAvantFormat(); };
 const devisBouton = devis.querySelector('button[type=submit]');
 devisBouton.addEventListener('mouseenter', devisDireManques);
 devisBouton.addEventListener('focus', devisDireManques);
@@ -2274,7 +2354,7 @@ devis.addEventListener('submit', e => {
     ? [l('Type'), l('Grandeur'), l('Impression'), l('Découpe'), l('Base'), l('Quantité'), '',
        'Couleur choisie sur le site : ' + etat.teinte.toUpperCase(),
        etat.logo && !(window.mcaJoints || []).length ? 'Le client a posé un logo sur le simulateur, sans le joindre : le lui demander.' : '']
-    : [l('Produit'), l('Quantité')];
+    : [l('Produit'), ...(d.get('Format') ? [l('Format')] : []), l('Quantité')];
   const corps = [...commande, '',
                  l('Nom'), l('Entreprise'), l('Courriel'), l('Téléphone'), l('Ville'), '',
                  'Message :', d.get('Message') || '—'].filter(x => x !== '').join('\n');

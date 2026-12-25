@@ -24,7 +24,7 @@
 }
 
 /* ── Galerie défilante (les bases) : une photo au milieu, un bout de la précédente et de la suivante ── */
-.prod.bases .car{display:block;position:relative;flex:1;overflow:hidden;padding:18px 0 6px;background:#E4ECEC}
+.prod.bases .car{display:block;position:relative;flex:1;overflow:hidden;padding:16px 0 4px;background:#E4ECEC}
 .car-scene{position:relative}
 .car-piste{position:relative;display:flex;gap:8px;list-style:none;margin:0;padding:8px 14% 12px;overflow-x:auto;
  scroll-snap-type:x mandatory;scroll-padding-inline:14%;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
@@ -36,13 +36,13 @@
 .prod.bases .car-photo picture{display:block;width:100%;height:100%}
 .prod.bases .car-item img{position:static;display:block;width:100%;height:100%;object-fit:cover;transition:none}
 .prod.bases .car-item:not(.courant) .car-photo{opacity:.7;scale:.94;cursor:pointer}
-.car-nom{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:600;color:#0F1419}
+.car-nom{display:block;text-align:center;margin-top:8px;font-size:14px;font-weight:600;color:#0F1419}
 .car-compte{margin:0;min-width:3.4em;text-align:center;font-size:13px;color:#3A484E;font-variant-numeric:tabular-nums}
 @media (hover:hover){
  .prod.bases .car-item.courant .car-photo:hover{border-color:var(--accent-lueur);box-shadow:0 0 0 4px rgba(18,176,160,.18),0 0 22px rgba(18,176,160,.45),0 12px 24px -12px rgba(15,20,25,.4)}
 }
 .prod.bases .car-item .car-photo:active{scale:.97;border-color:var(--accent-lueur);box-shadow:0 0 0 4px rgba(18,176,160,.3),0 1px 3px rgba(15,20,25,.2)}
-.car-nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:2px 0 4px}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:2px 0 4px}
 .car-btn{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:#fff;color:var(--accent);
  border:2px solid var(--accent-pale-2);box-shadow:0 4px 12px rgba(15,20,25,.18);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;
  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease,opacity .2s ease}
@@ -60,7 +60,7 @@
 /* photo agrandie des bases */
 #loupe-bases{border:0;padding:0;background:transparent;max-width:min(92vw,880px);max-height:92svh;overflow:visible;color:#E8EDEF}
 #loupe-bases::backdrop{background:rgba(15,20,25,.9)}
-#loupe-bases img{display:block;max-width:100%;max-height:78svh;margin:0 auto;border-radius:14px;border:2px solid var(--accent-pale)}
+#loupe-bases img{display:block;max-width:100%;max-height:78svh;margin:0 auto;border-radius:12px;border:2px solid var(--accent-pale)}
 #loupe-bases p{margin:12px 0 0;text-align:center;font-size:15px}
 #loupe-bases .lb-fermer{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:2;width:46px;height:46px;border-radius:50%;background:#fff;color:#0F1419;border:2px solid var(--accent-pale);
  font-size:18px;cursor:pointer;display:grid;place-items:center;transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
@@ -71,7 +71,7 @@
 .prod.bases .car-item.contenir img{object-fit:contain;background:#fff}
 /* Bouton ovale « ← Retour » en bas de chaque fenêtre (galerie, photo agrandie, bases) — Christian 2026-12-23 16 h 39 */
 .retour-pilule{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;
- display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;cursor:pointer;
  background:#fff;color:#0F1419;border:2px solid var(--accent-pale,#7FD1C6);font-family:inherit;font-weight:700;font-size:17px;line-height:1;
  box-shadow:0 8px 24px rgba(0,0,0,.45);transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
 .retour-pilule span{font-size:20px}
@@ -85,7 +85,7 @@
  background:rgba(255,255,255,.92);color:#0F1419;border:2px solid var(--accent-pale,#7FD1C6);font-size:28px;line-height:1;display:grid;place-items:center}
 #loupe-bases .lb-prec{left:10px}
 #loupe-bases .lb-suiv{right:10px}
-#loupe-bases .lb-compte{text-align:center;font-size:13px;color:#a3a3a8;margin-top:6px}
+#loupe-bases .lb-compte{text-align:center;font-size:13px;color:#a3a3a8;margin-top:4px}
 #loupe-bases{padding-bottom:84px}
 /* Formulaire : erreurs lisibles sur le fond pâle sarcelle + résumé « il manque » au-dessus du bouton (Christian 2026-12-23 17 h 04) */
 #devis .ferr{color:#B42318;font-weight:600}
@@ -94,6 +94,6 @@
  border:2px solid #B42318;font-weight:700;font-size:16px;line-height:1.35}
 #devis .form-manque[hidden]{display:none}
 /* 2026-12-23 : Messenger + courriel, sans décalage (Christian 17 h 34) */
-.contact-duo{display:flex;flex-wrap:wrap;gap:10px}
+.contact-duo{display:flex;flex-wrap:wrap;gap:8px}
 .contact-duo .cta,.contact-duo .cta.ghost{margin:0}
-@media (max-width:700px){.contact-duo{flex-direction:column}.contact-duo .cta{width:100%}}
+@media (max-width:767px){.contact-duo{flex-direction:column}.contact-duo .cta{width:100%}}

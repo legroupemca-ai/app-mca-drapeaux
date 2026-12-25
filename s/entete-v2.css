@@ -1,8 +1,8 @@
 :root{--accent:#0B7A70;--accent-fonce:#08615A;--accent-lisible:#0B7A70;--accent-lueur:#12B0A0;--accent-pale:#7FD1C6;--accent-pale-2:#BFE5DF}
 header{position:sticky;top:0;z-index:90;background:#0a0a0b;--noir:#ffffff;--blanc:#0F1419;--gris:#3A484E;--gris-fonce:#58666D;--ligne:#DCE5E5;--ligne-2:#C5D3D3;--accent-lisible:#0B7A70;border-bottom:3px solid #CD0C18;box-shadow:0 8px 24px rgba(15,20,25,.22);backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 12px}
-header .bar{gap:16px;padding:6px 20px 6px 14px;position:relative;background:#fff;border:1px solid #DCE5E5;border-radius:999px;max-width:calc(var(--large,1320px) - 24px)}
+header .bar{gap:16px;padding:4px 20px 4px 12px;position:relative;background:#fff;border:1px solid #DCE5E5;border-radius:999px;max-width:calc(var(--large,1320px) - 24px)}
 header .bar .ico{height:60px;width:auto}
-header .bar a.marque{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+header .bar a.marque{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 header .bar b{display:block;color:#0F1419;font-size:14px;letter-spacing:.18em}
 header nav a{color:#3A484E}
 header nav a:hover{color:#08615A}
@@ -11,14 +11,14 @@ header .lang{color:#3A484E;border-color:#C5D3D3}
 header .lang:hover{color:#0F1419}
 header .app-mob,header .burger{display:none}
 header:has(.nav-secondaire) .bar b{display:none}
-@media(min-width:1500px){header:has(.nav-secondaire) .bar b{display:block}}
+@media(min-width:1920px){header:has(.nav-secondaire) .bar b{display:block}}
 header .retour{margin-left:auto;color:#3A484E;text-decoration:none;font-size:14px}
-@media(max-width:980px){
- header .bar{padding:5px 8px 5px 12px;gap:10px}
+@media(max-width:1279px){
+ header .bar{padding:4px 8px 4px 12px;gap:8px}
  header .bar .ico{height:46px}
  header .bar b{display:block!important;font-size:12px;letter-spacing:.12em}
  header nav{display:none!important}
- header .app-mob{display:inline-flex;margin-left:auto;align-items:center;height:40px;padding:0 16px;border-radius:100px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+ header .app-mob{display:inline-flex;margin-left:auto;align-items:center;height:40px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
  header .burger{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #C5D3D3;border-radius:12px;background:#fff;cursor:pointer;padding:0}
  header .burger span,header .burger span::before,header .burger span::after{display:block;width:20px;height:2px;background:#0F1419;border-radius:2px;content:"";position:relative;transition:transform .2s,background-color .2s}
  header .burger span::before{position:absolute;top:-6px}
@@ -26,7 +26,7 @@ header .retour{margin-left:auto;color:#3A484E;text-decoration:none;font-size:14p
  header.ouvert .burger span{background:transparent}
  header.ouvert .burger span::before{top:0;transform:rotate(45deg)}
  header.ouvert .burger span::after{top:0;transform:rotate(-45deg)}
- header.ouvert nav{display:flex!important;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:6px 16px 14px;background:#fff;border:1px solid #DCE5E5;border-radius:24px;box-shadow:0 18px 30px rgba(15,20,25,.18);max-height:calc(100vh - 70px);overflow:auto}
+ header.ouvert nav{display:flex!important;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:4px 16px 12px;background:#fff;border:1px solid #DCE5E5;border-radius:24px;box-shadow:0 18px 30px rgba(15,20,25,.18);max-height:calc(100vh - 70px);overflow:auto}
  header.ouvert nav>*{display:flex!important;align-items:center;min-height:48px;font-size:16px;border-bottom:1px solid #DCE5E5;padding:0 4px;margin:0}
  header.ouvert nav>a::after{display:none!important}
  header.ouvert nav>.btn-app{display:none!important}
@@ -34,15 +34,15 @@ header .retour{margin-left:auto;color:#3A484E;text-decoration:none;font-size:14p
  header.ouvert nav>.lang{width:auto;height:48px;border:0;border-radius:0;justify-content:flex-start;font-size:16px;letter-spacing:0;padding:0 4px}
  header.ouvert nav>.btn-promo{border:0;border-bottom:1px solid #DCE5E5;border-radius:0;height:auto;box-shadow:none}
 }
-@media(max-width:380px){header .bar b{display:none!important}}
+@media(max-width:375px){header .bar b{display:none!important}}
 /* cibles tactiles de 44 px au doigt, menu qui ne se fait plus écraser */
 header .burger{flex-shrink:0;min-width:44px}
 @media (pointer:coarse){
  .app-mob,.copier{min-height:44px;display:inline-flex;align-items:center}
  .racc a,.payer-pied a,.note a{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
 }
-@media (max-width:360px){
- .avis-ligne .avis-btn{padding:6px 12px;gap:6px;font-size:14px}
+@media (max-width:375px){
+ .avis-ligne .avis-btn{padding:4px 12px;gap:4px;font-size:14px}
  .avis-ligne .avis-btn span:not(.sr){white-space:normal}
  html h1{font-size:clamp(1.5rem,8vw,2rem)}
 }
@@ -56,7 +56,7 @@ header .burger{flex-shrink:0;min-width:44px}
 .av-btn.b,.cta.ghost,.btn-promo{background:#fff;color:#0F1419;border:2px solid var(--accent-pale-2);
  box-shadow:0 2px 8px rgba(15,20,25,.06);
  transition:box-shadow .2s ease,border-color .2s ease,transform .32s cubic-bezier(.34,1.56,.64,1)}
-.cta.ghost{margin-left:10px}
+.cta.ghost{margin-left:8px}
 .btn-app{padding-top:0;padding-bottom:0}
 .btn-promo .point{background:var(--accent)}
 @media (hover:hover){
@@ -82,4 +82,4 @@ header .burger{flex-shrink:0;min-width:44px}
 /* 2026-12-23 — trouvé par la vague 11 (alignement) : sur téléphone, les boutons passent l'un sous l'autre ;
    la marge de 10 px du 2e bouton le décalait et le faisait dépasser de son bloc (64 pages). Même chose pour
    « Demander mon code QR » (6 px). */
-@media (max-width:700px){.cta.ghost{margin-left:0}.qr-bloc .cta{margin-left:0}}
+@media (max-width:767px){.cta.ghost{margin-left:0}.qr-bloc .cta{margin-left:0}}

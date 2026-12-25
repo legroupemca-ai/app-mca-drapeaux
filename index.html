@@ -2101,6 +2101,15 @@ function devisDireManques(){
   if (m.length) { ee.className = 'etat-envoi manque'; ee.textContent = (LANG === 'fr' ? 'Il manque : ' : 'Missing: ') + m.join(', ') + '.'; }
   else if (ee.classList.contains('manque')) { ee.className = 'etat-envoi'; ee.textContent = ''; }
 }
+/* 20 h 21 — Christian : le remplissage automatique met « 15149166162 », tous les chiffres collés. On le remet
+   en forme dès que le champ change (remplissage auto compris) : 10 chiffres (ou 11 qui commencent par 1) →
+   « 514 916-6162 », la forme déjà écrite partout sur le site. Un numéro d'une autre forme reste tel quel. */
+const devisTel = document.getElementById('f-telephone');
+function telEnForme(){
+  const c = devisTel.value.replace(/\D/g, ''), d = (c.length === 11 && c[0] === '1') ? c.slice(1) : c;
+  if (d.length === 10) devisTel.value = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`;
+}
+if (devisTel) { devisTel.addEventListener('change', telEnForme); devisTel.addEventListener('blur', telEnForme); }
 const devisBouton = devis.querySelector('button[type=submit]');
 devisBouton.addEventListener('mouseenter', devisDireManques);
 devisBouton.addEventListener('focus', devisDireManques);

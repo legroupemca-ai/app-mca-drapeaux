@@ -129,6 +129,11 @@ form.scan{margin-top:22px;max-width:640px;border:1px solid var(--ligne-2);border
 .btn-choix{position:relative;flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 16px;border:2px solid var(--accent,#0B7A70);border-radius:14px;font-weight:600;font-size:16px;cursor:pointer;text-align:center}
 .btn-choix .ico{width:28px;height:28px;flex:none;fill:none;stroke:var(--accent,#0B7A70);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .btn-choix:focus-within{outline:3px solid #ffd34d;outline-offset:3px}
+.btn-choix.sur{background:rgba(11,122,112,.12);box-shadow:0 0 0 6px rgba(11,122,112,.18),0 0 28px rgba(11,122,112,.35);transform:scale(1.02);transition:transform .2s,box-shadow .2s,background .2s}
+.btn-choix.sur::after{content:'Drop your photos here';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent,#0B7A70);color:#fff;font-weight:700}
+.btn-choix.recu{animation:depot-recu .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes depot-recu{0%{transform:scale(1.04)}45%{transform:scale(.96)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.btn-choix.sur{transform:none;transition:none}.btn-choix.recu{animation:none}}
 .liste-photos{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .liste-photos li{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--ligne,#ddd);border-radius:12px;font-size:15px}
 .liste-photos img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
@@ -160,7 +165,12 @@ form.scan{margin-top:22px;max-width:640px;border:1px solid var(--ligne-2);border
 .scan .case{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:12px 14px;border:1px solid var(--ligne);border-radius:14px;font-size:15px;line-height:1.5;color:var(--gris);cursor:pointer}
 .scan .case input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:#0B7A70}
 .scan .case.sep{background:rgba(0,0,0,.025)}
-.scan button{margin-top:24px;min-height:52px;padding:0 28px;border:0;border-radius:100px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:not-allowed;opacity:.85}
+.scan button{margin-top:24px;min-height:52px;padding:0 28px;border:0;border-radius:100px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:not-allowed;opacity:.85;transition:transform .16s ease-out,box-shadow .2s,opacity .2s}
+.scan button.pret{cursor:pointer;opacity:1}
+@media(hover:hover){.scan button:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(11,122,112,.7)}}
+.scan button:active{transform:scale(.95)}
+#scan-etat.manque{color:#b00020;font-weight:600}
+@media (prefers-reduced-motion:reduce){.scan button,.scan button:hover,.scan button:active{transform:none;transition:none}}
 .apercu{margin-top:22px;max-width:640px;border:2px solid var(--accent);border-radius:24px;padding:20px 24px;background:#fff}
 .apercu h3{font-family:var(--titre);font-size:1.15rem;margin-bottom:10px}
 .apercu ul{list-style:none;margin:0;padding:0}
@@ -297,16 +307,24 @@ ul.regarde li{margin:6px 0}
     libelle.textContent=photos.length?'Add a photo':'Take a photo';
     montre.textContent=photos.length?('✅ '+photos.length+' photo'+(photos.length>1?'s':'')+' ready'+(photos.length>1?'s':'')+' to send'+(photos.length>=MAX?' (maximum reached)':'.')):"No photo yet. Front and back: add both (6 maximum).";
   }
-  form.photo.addEventListener('change',function(){
+  function ajouterFichiers(liste){
     var refus=0;
-    Array.prototype.forEach.call(form.photo.files,function(f){
+    Array.prototype.forEach.call(liste,function(f){
       if(!/^image\//.test(f.type||'')||photos.length>=MAX){refus++;return;}
       photos.push(f);
     });
-    form.photo.value='';
     afficher();
     if(refus) dire(refus+' file(s) not added: photos only, 6 maximum.',false); else dire('');
-  });
+  }
+  form.photo.addEventListener('change',function(){ ajouterFichiers(form.photo.files); form.photo.value=''; });
+  // Drag and drop (computer): the whole page takes the file — never the browser opening it in another page
+  var zone=document.querySelector('.btn-choix'), prof=0;
+  function aDesFichiers(e){ return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0; }
+  document.addEventListener('dragenter',function(e){ if(!aDesFichiers(e))return; e.preventDefault(); prof++; zone.classList.add('sur'); });
+  document.addEventListener('dragover',function(e){ if(!aDesFichiers(e))return; e.preventDefault(); e.dataTransfer.dropEffect='copy'; });
+  document.addEventListener('dragleave',function(e){ if(!aDesFichiers(e))return; prof=Math.max(0,prof-1); if(!prof) zone.classList.remove('sur'); });
+  document.addEventListener('drop',function(e){ if(!aDesFichiers(e))return; e.preventDefault(); prof=0; zone.classList.remove('sur');
+    zone.classList.remove('recu'); void zone.offsetWidth; zone.classList.add('recu'); ajouterFichiers(e.dataTransfer.files); });
   var ICO_FICHIER='<svg viewBox="0 0 22 28" aria-hidden="true"><path d="M2 1h12l6 6v19a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/><path d="M14 1v6h6"/></svg>';
   function ouvrirEnvoi(){
     var fond=document.createElement('div'); fond.className='merci-fond';
@@ -353,6 +371,23 @@ ul.regarde li{margin:6px 0}
     img.onerror=function(){rej(new Error('illisible'));};
     img.src=dataUrl;
   });}
+  // What is missing, said BEFORE the click: on hover or focus of the button (Christian 2026-12-24 19 h 08)
+  function manques(){
+    var m=[], c=(form.courriel.value||'').trim();
+    if(!photos.length) m.push('the photo of your card');
+    if(!form.type.value) m.push('the document type');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) m.push(c?'a valid email':'your email');
+    return m;
+  }
+  function majBouton(){ var m=manques(); bouton.classList.toggle('pret',!m.length);
+    if(!m.length && etat.classList.contains('manque')){ etat.classList.remove('manque'); dire(''); } }
+  function direManques(){ var m=manques(); if(!m.length) return;
+    etat.classList.add('manque'); dire('Missing: '+m.join(', ')+'.',false); }
+  bouton.addEventListener('mouseenter',direManques);
+  bouton.addEventListener('focus',direManques);
+  form.addEventListener('input',majBouton); form.addEventListener('change',majBouton);
+  var afficherAvant=afficher; afficher=function(){ afficherAvant(); majBouton(); };
+  majBouton();
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var courriel=(form.courriel.value||'').trim(), type=form.type.value;

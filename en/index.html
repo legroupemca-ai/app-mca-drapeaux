@@ -466,6 +466,37 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .recap{margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--noir);
   border:1px solid var(--ligne);font-size:14px;color:var(--gris)}
 .recap b{color:var(--blanc);font-weight:600}
+/* 2026-12-24 20 h 34 — carré « Joignez ce que vous avez » (n° 2 du reel des icônes animées : flèche, anneau, crochet, 1,2 s) */
+.joint{position:relative;display:flex;align-items:center;gap:14px;padding:16px;min-height:76px;border:1.5px dashed var(--ligne-2);
+  border-radius:14px;background:var(--noir);cursor:pointer;color:var(--gris);transition:border-color .2s,background-color .2s,transform .2s}
+.joint:focus-within{outline:2px solid var(--accent-lisible);outline-offset:3px}
+.joint.survol{border-style:solid;border-color:var(--accent-lisible);background:rgba(11,122,112,.14);transform:scale(1.01)}
+@media(hover:hover){.joint:hover{border-color:var(--accent-lisible)}}
+.joint input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.joint-ico{flex:0 0 48px;width:48px;height:48px;overflow:visible}
+.joint-ico .anneau-fond{fill:none;stroke:var(--ligne-2);stroke-width:3}
+.joint-ico .anneau{fill:none;stroke:var(--accent-lisible);stroke-width:3;stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132;
+  transform:rotate(-90deg);transform-origin:24px 24px}
+.joint-ico .fleche{fill:none;stroke:var(--blanc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;animation:joint-flotte 1.8s ease-in-out infinite}
+.joint-ico .coche{fill:none;stroke:var(--accent-lisible);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.joint.charge .fleche{animation:joint-descend .4s ease-in forwards}
+.joint.charge .anneau{transition:stroke-dashoffset .8s ease-out .2s;stroke-dashoffset:0}
+.joint.fini .fleche{animation:none;opacity:0}
+.joint.fini .anneau{stroke-dashoffset:0}
+.joint.fini .coche{transition:stroke-dashoffset .2s ease-out;stroke-dashoffset:0}
+@keyframes joint-flotte{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@keyframes joint-descend{to{transform:translateY(7px);opacity:0}}
+.joint-t{display:block;color:var(--blanc);font-weight:600;font-size:14.5px}
+.joint-s{display:block;font-size:12.5px;line-height:1.45;margin-top:3px}
+.joint-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.joint-liste li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--ligne);border-radius:10px;font-size:13px;color:var(--blanc)}
+.joint-liste .nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.joint-liste button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--gris);font-size:18px;cursor:pointer}
+@media(hover:hover){.joint-liste button:hover{color:var(--blanc);background:var(--ligne)}}
+.joint-err{margin:8px 0 0;font-size:12.5px;color:#ff8a80}
+.joint-err:empty{display:none}
+@media(prefers-reduced-motion:reduce){.joint,.joint *{animation:none!important;transition:none!important}.joint.survol{transform:none}}
+
 .etat-envoi{width:100%;font-size:14.5px;padding:14px 16px;border-radius:12px;display:none}
 .etat-envoi.ok{display:block;background:rgba(62,207,106,.08);border:1px solid rgba(62,207,106,.3);color:#0b5a2a}
 .etat-envoi.err{display:block;background:rgba(229,72,77,.08);border:1px solid rgba(229,72,77,.35);color:#B42318}
@@ -1081,6 +1112,13 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
       <div><label for="f-telephone" data-fr="Téléphone (facultatif)" data-en="Phone (optional)">Phone (optional)</label><input type="tel" name="Téléphone" id="f-telephone" autocomplete="tel"></div>
       <div><label for="f-ville" data-fr="Ville (facultatif)" data-en="City (optional)">City (optional)</label><input name="Ville" id="f-ville" autocomplete="address-level2"></div>
       <div class="pleine"><label for="f-message" data-fr="Message" data-en="Message">Message</label><textarea name="Message" id="f-message" rows="3"></textarea></div>
+      <div class="pleine"><label class="joint" id="f-joint-zone" for="f-joint">
+          <svg class="joint-ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="anneau-fond" cx="24" cy="24" r="21"/><circle class="anneau" cx="24" cy="24" r="21"/><path class="fleche" d="M24 14v16M17 23l7 7 7-7"/><path class="coche" d="M15.5 24.5l5.5 5.5L32.5 19"/></svg>
+          <span><span class="joint-t" data-fr="Joignez ce que vous avez (facultatif)" data-en="Attach what you have (optional)">Attach what you have (optional)</span>
+          <span class="joint-s" data-fr="Pour une soumission plus précise : votre logo (vectoriel si vous l'avez), vos couleurs, une photo… JPG, PNG ou PDF." data-en="For a more accurate quote: your logo (vector if you have it), your colours, a photo… JPG, PNG or PDF.">For a more accurate quote: your logo (vector if you have it), your colours, a photo… JPG, PNG or PDF.</span></span>
+          <input type="file" id="f-joint" accept="image/*,.pdf,application/pdf" multiple>
+        </label>
+        <ul class="joint-liste" id="f-joint-liste" aria-live="polite"></ul><p class="joint-err" id="f-joint-err" role="status"></p></div>
     </div>
     <div class="recap" id="recap"></div>
     <div class="envoi">
@@ -1961,12 +1999,16 @@ function majRecap(){
   if (!drapeau) {
     recap.innerHTML = (LANG==='fr' ? 'Votre demande : ' : 'Your request: ')
       + `<b>${choixProduit.selectedOptions[0].textContent} · ×${d.get('Quantité') || '?'}</b>`
+      + ((window.mcaJoints || []).length ? (LANG==='fr' ? ` · ${window.mcaJoints.length} fichier(s) joint(s)` : ` · ${window.mcaJoints.length} file(s) attached`) : '')
       + (LANG==='fr' ? ' — précisez le reste dans le message.' : ' — add the rest in the message.');
     return;
   }
-  const logo = etat.logo
-    ? (LANG==='fr' ? 'logo déposé — joignez-le au courriel' : 'logo dropped — attach it to the email')
-    : (LANG==='fr' ? 'aucun logo déposé' : 'no logo dropped');
+  const nj = (window.mcaJoints || []).length;
+  const logo = nj
+    ? (LANG==='fr' ? `${nj} fichier${nj>1?'s':''} joint${nj>1?'s':''}` : `${nj} file${nj>1?'s':''} attached`)
+    : etat.logo
+    ? (LANG==='fr' ? 'logo du simulateur : joignez-le dans le carré ci-dessus' : 'simulator logo: attach it in the box above')
+    : (LANG==='fr' ? 'aucun fichier joint (facultatif)' : 'no file attached (optional)');
   recap.innerHTML = (LANG==='fr' ? 'Votre configuration : ' : 'Your setup: ')
     + `<b>${['Type','Grandeur','Impression','Découpe','Base'].map(n => devis.elements[n].selectedOptions[0].textContent).join(' · ')} · ×${d.get('Quantité') || '?'}</b>`
     + ` — ${etat.teinte.toUpperCase()}, ${logo}.`;
@@ -2098,6 +2140,108 @@ function telEnForme(){
   if (d.length === 10) devisTel.value = `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}`;
 }
 if (devisTel) { devisTel.addEventListener('change', telEnForme); devisTel.addEventListener('blur', telEnForme); }
+/* 2026-12-24 20 h 30-20 h 34 — CARRÉ « JOIGNEZ CE QUE VOUS AVEZ ». Christian : « une petite case… un beau petit carré
+   animé… tu tombes dans tes fichiers, tes photos » · « pas un champ obligatoire… ce que je veux, c'est que les clients nous
+   contactent » · sur l'ordinateur, le même carré, et on peut y glisser un fichier (le bouton reste : WCAG 2.5.7).
+   FACULTATIF : rien ne bloque l'envoi. Le fichier part par le chemin de la page Scannez votre carte (Firestore scanCartes,
+   relevé par relever_scan_cartes.py, qui lit image/jpeg et application/pdf) : photo réduite en JPEG ≤ 900 000 car. comme
+   là-bas ; PDF tel quel s'il tient. Un AI, EPS ou SVG ne passe pas par ce chemin : on le dit, on le demandera par courriel. */
+const JOINT_URL = 'https://firestore.googleapis.com/v1/projects/le-groupe-mca/databases/(default)/documents/scanCartes';
+const JOINT_MAX = 5, JOINT_LIM = 900000;
+window.mcaJoints = [];
+const jointZone = document.getElementById('f-joint-zone'), jointIn = document.getElementById('f-joint'),
+      jointListe = document.getElementById('f-joint-liste'), jointErr = document.getElementById('f-joint-err');
+const jt = k => ({
+  lourd:  ['trop lourd pour l\'envoi ici (envoyez-le à info@legroupemca.com)', 'too heavy to send here (email it to info@legroupemca.com)'],
+  format: ['ce format passe par courriel : on vous le demandera dans notre réponse', 'this format goes by email: we will ask for it in our reply'],
+  illis:  ['illisible, essayez une autre photo', 'unreadable, try another photo'],
+  max:    [`${JOINT_MAX} fichiers au plus`, `${JOINT_MAX} files at most`],
+  retirer:['Retirer', 'Remove'],
+  autre:  ['Ajouter un autre fichier (facultatif)', 'Add another file (optional)'],
+  titre:  ['Joignez ce que vous avez (facultatif)', 'Attach what you have (optional)']
+})[k][LANG === 'fr' ? 0 : 1];
+function jointLire(f){ return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(f); }); }
+function jointReduire(url){ return new Promise((ok, ko) => {
+  const img = new Image();
+  img.onload = () => {
+    let cote = 1600, q = 0.82;
+    for (let essai = 0; essai < 6; essai++) {
+      const s = Math.min(1, cote / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      const out = c.toDataURL('image/jpeg', q);
+      if (out.length <= JOINT_LIM) return ok(out);
+      cote = Math.round(cote * 0.85); q = Math.max(0.6, q - 0.05);
+    }
+    ko('lourd');
+  };
+  img.onerror = () => ko('illis');
+  img.src = url;
+}); }
+async function jointPreparer(f){
+  const nom = f.name || 'fichier';
+  if (f.type === 'application/pdf' || /\.pdf$/i.test(nom)) {
+    const u = await jointLire(f);
+    if (u.length > JOINT_LIM) throw 'lourd';
+    return {nom, mime: 'application/pdf', donnees: 'data:application/pdf;base64,' + u.split(',')[1]};
+  }
+  if (/^image\//.test(f.type) && !/svg/i.test(f.type)) return {nom, mime: 'image/jpeg', donnees: await jointReduire(await jointLire(f))};
+  throw 'format';
+}
+function jointAfficher(){
+  const j = window.mcaJoints;
+  jointListe.innerHTML = '';
+  j.forEach((x, i) => {
+    const li = document.createElement('li'), n = document.createElement('span'), b = document.createElement('button');
+    n.className = 'nom'; n.textContent = x.nom;
+    b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', jt('retirer') + ' ' + x.nom);
+    b.addEventListener('click', () => { j.splice(i, 1); if (!j.length) jointZone.classList.remove('fini'); jointAfficher(); jointIn.focus(); });
+    li.append(n, b); jointListe.appendChild(li);
+  });
+  jointZone.querySelector('.joint-t').textContent = j.length ? jt('autre') : jt('titre');
+  majRecap();
+}
+async function jointAjouter(liste){
+  const fichiers = [...liste]; if (!fichiers.length) return;
+  jointErr.textContent = '';
+  jointZone.classList.remove('fini'); void jointZone.offsetWidth; jointZone.classList.add('charge');
+  const debut = Date.now(), refus = [];
+  for (const f of fichiers) {
+    if (window.mcaJoints.length >= JOINT_MAX) { refus.push(jt('max')); break; }
+    try { window.mcaJoints.push(await jointPreparer(f)); }
+    catch (e) { refus.push(`${f.name} : ${jt(['lourd', 'format'].includes(e) ? e : 'illis')}`); }
+  }
+  jointIn.value = '';
+  setTimeout(() => {
+    jointZone.classList.remove('charge');
+    if (window.mcaJoints.length) jointZone.classList.add('fini');
+    jointErr.textContent = refus.join(' · ');
+    jointAfficher();
+  }, Math.max(0, 1000 - (Date.now() - debut)));
+}
+/* Envoi au dépôt, au moment de la demande. Ne rejette jamais : la demande part même si un fichier ne passe pas,
+   et le courriel le dit (« à demander au client »). */
+function jointEnvoyer(courriel){
+  const j = window.mcaJoints, n = j.length;
+  if (!n) return Promise.resolve('');
+  const ts = new Date().toISOString();
+  let recus = 0;
+  return j.reduce((ch, x, i) => ch.then(() => fetch(JOINT_URL, {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({fields: {
+      courriel: {stringValue: (courriel || '').slice(0, 200)},
+      type: {stringValue: ('Soumission · ' + (n > 1 ? `${i + 1}/${n} · ` : '') + x.nom).slice(0, 60)},
+      image: {stringValue: x.donnees}, mime: {stringValue: x.mime},
+      offres: {booleanValue: false}, statut: {stringValue: 'nouveau'}, ts: {stringValue: ts}
+    }})}).then(r => { if (r.ok) recus++; }).catch(() => {})), Promise.resolve())
+  .then(() => `\n\nFichiers joints : ${recus} reçu(s) sur ${n} — ${j.map(x => x.nom).join(', ')}`
+    + (recus < n ? `\n⚠️ ${n - recus} fichier(s) NON reçu(s) : les demander au client.` : '\n(au relevé des dépôts du site, comme Scannez votre carte)'));
+}
+if (jointZone && jointIn) {
+  jointIn.addEventListener('change', () => jointAjouter(jointIn.files));
+  ['dragenter', 'dragover'].forEach(t => jointZone.addEventListener(t, e => { e.preventDefault(); jointZone.classList.add('survol'); }));
+  ['dragleave', 'dragend', 'drop'].forEach(t => jointZone.addEventListener(t, () => jointZone.classList.remove('survol')));
+  jointZone.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer) jointAjouter(e.dataTransfer.files); });
+}
 const devisBouton = devis.querySelector('button[type=submit]');
 devisBouton.addEventListener('mouseenter', devisDireManques);
 devisBouton.addEventListener('focus', devisDireManques);
@@ -2117,7 +2261,7 @@ devis.addEventListener('submit', e => {
   const commande = produit === 'Drapeau'
     ? [l('Type'), l('Grandeur'), l('Impression'), l('Découpe'), l('Base'), l('Quantité'), '',
        'Couleur choisie sur le site : ' + etat.teinte.toUpperCase(),
-       etat.logo ? 'Le client a déposé un logo sur le configurateur — à joindre.' : '']
+       etat.logo && !(window.mcaJoints || []).length ? 'Le client a posé un logo sur le simulateur, sans le joindre : le lui demander.' : '']
     : [l('Produit'), l('Quantité')];
   const corps = [...commande, '',
                  l('Nom'), l('Entreprise'), l('Courriel'), l('Téléphone'), l('Ville'), '',
@@ -2130,13 +2274,13 @@ devis.addEventListener('submit', e => {
   if (typeof emailjs === 'undefined') { location.href = mailto; return; }
   bouton.disabled = true; devis.dataset.etat = 'envoi';
   bouton.textContent = LANG === 'fr' ? 'Envoi en cours…' : 'Sending…';
-  emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_ID, {
+  jointEnvoyer(d.get('Courriel')).then(noteJoints => emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_ID, {
     to_name  : 'Le Groupe MCA',
     to_email : 'info@legroupemca.com',
     from_name: (d.get('Nom') || 'Client') + ' — Site MCA',
     reply_to : d.get('Courriel') || 'info@legroupemca.com',
-    message  : 'Demande de soumission — ' + (d.get('Entreprise') || d.get('Nom')) + '\n\n' + corps
-  }, {publicKey: EJS_PUBLIC_KEY}).then(() => {
+    message  : 'Demande de soumission — ' + (d.get('Entreprise') || d.get('Nom')) + '\n\n' + corps + noteJoints
+  }, {publicKey: EJS_PUBLIC_KEY})).then(() => {
     etatEnvoi.className = 'etat-envoi ok';
     etatEnvoi.textContent = LANG === 'fr'
       ? 'Demande envoyée. On vous revient en moins de 24 h, 7 jours sur 7.'

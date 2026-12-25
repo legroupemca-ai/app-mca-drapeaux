@@ -30,7 +30,7 @@
  scroll-snap-type:x mandatory;scroll-padding-inline:14%;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
 .car-piste::-webkit-scrollbar{display:none}
 .car-item{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;padding:0}
-.prod.bases .car-photo{display:block;width:100%;padding:0;margin:0;border:2px solid var(--accent-pale-2);border-radius:16px;overflow:hidden;background:#fff;
+.prod.bases .car-photo{display:block;width:100%;padding:0;margin:0;border:2px solid var(--accent-pale-2);border-radius:12px;overflow:hidden;background:#fff;
  cursor:zoom-in;aspect-ratio:4/3;box-shadow:0 8px 20px -10px rgba(15,20,25,.35);
  transition:box-shadow .2s ease,border-color .2s ease,scale .2s ease,opacity .2s ease}
 .prod.bases .car-photo picture{display:block;width:100%;height:100%}

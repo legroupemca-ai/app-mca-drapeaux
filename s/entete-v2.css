@@ -52,10 +52,10 @@ header .burger{flex-shrink:0;min-width:44px}
    doigt : l'ombre rapetisse, le bouton descend de 1 px, le contour flashe. Transitions nommées, 200 ms. */
 .av-btn.r,.cta:not(.ghost),.btn-app,.app-mob{background:var(--accent);color:#fff;border:2px solid var(--accent-pale);
  box-shadow:0 8px 22px rgba(11,122,112,.25),0 0 0 0 rgba(18,176,160,0);
- transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+ transition:box-shadow .2s ease,border-color .2s ease,transform .32s cubic-bezier(.34,1.56,.64,1)}
 .av-btn.b,.cta.ghost,.btn-promo{background:#fff;color:#0F1419;border:2px solid var(--accent-pale-2);
  box-shadow:0 2px 8px rgba(15,20,25,.06);
- transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+ transition:box-shadow .2s ease,border-color .2s ease,transform .32s cubic-bezier(.34,1.56,.64,1)}
 .cta.ghost{margin-left:10px}
 .btn-app{padding-top:0;padding-bottom:0}
 .btn-promo .point{background:var(--accent)}
@@ -65,13 +65,18 @@ header .burger{flex-shrink:0;min-width:44px}
  .av-btn.b:hover,.cta.ghost:hover,.btn-promo:hover{background:#fff;color:#0F1419;border-color:var(--accent-lueur);
   box-shadow:0 0 0 4px rgba(18,176,160,.18),0 0 18px rgba(18,176,160,.35);transform:translateY(-2px)}
 }
-.av-btn.r:active,.cta:not(.ghost):active,.btn-app:active,.app-mob:active{transform:translateY(1px);border-color:#D2FBF5;
- box-shadow:0 2px 6px rgba(11,122,112,.3),0 0 0 4px rgba(18,176,160,.35)}
-.av-btn.b:active,.cta.ghost:active,.btn-promo:active{transform:translateY(1px);border-color:var(--accent-lueur);
- box-shadow:0 1px 3px rgba(15,20,25,.12),0 0 0 4px rgba(18,176,160,.3)}
+/* 2026-12-24 (Christian : « des interactions avec les boutons partout ») — au doigt, le bouton s'ENFONCE à 95 %
+   en 100 ms, puis REBONDIT au relâchement (courbe à dépassement). Avant : translateY(1px), à peine visible. */
+.av-btn,.cta,.btn-app,.app-mob,.btn-promo,.avis-btn{-webkit-tap-highlight-color:transparent}
+.av-btn.r:active,.cta:not(.ghost):active,.btn-app:active,.app-mob:active{transform:scale(.95);border-color:#D2FBF5;
+ box-shadow:0 2px 6px rgba(11,122,112,.3),0 0 0 4px rgba(18,176,160,.35);transition:transform .1s ease-out,box-shadow .1s,border-color .1s}
+.av-btn.b:active,.cta.ghost:active,.btn-promo:active{transform:scale(.95);border-color:var(--accent-lueur);
+ box-shadow:0 1px 3px rgba(15,20,25,.12),0 0 0 4px rgba(18,176,160,.3);transition:transform .1s ease-out,box-shadow .1s,border-color .1s}
+.avis-btn{transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.avis-btn:active{transform:scale(.95);transition:transform .1s ease-out}
 @media (prefers-reduced-motion:reduce){
- .av-btn,.cta,.btn-app,.app-mob,.btn-promo{transition:none}
- .av-btn:hover,.cta:hover,.btn-app:hover,.app-mob:hover,.btn-promo:hover,.av-btn:active,.cta:active,.btn-app:active,.app-mob:active,.btn-promo:active{transform:none}
+ .av-btn,.cta,.btn-app,.app-mob,.btn-promo,.avis-btn{transition:none}
+ .av-btn:hover,.cta:hover,.btn-app:hover,.app-mob:hover,.btn-promo:hover,.av-btn:active,.cta:active,.btn-app:active,.app-mob:active,.btn-promo:active,.avis-btn:hover,.avis-btn:active{transform:none}
  .cta:hover::after{transform:none}
 }
 /* 2026-12-23 — trouvé par la vague 11 (alignement) : sur téléphone, les boutons passent l'un sous l'autre ;

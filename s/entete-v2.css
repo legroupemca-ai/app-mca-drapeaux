@@ -34,7 +34,7 @@ header .retour{margin-left:auto;color:#3A484E;text-decoration:none;font-size:14p
  header.ouvert nav>.lang{width:auto;height:48px;border:0;border-radius:0;justify-content:flex-start;font-size:16px;letter-spacing:0;padding:0 4px}
  header.ouvert nav>.btn-promo{border:0;border-bottom:1px solid #ced7d7;border-radius:0;height:auto;box-shadow:none}
 }
-@media(max-width:375px){header .bar b{display:none!important}}
+@media(max-width:439px){header .bar b{display:none!important}}
 /* cibles tactiles de 44 px au doigt, menu qui ne se fait plus écraser */
 header .burger{flex-shrink:0;min-width:44px}
 @media (pointer:coarse){

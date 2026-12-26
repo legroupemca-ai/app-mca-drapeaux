@@ -693,7 +693,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
 
 <header>
   <div class="bar">
-    <a class="marque" href="/"><picture><source type="image/webp" srcset="s/logo-chrome.webp"><img class="ico" src="s/logo-chrome.png" alt="Le Groupe MCA" width="43" height="52" fetchpriority="high"></picture>
+    <a class="marque" href="/"><picture><source type="image/webp" srcset="s/logo-chrome-petit.webp"><img class="ico" src="s/logo-chrome-petit.webp" alt="Le Groupe MCA" width="43" height="52" fetchpriority="high"></picture>
     <b class="chrome">Le Groupe MCA</b></a>
     <nav id="menu-nav">
       <a href="drapeau-publicitaire.html" data-fr="Drapeaux" data-en="Flags">Drapeaux</a>
@@ -855,7 +855,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
      data-en="Flags are the craft. The base is chosen for the surface it plants into.">Le drapeau est le métier. La base se choisit selon la surface où il se plante.</p>
     <p class="intro mont" style="margin-top:-24px"><a href="drapeau-publicitaire.html" data-fr="Tout savoir sur nos drapeaux publicitaires →" data-en="Everything about our advertising flags →">Tout savoir sur nos drapeaux publicitaires →</a></p>
     <div class="mosaique">
-    <div class="prod mont"><picture><source type="image/webp" srcset="s/beach_exemple.webp"><img src="s/beach_exemple.png" alt="Beach flags Ouvert à l'année plantés au bord de la route" loading="lazy" fetchpriority="low"></picture>
+    <div class="prod mont"><picture><source type="image/webp" srcset="s/beach_exemple.webp"><img src="s/beach_exemple.webp" alt="Beach flags Ouvert à l'année plantés au bord de la route" loading="lazy" fetchpriority="low"></picture>
       <div class="txt">
       <h3><a href="beach-flag.html" style="color:inherit;text-decoration:none">Beach flag</a></h3>
       <p data-fait="beach_desc" data-fr="Forme effilée sur pôle courbé — c&#x27;est lui qui bouge. Beach flags de 2,5 m à 5,5 m. Quatre découpes au choix : concave, convexe, flamme ou droite."
@@ -1206,7 +1206,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
 
 <footer id="contact">
   <div class="pied">
-    <div><picture><source type="image/webp" srcset="s/logo-chrome.webp"><img class="logo-pied" src="s/logo-chrome.png" alt="" width="60" height="72"></picture><div class="marque">Le Groupe<br>MCA</div>
+    <div><picture><source type="image/webp" srcset="s/logo-chrome-petit.webp"><img class="logo-pied" src="s/logo-chrome-petit.webp" alt="" width="60" height="72"></picture><div class="marque">Le Groupe<br>MCA</div>
       <p style="margin-top:14px;color:var(--attenue)" data-fr="Drapeaux publicitaires<br>Châteauguay, Québec" data-en="Advertising flags<br>Châteauguay, Quebec">Drapeaux publicitaires<br>Châteauguay, Québec</p><div class="avis-ligne avis-pied"><a class="avis-btn" href="https://g.page/r/CbyoenZC2dYoEBM/review" target="_blank" rel="noopener"><span class="avis-et" aria-hidden="true">★★★★★</span><span data-fr="Laissez-nous un avis &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt;" data-en="Leave us a &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt; review">Laissez-nous un avis <span class="avg-b">G</span><span class="avg-r">o</span><span class="avg-j">o</span><span class="avg-b">g</span><span class="avg-v">l</span><span class="avg-r">e</span></span><span class="sr" data-fr="(ouvre Google dans un nouvel onglet)" data-en="(opens Google in a new tab)">(ouvre Google dans un nouvel onglet)</span></a></div></div>
     <div><h3 class="h-pied">Contact</h3>
       <p><a href="tel:+15149166162">514 916-6162</a><br><a href="mailto:info@legroupemca.com">info@legroupemca.com</a><br>
@@ -1697,7 +1697,7 @@ const onglets = document.getElementById('onglets');
 const portes = document.getElementById('portes-gal');
 const apercu = document.getElementById('apercu-gal');
 
-fetch('galerie.json?v=4').then(r => r.json()).then(d => {
+fetch('galerie.json?v=5').then(r => r.json()).then(d => {
   if (Array.isArray(d)) d = {drapeaux: {fr: 'Drapeaux', en: 'Flags', photos: d}};
   GALS = d; CAT = Object.keys(d)[0];
   const dr = GAL_DE(CAT), ca = GAL_DE('cartes');

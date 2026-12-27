@@ -477,7 +477,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .joint-ico .anneau-fond{fill:none;stroke:var(--ligne-2);stroke-width:3}
 .joint-ico .anneau{fill:none;stroke:var(--accent-lisible);stroke-width:3;stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132;
   transform:rotate(-90deg);transform-origin:24px 24px}
-.joint-ico .fleche{fill:none;stroke:var(--blanc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;animation:joint-flotte 1.8s ease-in-out infinite}
+.joint-ico .fleche{fill:none;stroke:var(--blanc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:joint-flotte 1.8s ease-in-out infinite}
 .joint-ico .coche{fill:none;stroke:var(--accent-lisible);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
 .joint.charge .fleche{animation:joint-descend .4s ease-in forwards}
 .joint.charge .anneau{transition:stroke-dashoffset .8s ease-out .2s;stroke-dashoffset:0}
@@ -1088,9 +1088,7 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
           <span class="et" data-fr="Votre logo — il ne quitte jamais votre appareil" data-en="Your logo — it never leaves your device">Your logo — it never leaves your device</span>
           <label class="depot" id="depot">
             <input type="file" accept="image/*" id="fichier" hidden>
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
-            </svg>
+            <svg width="21" height="21" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></svg>
             <span><b data-fr="Déposez votre logo" data-en="Drop your logo">Drop your logo</b>
               <span class="mini" style="display:block" data-fr="PNG, JPG ou SVG" data-en="PNG, JPG or SVG">PNG, JPG or SVG</span></span>
           </label>
@@ -1118,6 +1116,7 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
   <p class="intro mont" data-fr="Gratuit, sans engagement. Réponse en moins de 24 h, 7 jours sur 7."
      data-en="Free, no obligation. Reply within 24 h, 7 days a week.">Free, no obligation. Reply within 24 h, 7 days a week.</p>
   <form class="form metal biseau mont" id="devis">
+    <input type="text" name="site_web" class="mca-piege" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="grille">
       <div class="pleine"><label for="f-produit" data-fr="Produit" data-en="Product">Product</label>
         <select name="Produit" id="f-produit">
@@ -2371,6 +2370,11 @@ devis.addEventListener('submit', e => {
     + '&body=' + encodeURIComponent(corps);
   const bouton = devis.querySelector('button[type=submit]');
   const texteBouton = bouton.textContent;
+  if (d.get('site_web')) { devis.dataset.etat = 'envoye'; return; }
+  try { if (Date.now() - (+localStorage.getItem('mcaDernierEnvoi') || 0) < 60000) {
+    bouton.textContent = LANG === 'fr' ? 'Demande déjà envoyée — réessayez dans une minute' : 'Request already sent — try again in a minute';
+    setTimeout(() => { bouton.textContent = texteBouton; }, 4000); return; }
+    localStorage.setItem('mcaDernierEnvoi', String(Date.now())); } catch (e) {}
   if (typeof emailjs === 'undefined') { location.href = mailto; return; }
   bouton.disabled = true; devis.dataset.etat = 'envoi';
   bouton.textContent = LANG === 'fr' ? 'Envoi en cours…' : 'Sending…';

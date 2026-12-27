@@ -55,6 +55,14 @@
     liste.forEach(function (p) { var li = document.createElement('li'); li.innerHTML = '<a href="' + p[1] + '">' + p[0] + '</a>'; ul.appendChild(li); });
   }
   inp.addEventListener('input', afficher);
+  // Touche Entrée (ou « OK » du clavier du téléphone) : on va au premier résultat (Christian 18 h 44)
+  inp.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var premier = ul.querySelector('a');
+    if (premier) window.location.href = premier.href;
+  });
+  inp.setAttribute('enterkeyhint', 'go');
   d.querySelector('.rch-fermer').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   document.querySelectorAll('.loupe').forEach(function (b) {

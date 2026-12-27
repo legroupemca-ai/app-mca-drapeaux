@@ -74,6 +74,11 @@
   document.querySelectorAll('.loupe').forEach(function (b) {
     b.addEventListener('click', function () {
       inp.value = ''; afficher(); d.showModal();
+      // Même glisser du doigt que le menu (Christian 18 h 50) : on promène, on lâche → la page s'ouvre ; on sort → annulé
+      if (!ul.dataset.glisse && window.mcaGlisse) {
+        ul.dataset.glisse = '1';
+        window.mcaGlisse(ul, { estLigne: function (e) { return e.tagName === 'LI' && e.parentNode === ul && !e.classList.contains('rch-vide'); } });
+      }
       // Téléphone : pas de clavier d'office, on voit d'abord les pages proposées (Christian 18 h 36). Ordi : on peut taper tout de suite.
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) inp.focus(); else d.querySelector('.rch-fermer').blur();
     });

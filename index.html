@@ -806,6 +806,43 @@ d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.vis-x
 d.addEventListener('close',function(){b.focus()})})})();
 </script>
 
+<section id="payer" class="modes-paiement" aria-labelledby="mp-titre">
+  <h2 id="mp-titre">Modes de paiement acceptés</h2>
+  <p class="mp-intro">Votre facture arrive par courriel avec tout ce qu'il faut pour payer. <b>Touchez un mode de paiement</b> pour voir comment ça fonctionne.</p>
+  <div class="mp-tuiles">
+    <details class="mp-tuile" name="mp"><summary><img src="s/visa-acceptation.png" alt="" width="56" height="35"><img src="s/mastercard-acceptation.png" alt="" width="56" height="35"><span>Carte de crédit</span></summary>
+      <div class="mp-expl"><p>Le courriel de votre facture contient un <b>lien de paiement sécurisé</b>.</p>
+      <p>Tout est déjà rempli : le montant et le numéro de facture. <b>Vous entrez seulement votre carte.</b></p>
+      <p class="mp-petit">Paiement sécurisé par Stripe : nous ne voyons jamais votre numéro de carte.</p></div></details>
+    <details class="mp-tuile" name="mp"><summary><span class="mp-interac">Interac</span><span>Virement Interac</span></summary>
+      <div class="mp-expl"><p>Dans votre banque, envoyez le virement à :</p>
+      <p class="mp-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="mp-copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.textContent='✓ Copié'">Copier</button></p>
+      <p>Inscrivez le <b>numéro de votre facture</b> dans le message.</p><p>Le dépôt automatique est activé chez nous : la plupart des banques déposent le virement <b>sans question de sécurité</b>.</p><p class="mp-avis">⚠️ Votre banque vous a demandé une question de sécurité ? Assurez-vous de faire parvenir au Groupe MCA les <b>informations de récupération du paiement</b>.<span class="mp-rouge">Toute information manquante pour la récupération du dépôt pourrait occasionner des délais supplémentaires.</span></p></div></details>
+  </div>
+  <p class="mp-fin">✅ Votre commande part en production dès que le paiement est reçu.</p>
+</section>
+<style>
+.modes-paiement{max-width:640px;margin:0 auto 56px;padding:24px 16px;text-align:center}
+.modes-paiement h2{margin:0 0 8px;font-size:clamp(22px,4vw,30px);text-transform:none;hyphens:none;max-width:none;text-align:center;letter-spacing:normal}
+.mp-intro{margin:0 0 16px;line-height:1.5}
+.mp-tuiles{display:grid;gap:12px;text-align:left}
+.mp-tuile{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mp-tuile summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
+.mp-tuile summary::-webkit-details-marker{display:none}
+.mp-tuile summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:#555}
+.mp-tuile[open] summary::after{content:"−"}
+.mp-tuile summary img{border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mp-interac{display:inline-grid;place-items:center;width:56px;height:35px;border-radius:6px;background:#fff;color:#111;font-size:12px;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mp-expl{padding:0 16px 14px;line-height:1.5}
+.mp-expl p{margin:0 0 6px}
+.mp-petit{font-size:13px;color:#555}
+.mp-adr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mp-copier{border:1px solid currentColor;background:none;border-radius:999px;padding:2px 10px;cursor:pointer;font:inherit;font-size:13px}
+.mp-fin{margin:16px 0 0;font-weight:600}
+.mp-avis{background:#fff7e0;border-left:4px solid #f2b705;padding:8px 10px;border-radius:6px}
+.mp-rouge{display:block;color:#b3001b;font-weight:700;font-size:16px;margin-top:8px}
+</style>
+
 <footer>
   <div class="pied">
     <div><img class="logo-pied" src="s/logo-chrome-petit.webp" alt="" width="60" height="72"><div class="marque">Le Groupe<br>MCA</div>

@@ -1169,24 +1169,44 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
   </form>
 </section>
 
-<section id="payer">
-  <div class="trait"></div>
-  <h2 class="mont" data-fr="Payer ma facture" data-en="Pay my invoice">Pay my invoice</h2>
-  <p class="intro mont" data-fr="Vous avez reçu votre facture ? Payez-la par carte de crédit ou par virement Interac."
-     data-en="Got your invoice? Pay it by credit card or Interac e-Transfer.">Got your invoice? Pay it by credit card or Interac e-Transfer.</p>
-  <div class="payer-boite form metal biseau mont">
-    <span class="cartes-ok" role="img" aria-label="Visa and Mastercard accepted">
-      <svg viewBox="0 0 64 40" width="56" height="35" aria-hidden="true"><rect width="64" height="40" rx="6" fill="#fff"/><text x="32" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg>
-      <svg viewBox="0 0 64 40" width="56" height="35" aria-hidden="true"><rect width="64" height="40" rx="6" fill="#fff"/><circle cx="26" cy="20" r="11" fill="#EB001B"/><circle cx="38" cy="20" r="11" fill="#F79E1B"/><path d="M32 11.4a11 11 0 0 1 0 17.2a11 11 0 0 1 0-17.2z" fill="#FF5F00"/></svg>
-    </span>
-    <a class="cta" href="https://buy.stripe.com/bJe6oGevlgOydaxcx78Vi00" target="_blank" rel="noopener" data-fr="💳 Carte de crédit" data-en="💳 Credit card">💳 Credit card</a>
-    <details class="interac"><summary class="cta ghost" data-fr="Virement Interac" data-en="Interac e-Transfer">Interac e-Transfer</summary>
-      <div class="interac-boite"><p data-fr="Dans votre banque, envoyez le virement à :" data-en="In your bank, send the transfer to:">In your bank, send the transfer to:</p>
-      <p class="interac-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.textContent='✓ Copié'" data-fr="Copier" data-en="Copy">Copy</button></p>
-      <p data-fr="Inscrivez le numéro de votre facture dans le message. Même prix que par carte." data-en="Write your invoice number in the message. Same price as by card.">Write your invoice number in the message. Same price as by card.</p></div></details>
-    <p class="note" data-fr="Carte : inscrivez le montant et le numéro de votre facture. Paiement sécurisé par Stripe : nous ne voyons jamais votre numéro de carte." data-en="Card: enter the amount and your invoice number. Secure payment by Stripe: we never see your card number.">Card: enter the amount and your invoice number. Secure payment by Stripe: we never see your card number.</p>
+<section id="payer" class="modes-paiement" aria-labelledby="mp-titre">
+  <h2 id="mp-titre">Accepted payment methods</h2>
+  <p class="mp-intro">Your invoice arrives by email with everything you need to pay. <b>Tap a payment method</b> to see how it works.</p>
+  <div class="mp-tuiles">
+    <details class="mp-tuile" name="mp"><summary><img src="s/visa-acceptation.png" alt="" width="56" height="35"><img src="s/mastercard-acceptation.png" alt="" width="56" height="35"><span>Credit card</span></summary>
+      <div class="mp-expl"><p>Your invoice email includes a <b>secure payment link</b>.</p>
+      <p>Everything is already filled in: the amount and the invoice number. <b>You only enter your card.</b></p>
+      <p class="mp-petit">Secure payment by Stripe: we never see your card number.</p></div></details>
+    <details class="mp-tuile" name="mp"><summary><span class="mp-interac">Interac</span><span>Interac e-Transfer</span></summary>
+      <div class="mp-expl"><p>In your bank, send the transfer to:</p>
+      <p class="mp-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="mp-copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.textContent='✓ Copied'">Copy</button></p>
+      <p>Write your <b>invoice number</b> in the message.</p>
+      <p>Autodeposit is enabled on our side: most banks deposit the transfer <b>without a security question</b>.</p>
+      <p class="mp-avis">⚠️ Did your bank ask you for a security question? Make sure to send Le Groupe MCA the <b>payment recovery information</b>.<span class="mp-rouge">Any missing information needed to recover the deposit may cause additional delays.</span></p></div></details>
   </div>
+  <p class="mp-fin">✅ Your order goes into production as soon as payment is received.</p>
 </section>
+<style>
+.modes-paiement{max-width:640px;margin:0 auto 56px;padding:24px 16px;text-align:center}
+.modes-paiement h2{margin:0 0 8px;font-size:clamp(22px,4vw,30px);text-transform:none;hyphens:none;max-width:none;text-align:center;letter-spacing:normal}
+.mp-intro{margin:0 0 16px;line-height:1.5}
+.mp-tuiles{display:grid;gap:12px;text-align:left}
+.mp-tuile{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mp-tuile summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
+.mp-tuile summary::-webkit-details-marker{display:none}
+.mp-tuile summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:#555}
+.mp-tuile[open] summary::after{content:"−"}
+.mp-tuile summary img{border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mp-interac{display:inline-grid;place-items:center;width:56px;height:35px;border-radius:6px;background:#fff;color:#111;font-size:12px;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mp-expl{padding:0 16px 14px;line-height:1.5}
+.mp-expl p{margin:0 0 6px}
+.mp-petit{font-size:13px;color:#555}
+.mp-adr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mp-copier{border:1px solid currentColor;background:none;border-radius:999px;padding:2px 10px;cursor:pointer;font:inherit;font-size:13px}
+.mp-fin{margin:16px 0 0;font-weight:600}
+.mp-avis{background:#fff7e0;border-left:4px solid #f2b705;padding:8px 10px;border-radius:6px}
+.mp-rouge{display:block;color:#b3001b;font-weight:700;font-size:16px;margin-top:8px}
+</style>
 
 <div class="parler-bande"><div class="boite">
   <div><h2 data-fr="Vous avez des questions ?" data-en="Got questions?">Got questions?</h2>

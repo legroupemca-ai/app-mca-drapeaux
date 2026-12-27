@@ -58,6 +58,10 @@
   d.querySelector('.rch-fermer').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   document.querySelectorAll('.loupe').forEach(function (b) {
-    b.addEventListener('click', function () { inp.value = ''; afficher(); d.showModal(); inp.focus(); });
+    b.addEventListener('click', function () {
+      inp.value = ''; afficher(); d.showModal();
+      // Téléphone : pas de clavier d'office, on voit d'abord les pages proposées (Christian 18 h 36). Ordi : on peut taper tout de suite.
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) inp.focus(); else d.querySelector('.rch-fermer').blur();
+    });
   });
 })();

@@ -136,7 +136,7 @@ main.rf{max-width:none;padding:0;margin:0}
 @media(hover:hover){.rf .btn-p:hover{background:var(--accent-fonce);transform:translateY(-2px)}.rf .btn-s:hover{border-color:var(--texte);transform:translateY(-2px)}}
 .rf .btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
 .rf .coches{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);list-style:none;margin:var(--s4) 0 0;padding:var(--s3) 0 0;border-top:1px solid var(--ligne);font-size:15px;font-weight:500;color:var(--attenue)}
-.rf .coches li::before{content:"\2713";color:var(--accent-fonce);font-weight:800;margin-right:var(--s1)}
+.rf .coches li::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") center/contain no-repeat;color:var(--accent-fonce);margin-right:var(--s1)}
 
 /* hero */
 .rf .hero{position:relative;padding:clamp(32px,5vw,64px) 0 var(--s6)}
@@ -513,11 +513,11 @@ dialog.vis .vis-x:focus-visible{outline:3px solid #111;outline-offset:2px}
 .rf .vitrine .flags{aspect-ratio:10/6.6!important}.rf .vitrine .flags .f1{top:16%}.rf .vitrine .flags .f3{top:17%}@media(max-width:1023px){.rf .vitrine .flags{aspect-ratio:10/6.6!important}}
 .rf .vitrine .flags img{aspect-ratio:495/1100!important;object-fit:contain!important;object-position:50% 50%!important}
 .rf .mention{max-width:48ch!important}
-</style>
+.ph{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;display:inline-block;flex-shrink:0}</style>
 <script data-goatcounter="https://legroupemca.goatcounter.com/count" async src="s/count.js"></script><script src="s/clics.js" defer></script>
 <link rel="stylesheet" href="s/entete-v2.css">
 </head>
-<body>
+<body><svg aria-hidden="true" style="display:none"><symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="ph-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol></svg>
 <header>
   <div class="bar">
     <a class="marque" href="/"><img class="ico" src="s/logo-chrome-petit.webp" alt="Le Groupe MCA" width="43" height="52"><b>Le Groupe MCA</b></a>
@@ -539,7 +539,7 @@ dialog.vis .vis-x:focus-visible{outline:3px solid #111;outline-offset:2px}
 <section class="hero">
  <div class="wrap">
   <div class="hero-tx">
-   <p class="sur"><b>&#10003;</b> Drapeaux, imprimés et plus, pour les commerces du Québec</p>
+   <p class="sur"><b><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></b> Drapeaux, imprimés et plus, pour les commerces du Québec</p>
    <h1>Tout ce qui rend votre commerce visible, <em>à votre image.</em></h1>
    <p class="lead">Drapeaux publicitaires, cartes d'affaires, flyers et plus encore&#8239;: nous sommes là pour vous aider. Apportez-nous votre idée de départ, nous la travaillons avec vous.</p>
    <div class="btns">
@@ -775,11 +775,11 @@ dialog.vis .vis-x:focus-visible{outline:3px solid #111;outline-offset:2px}
 </section>
 
 <dialog id="vis-photo" class="vis" aria-label="Photo complète">
- <button type="button" class="vis-x" aria-label="Fermer">&#10005;</button>
+ <button type="button" class="vis-x" aria-label="Fermer"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button>
  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1100" height="800">
 </dialog>
 <dialog id="vis-carte" class="vis" aria-label="Notre carte d'affaires, recto et verso">
- <button type="button" class="vis-x" aria-label="Fermer">&#10005;</button>
+ <button type="button" class="vis-x" aria-label="Fermer"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button>
  <img src="s/carte-mca.webp" width="908" height="519" alt="Notre carte d'affaires, recto&#8239;: le logo">
  <img src="s/carte-mca-verso.webp" width="908" height="519" alt="Notre carte d'affaires, verso&#8239;: nos services et nos coordonnées">
 </dialog>
@@ -816,10 +816,10 @@ d.addEventListener('close',function(){b.focus()})})})();
       <p class="mp-petit">Paiement sécurisé par Stripe : nous ne voyons jamais votre numéro de carte.</p></div></details>
     <details class="mp-tuile" name="mp"><summary><span class="mp-interac">Interac</span><span>Virement Interac</span></summary>
       <div class="mp-expl"><p>Dans votre banque, envoyez le virement à :</p>
-      <p class="mp-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="mp-copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.textContent='✓ Copié'">Copier</button></p>
-      <p>Inscrivez le <b>numéro de votre facture</b> dans le message.</p><p>Le dépôt automatique est activé chez nous : la plupart des banques déposent le virement <b>sans question de sécurité</b>.</p><p class="mp-avis">⚠️ Votre banque vous a demandé une question de sécurité ? Assurez-vous de faire parvenir au Groupe MCA les <b>informations de récupération du paiement</b>.<span class="mp-rouge">Toute information manquante pour la récupération du dépôt pourrait occasionner des délais supplémentaires.</span></p></div></details>
+      <p class="mp-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="mp-copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.innerHTML='<svg class=ph aria-hidden=true><use href=#ph-check></use></svg> Copié'">Copier</button></p>
+      <p>Inscrivez le <b>numéro de votre facture</b> dans le message.</p><p>Le dépôt automatique est activé chez nous : la plupart des banques déposent le virement <b>sans question de sécurité</b>.</p><p class="mp-avis"><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Votre banque vous a demandé une question de sécurité ? Assurez-vous de faire parvenir au Groupe MCA les <b>informations de récupération du paiement</b>.<span class="mp-rouge">Toute information manquante pour la récupération du dépôt pourrait occasionner des délais supplémentaires.</span></p></div></details>
   </div>
-  <p class="mp-fin">✅ Votre commande part en production dès que le paiement est reçu.</p>
+  <p class="mp-fin"><svg class=ph aria-hidden=true><use href=#ph-check-circle></use></svg> Votre commande part en production dès que le paiement est reçu.</p>
 </section>
 <style>
 .modes-paiement{max-width:640px;margin:0 auto 56px;padding:24px 16px;text-align:center}

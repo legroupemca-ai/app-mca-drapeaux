@@ -83,3 +83,5 @@ header .burger{flex-shrink:0;min-width:44px}
    la marge de 10 px du 2e bouton le décalait et le faisait dépasser de son bloc (64 pages). Même chose pour
    « Demander mon code QR » (6 px). */
 @media (max-width:767px){.cta.ghost{margin-left:0}.qr-bloc .cta{margin-left:0}}
+@supports (animation-timeline:scroll()){header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-lueur,#12B0A0);transform-origin:0 50%;transform:scaleX(0);animation:mca-progres linear both;animation-timeline:scroll(root block);pointer-events:none}@keyframes mca-progres{to{transform:scaleX(1)}}}
+@media (prefers-reduced-motion:reduce){header::after{display:none}}

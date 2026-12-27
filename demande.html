@@ -508,7 +508,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .joint-aide{margin:2px 0 0;color:var(--attenue)}
 .joint-rangee.a-fichiers .joint-s{display:none}
 .joint-liste li{border:1.5px solid #1f9d55;background:rgba(31,157,85,.08)}
-@media(min-width:768px){.joint-liste li::before{content:"✓";color:#1f9d55;font-weight:700;margin-right:-2px}}
+@media(min-width:768px){.joint-liste li::before{content:"<svg class=ph aria-hidden=true><use href=#ph-check></use></svg>";color:#1f9d55;font-weight:700;margin-right:-2px}}
 /* reel n° 5 « Lift, then land » : soulevé à 110 %, atterrit à 55 % avec un léger rebond, puis le crochet */
 .joint-vol{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;pointer-events:none;opacity:0;z-index:2}
 .joint-vol-im{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;background:#fff center/cover no-repeat;
@@ -681,14 +681,14 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
 .parler .p-ico svg{width:36px;height:36px}
 @media(max-width:767px){.parler.flot .p-ico{width:46px;height:46px}.parler.flot .p-ico svg{width:30px;height:30px}.parler.flot{padding:4px 20px 4px 4px}}
 @media(min-width:768px){.parler.flot{display:inline-flex;position:fixed;right:24px;bottom:24px;z-index:95}.parler.flot .p-q{display:none}.fin{padding-bottom:96px}}
-</style>
+.ph{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;display:inline-block;flex-shrink:0}</style>
 <script data-goatcounter="https://legroupemca.goatcounter.com/count" async src="s/count.js"></script><script src="s/clics.js" defer></script>
 <style>.avis-ligne{display:flex;justify-content:center;padding:8px 24px 28px}.avis-haut{justify-content:flex-start;padding:0 0 16px}.avis-pied{justify-content:flex-start;padding:16px 0 0}.avis-btn{display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:52px;padding:4px 24px;border-radius:999px;text-decoration:none;color:#fff;font-family:var(--f,inherit);font-weight:600;font-size:16px;border:2.5px solid transparent;background:linear-gradient(180deg,#14214e,#0a1230) padding-box,linear-gradient(115deg,#ffb400,#ffd34d 50%,#ff9a1f) border-box;box-shadow:0 4px 0 #a86a00,0 14px 26px -10px rgba(255,170,0,.5);transition:transform .18s,box-shadow .18s}.avg-b{color:#4285F4}.avg-r{color:#EA4335}.avg-j{color:#FBBC05}.avg-v{color:#34A853}.avis-btn:hover{transform:translateY(-2px)}.avis-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a00}.avis-btn:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}.avis-btn .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.avis-et{color:#ffc83d;letter-spacing:2px;font-size:20px;text-shadow:0 0 10px rgba(255,200,61,.55)}.avis-btn span:not(.sr){white-space:nowrap}.avis-haut{padding-bottom:20px}@media(max-width:479px){.avis-btn{gap:8px;padding:4px 12px;font-size:14px}.avis-et{letter-spacing:0;font-size:14px}}.racc{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px;line-height:1.35}.racc a{display:block}.racc a{padding:8px 0}.plan{margin-top:8px}.plan>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#e6ebeb;font-weight:600;font-size:14px;line-height:1.2;font-family:inherit;-webkit-tap-highlight-color:transparent}.plan>summary::-webkit-details-marker{display:none}.plan>summary::marker{content:""}.plan>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}.plan[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}.plan>summary:hover{border-color:var(--accent-lisible,#12B0A0)}.plan>summary:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}.plan .racc{grid-template-columns:1fr;gap:0;margin-top:8px}.plan .racc a{padding:12px 4px;min-height:44px;box-sizing:border-box;border-bottom:1px solid var(--ligne,rgba(255,255,255,.09))}@media(min-width:768px){.plan .racc{grid-template-columns:1fr 1fr;gap:0 24px}}</style>
 <link rel="stylesheet" href="s/entete-v2.css">
 <link rel="stylesheet" href="s/accueil-v2.css">
 <link rel="stylesheet" href="s/galeries-v2.css">
 </head>
-<body>
+<body><svg aria-hidden="true" style="display:none"><symbol id="ph-arrow-clockwise" viewBox="0 0 256 256"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol><symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="ph-ruler" viewBox="0 0 256 256"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></symbol><symbol id="ph-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol><symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol></svg>
 <div id="intro" aria-hidden="true"><picture><source type="image/webp" srcset="s/logo-chrome.webp"><img src="s/logo-chrome.png" alt="" width="120" height="145" fetchpriority="low"></picture></div>
 <div id="jauge" aria-hidden="true"></div>
 
@@ -743,11 +743,11 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
 <div class="av-hero">
   <div>
     <div class="av-avis"><div class="avis-ligne avis-haut"><a class="avis-btn" href="https://g.page/r/CbyoenZC2dYoEBM/review" target="_blank" rel="noopener"><span class="avis-et" aria-hidden="true">★★★★★</span><span data-fr="Laissez-nous un avis &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt;" data-en="Leave us a &lt;span class=&quot;avg-b&quot;&gt;G&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-j&quot;&gt;o&lt;/span&gt;&lt;span class=&quot;avg-b&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;avg-v&quot;&gt;l&lt;/span&gt;&lt;span class=&quot;avg-r&quot;&gt;e&lt;/span&gt; review">Laissez-nous un avis <span class="avg-b">G</span><span class="avg-r">o</span><span class="avg-j">o</span><span class="avg-b">g</span><span class="avg-v">l</span><span class="avg-r">e</span></span><span class="sr" data-fr="(ouvre Google dans un nouvel onglet)" data-en="(opens Google in a new tab)">(ouvre Google dans un nouvel onglet)</span></a></div></div>
-    <span class="av-badge" data-fr="⚜ Fièrement québécois" data-en="⚜ Proudly from Quebec">⚜ Fièrement québécois</span>
-    <div class="av-preuve"><b>✓</b> <span data-fr="Plus de 600 drapeaux livrés" data-en="Over 600 flags delivered">Plus de 600 drapeaux livrés</span></div>
+    <span class="av-badge" data-fr="<svg class=ph aria-hidden=true><use href=#ph-map-pin></use></svg> Fièrement québécois" data-en="<svg class=ph aria-hidden=true><use href=#ph-map-pin></use></svg> Proudly from Quebec"><svg class=ph aria-hidden=true><use href=#ph-map-pin></use></svg> Fièrement québécois</span>
+    <div class="av-preuve"><b><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></b> <span data-fr="Plus de 600 drapeaux livrés" data-en="Over 600 flags delivered">Plus de 600 drapeaux livrés</span></div>
     <h1 class="av-h1" data-fr="Votre marque, <em>vue de loin</em>, livrée chez vous." data-en="Your brand, <em>seen from afar</em>, delivered to your door.">Votre marque, <em>vue de loin</em>, livrée chez vous.</h1>
     <p class="av-sous" data-fr="Drapeaux publicitaires, cartes d&#x27;affaires et imprimés de toutes sortes, pour les commerces du Québec et de l&#x27;Ontario. Épreuve vérifiée avant l&#x27;impression." data-en="Advertising flags, business cards and all kinds of printing, for businesses in Quebec and Ontario. Proof checked before printing.">Drapeaux publicitaires, cartes d'affaires et imprimés de toutes sortes, pour les commerces du Québec et de l'Ontario. Épreuve vérifiée avant l'impression.</p>
-    <div class="av-btns"><a class="av-btn r" href="#soumission"><span data-fr="Demander une soumission" data-en="Request a quote">Demander une soumission</span> <span class="av-fl" aria-hidden="true">↗</span></a><a class="av-btn b" href="scannez-votre-carte.html" data-fr="Scannez votre carte" data-en="Scan your card">Scannez votre carte</a></div>
+    <div class="av-btns"><a class="av-btn r" href="#soumission"><span data-fr="Demander une soumission" data-en="Request a quote">Demander une soumission</span> <span class="av-fl" aria-hidden="true"><svg class=ph aria-hidden=true><use href=#ph-arrow-up-right></use></svg></span></a><a class="av-btn b" href="scannez-votre-carte.html" data-fr="Scannez votre carte" data-en="Scan your card">Scannez votre carte</a></div>
     <div class="av-pts"><span data-fr="Soumission gratuite" data-en="Free quote">Soumission gratuite</span><span data-fr="Épreuve avant impression" data-en="Proof before printing">Épreuve avant impression</span><span data-fr="Drapeaux" data-en="Flags">Drapeaux</span><span data-fr="Cartes d&#x27;affaires" data-en="Business cards">Cartes d'affaires</span><span data-fr="Flyers et dépliants" data-en="Flyers and brochures">Flyers et dépliants</span><span data-fr="Livraison partout au Québec" data-en="Delivery across Quebec">Livraison partout au Québec</span></div>
   </div>
   <div class="av-vis">
@@ -755,7 +755,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
     <div class="av-ph" role="img" aria-label="Drapeau publicitaire installé" style="left:150px;top:0;width:250px;height:340px;background-image:url(s/accueil/hero3.webp)"></div>
     <div class="av-ph" role="img" aria-label="Beach flag imprimé" style="right:30px;top:290px;width:230px;height:250px;background-image:url(s/accueil/hero1.webp)"></div>
     <div class="av-carte"><small data-fr="Votre demande" data-en="Your request">Votre demande</small><h4 data-fr="Drapeau beach flag · 2 côtés" data-en="Beach flag · 2 sides">Drapeau beach flag · 2 côtés</h4>
-      <div class="av-etape ok"><i>✓</i><span data-fr="Choisir le format et la découpe" data-en="Choose the size and cut">Choisir le format et la découpe</span></div><div class="av-etape"><i>2</i><span data-fr="Vérifier votre épreuve" data-en="Check your proof">Vérifier votre épreuve</span></div><div class="av-etape"><i>3</i><span data-fr="Livraison chez vous" data-en="Delivered to you">Livraison chez vous</span></div></div>
+      <div class="av-etape ok"><i><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></i><span data-fr="Choisir le format et la découpe" data-en="Choose the size and cut">Choisir le format et la découpe</span></div><div class="av-etape"><i>2</i><span data-fr="Vérifier votre épreuve" data-en="Check your proof">Vérifier votre épreuve</span></div><div class="av-etape"><i>3</i><span data-fr="Livraison chez vous" data-en="Delivered to you">Livraison chez vous</span></div></div>
   </div>
 </div>
 
@@ -919,7 +919,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
         <p class="faces-expl faces-tissu"
        data-fr="&lt;b&gt;Tissu&lt;/b&gt; — polyester 110 g imprimé par sublimation, inclus.&lt;br&gt;&lt;b&gt;Toile canevas 130 g lustrée&lt;/b&gt; &lt;span class=&quot;option&quot;&gt;offert en option&lt;/span&gt; — une trame plus serrée qui garde les couleurs plus vives."
        data-en="&lt;b&gt;Fabric&lt;/b&gt; — 110 g dye-sublimated polyester, included.&lt;br&gt;&lt;b&gt;130 g Glossy canvas&lt;/b&gt; &lt;span class=&quot;option&quot;&gt;available as an option&lt;/span&gt; — a tighter weave that keeps colours more vivid."><b>Tissu</b> — polyester 110 g imprimé par sublimation, inclus.<br><b>Toile canevas 130 g lustrée</b> <span class="option">offert en option</span> — une trame plus serrée qui garde les couleurs plus vives.</p>
-    <button type="button" class="faces-autre" id="faces-autre" data-fr="Voir un autre exemple ↻" data-en="See another example ↻">Voir un autre exemple ↻</button>
+    <button type="button" class="faces-autre" id="faces-autre" data-fr="Voir un autre exemple <svg class=ph aria-hidden=true><use href=#ph-arrow-clockwise></use></svg>" data-en="See another example <svg class=ph aria-hidden=true><use href=#ph-arrow-clockwise></use></svg>">Voir un autre exemple <svg class=ph aria-hidden=true><use href=#ph-arrow-clockwise></use></svg></button>
   </div>
 </section>
 
@@ -942,7 +942,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
         </span>
       </button>
       <button type="button" class="carte-onglet" id="carte-onglet" aria-label="Voir le verso de la carte" data-fr-label="Voir le verso de la carte" data-en-label="See the back of the card" data-fr-label2="Voir le recto de la carte" data-en-label2="See the front of the card">
-        <span class="onglet-ico" aria-hidden="true">↻</span>
+        <span class="onglet-ico" aria-hidden="true"><svg class=ph aria-hidden=true><use href=#ph-arrow-clockwise></use></svg></span>
         <span class="o-recto" data-fr="Voir le verso" data-en="See the back">Voir le verso</span>
         <span class="o-verso" data-fr="Voir le recto" data-en="See the front">Voir le recto</span>
       </button>
@@ -988,11 +988,11 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
         </div>
       </div>
             <p class="avis avis-bleu" id="avis-fichier"
-         data-fr="📐 Votre fichier doit faire <b>3,75 × 2,25 po</b> — soit 1/8 po de plus de chaque côté de la carte finie (3,5 × 2 po). Ce surplus est le <b>fond perdu</b> : il est coupé à la fabrication. Sans lui, un liseré blanc apparaît sur le bord."
-         data-en="📐 Your file must be <b>3.75 × 2.25 in</b> — 1/8 in extra on each side of the finished card (3.5 × 2 in). That extra is the <b>bleed</b>: it gets trimmed off. Without it, a white sliver shows along the edge.">📐 Votre fichier doit faire <b>3,75 × 2,25 po</b> — soit 1/8 po de plus de chaque côté de la carte finie (3,5 × 2 po). Ce surplus est le <b>fond perdu</b> : il est coupé à la fabrication. Sans lui, un liseré blanc apparaît sur le bord.</p>
+         data-fr="<svg class=ph aria-hidden=true><use href=#ph-ruler></use></svg> Votre fichier doit faire <b>3,75 × 2,25 po</b> — soit 1/8 po de plus de chaque côté de la carte finie (3,5 × 2 po). Ce surplus est le <b>fond perdu</b> : il est coupé à la fabrication. Sans lui, un liseré blanc apparaît sur le bord."
+         data-en="<svg class=ph aria-hidden=true><use href=#ph-ruler></use></svg> Your file must be <b>3.75 × 2.25 in</b> — 1/8 in extra on each side of the finished card (3.5 × 2 in). That extra is the <b>bleed</b>: it gets trimmed off. Without it, a white sliver shows along the edge."><svg class=ph aria-hidden=true><use href=#ph-ruler></use></svg> Votre fichier doit faire <b>3,75 × 2,25 po</b> — soit 1/8 po de plus de chaque côté de la carte finie (3,5 × 2 po). Ce surplus est le <b>fond perdu</b> : il est coupé à la fabrication. Sans lui, un liseré blanc apparaît sur le bord.</p>
       <p class="avis" id="avis-carte" hidden
-         data-fr="⚠️ Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère."
-         data-en="⚠️ Already have your artwork? We check it for free and point out what we spot.">⚠️ Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.</p>
+         data-fr="<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère."
+         data-en="<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Already have your artwork? We check it for free and point out what we spot."><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.</p>
       <a class="cta" href="#soumission" id="cta-cartes"
          data-fr="Demander mon prix" data-en="Ask for my price">Demander mon prix</a>
     </div>
@@ -1147,17 +1147,17 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
         <select name="Découpe" id="f-decoupe" data-fait="form_decoupe"><option>Concave</option><option>Convexe</option><option>Flamme</option><option>Droite</option></select></div>
       <div class="si-drapeau pleine"><label for="f-base" data-fr="Base" data-en="Base">Base</label>
         <select name="Base" id="f-base"><option value="Piquet à pelouse" data-fr="Piquet à pelouse" data-en="Lawn spike">Piquet à pelouse</option><option value="Croix" data-fr="Croix" data-en="Cross">Croix</option><option value="Plaque" data-fr="Plaque" data-en="Plate">Plaque</option><option value="Base voiture" data-fr="Base voiture" data-en="Car base">Base voiture</option><option value="45°" data-fr="45°" data-en="45°">45°</option><option value="90°" data-fr="90°" data-en="90°">90°</option><option value="Aucune" data-fr="Aucune" data-en="None">Aucune</option></select></div>
-      <div class="pleine"><label for="f-quantite" id="l-f-quantite" data-fr="Quantité" data-en="Quantity">Quantité</label><div class="qte qte-devis" id="f-qte-choix" role="group" aria-labelledby="l-f-quantite"></div><input type="number" name="Quantité" id="f-quantite" min="1" inputmode="numeric" hidden aria-describedby="e-f-quantite" data-fr-ph="Écrivez le nombre" data-en-ph="Type the number"><p class="ferr" id="e-f-quantite"><span aria-hidden="true">⚠</span><span class="ferr-t"></span></p></div>
-      <div><label for="f-nom" data-fr="Nom" data-en="Name">Nom</label><input name="Nom" id="f-nom" autocomplete="name" required aria-describedby="e-f-nom"><p class="ferr" id="e-f-nom"><span aria-hidden="true">⚠</span><span class="ferr-t"></span></p></div>
+      <div class="pleine"><label for="f-quantite" id="l-f-quantite" data-fr="Quantité" data-en="Quantity">Quantité</label><div class="qte qte-devis" id="f-qte-choix" role="group" aria-labelledby="l-f-quantite"></div><input type="number" name="Quantité" id="f-quantite" min="1" inputmode="numeric" hidden aria-describedby="e-f-quantite" data-fr-ph="Écrivez le nombre" data-en-ph="Type the number"><p class="ferr" id="e-f-quantite"><span aria-hidden="true"><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg></span><span class="ferr-t"></span></p></div>
+      <div><label for="f-nom" data-fr="Nom" data-en="Name">Nom</label><input name="Nom" id="f-nom" autocomplete="name" required aria-describedby="e-f-nom"><p class="ferr" id="e-f-nom"><span aria-hidden="true"><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg></span><span class="ferr-t"></span></p></div>
       <div><label for="f-entreprise" data-fr="Entreprise (facultatif)" data-en="Company (optional)">Entreprise (facultatif)</label><input name="Entreprise" id="f-entreprise" autocomplete="organization"></div>
-      <div><label for="f-courriel" data-fr="Courriel" data-en="Email">Courriel</label><input type="email" name="Courriel" id="f-courriel" autocomplete="email" required aria-describedby="e-f-courriel"><p class="ferr" id="e-f-courriel"><span aria-hidden="true">⚠</span><span class="ferr-t"></span></p></div>
+      <div><label for="f-courriel" data-fr="Courriel" data-en="Email">Courriel</label><input type="email" name="Courriel" id="f-courriel" autocomplete="email" required aria-describedby="e-f-courriel"><p class="ferr" id="e-f-courriel"><span aria-hidden="true"><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg></span><span class="ferr-t"></span></p></div>
       <div><label for="f-telephone" data-fr="Téléphone (facultatif)" data-en="Phone (optional)">Téléphone (facultatif)</label><input type="tel" name="Téléphone" id="f-telephone" autocomplete="tel"></div>
       <div><label for="f-ville" data-fr="Ville (facultatif)" data-en="City (optional)">Ville (facultatif)</label><input name="Ville" id="f-ville" autocomplete="address-level2"></div>
       <div class="pleine"><label for="f-message" data-fr="Message" data-en="Message">Message</label><textarea name="Message" id="f-message" rows="3"></textarea></div>
       <div class="pleine joint-rangee"><label class="joint" id="f-joint-zone" for="f-joint" aria-describedby="f-joint-aide">
           <svg class="joint-ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="anneau-fond" cx="24" cy="24" r="21"/><circle class="anneau" cx="24" cy="24" r="21"/><path class="fleche" d="M24 31V15M17 22l7-7 7 7"/><path class="coche" d="M15.5 24.5l5.5 5.5L32.5 19"/></svg>
           <span class="joint-bouton" data-fr="Téléverser" data-en="Upload">Téléverser</span>
-          <span class="joint-vol" aria-hidden="true"><span class="joint-vol-im"></span><span class="joint-vol-ok">✓</span></span>
+          <span class="joint-vol" aria-hidden="true"><span class="joint-vol-im"></span><span class="joint-vol-ok"><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></span></span>
           <input type="file" id="f-joint" accept="image/*,.pdf,application/pdf" multiple>
         </label>
         <div class="joint-droite"><p class="joint-aide" id="f-joint-aide"><span class="joint-t" data-fr="Joignez ce que vous avez (facultatif)" data-en="Attach what you have (optional)">Joignez ce que vous avez (facultatif)</span>
@@ -1185,10 +1185,10 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
       <p class="mp-petit">Paiement sécurisé par Stripe : nous ne voyons jamais votre numéro de carte.</p></div></details>
     <details class="mp-tuile" name="mp"><summary><span class="mp-interac">Interac</span><span>Virement Interac</span></summary>
       <div class="mp-expl"><p>Dans votre banque, envoyez le virement à :</p>
-      <p class="mp-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="mp-copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.textContent='✓ Copié'">Copier</button></p>
-      <p>Inscrivez le <b>numéro de votre facture</b> dans le message.</p><p>Le dépôt automatique est activé chez nous : la plupart des banques déposent le virement <b>sans question de sécurité</b>.</p><p class="mp-avis">⚠️ Votre banque vous a demandé une question de sécurité ? Assurez-vous de faire parvenir au Groupe MCA les <b>informations de récupération du paiement</b>.<span class="mp-rouge">Toute information manquante pour la récupération du dépôt pourrait occasionner des délais supplémentaires.</span></p></div></details>
+      <p class="mp-adr"><b id="adr-interac">info@legroupemca.com</b> <button type="button" class="mp-copier" onclick="navigator.clipboard&&navigator.clipboard.writeText('info@legroupemca.com');this.innerHTML='<svg class=ph aria-hidden=true><use href=#ph-check></use></svg> Copié'">Copier</button></p>
+      <p>Inscrivez le <b>numéro de votre facture</b> dans le message.</p><p>Le dépôt automatique est activé chez nous : la plupart des banques déposent le virement <b>sans question de sécurité</b>.</p><p class="mp-avis"><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Votre banque vous a demandé une question de sécurité ? Assurez-vous de faire parvenir au Groupe MCA les <b>informations de récupération du paiement</b>.<span class="mp-rouge">Toute information manquante pour la récupération du dépôt pourrait occasionner des délais supplémentaires.</span></p></div></details>
   </div>
-  <p class="mp-fin">✅ Votre commande part en production dès que le paiement est reçu.</p>
+  <p class="mp-fin"><svg class=ph aria-hidden=true><use href=#ph-check-circle></use></svg> Votre commande part en production dès que le paiement est reçu.</p>
 </section>
 <style>
 .modes-paiement{max-width:640px;margin:0 auto 56px;padding:24px 16px;text-align:center}
@@ -1256,13 +1256,13 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
 <div id="salle" role="dialog" aria-modal="true" aria-label="Galerie">
   <div class="salle-tete">
     <div class="onglets" id="onglets" role="tablist"></div>
-    <button class="fermer-salle" type="button" aria-label="Fermer la galerie">✕</button>
+    <button class="fermer-salle" type="button" aria-label="Fermer la galerie"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button>
   </div>
   <div class="salle-corps"><div class="galerie" id="galerie"></div></div>
 </div>
 
 <div id="loupe" role="dialog" aria-modal="true" aria-label="Photo agrandie">
-  <button class="fermer" type="button" aria-label="Fermer">✕</button>
+  <button class="fermer" type="button" aria-label="Fermer"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button>
   <button class="fleche prec" type="button" aria-label="Précédente">‹</button>
   <figure><img loading="lazy" alt=""><figcaption></figcaption></figure>
   <button class="fleche suiv" type="button" aria-label="Suivante">›</button>
@@ -1694,7 +1694,7 @@ function chargerLogo(file){
   lecteur.onload = ev => {
     const im = new Image();
     im.onload = () => { etat.logo = im; dessinerToile(); depot.classList.add('sur');
-      depot.querySelector('b').textContent = LANG==='fr' ? 'Logo posé ✓' : 'Logo applied ✓'; majRecap(); };
+      depot.querySelector('b').innerHTML = LANG==='fr' ? 'Logo posé <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>' : 'Logo applied <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>'; majRecap(); };
     im.onerror = logoRefuse;
     im.src = ev.target.result;
   };
@@ -2051,11 +2051,11 @@ bt.addEventListener('click', () => {
   document.querySelectorAll('[data-fr]').forEach(el => el.innerHTML = el.dataset[LANG]);
   document.querySelectorAll('[data-fr-label]').forEach(el =>
     el.setAttribute('aria-label', LANG === 'fr' ? el.dataset.frLabel : el.dataset.enLabel));
-  if (etat.logo) depot.querySelector('b').textContent = LANG==='fr' ? 'Logo posé ✓' : 'Logo applied ✓';
+  if (etat.logo) depot.querySelector('b').innerHTML = LANG==='fr' ? 'Logo posé <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>' : 'Logo applied <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>';
   rendreGalerie(); dessinerToile(); majRecap(); if (window.majCarteOnglet) majCarteOnglet();
   const envoi = devis.querySelector('button[type=submit]');
   if (devis.dataset.etat === 'envoi') envoi.textContent = LANG === 'fr' ? 'Envoi en cours…' : 'Sending…';
-  if (devis.dataset.etat === 'envoye') envoi.textContent = LANG === 'fr' ? 'Envoyée ✓' : 'Sent ✓';
+  if (devis.dataset.etat === 'envoye') envoi.innerHTML = LANG === 'fr' ? 'Envoyée <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>' : 'Sent <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>';
 });
 // Ancienne adresse anglaise (/?lang=en) : renvoi vers la vraie page anglaise /en/.
 // (après la fin du script : le formulaire de soumission doit exister avant la bascule)
@@ -2325,7 +2325,7 @@ function jointEnvoyer(courriel){
       offres: {booleanValue: false}, statut: {stringValue: 'nouveau'}, ts: {stringValue: ts}
     }})}).then(r => { if (r.ok) recus++; }).catch(() => {})), Promise.resolve())
   .then(() => `\n\nFichiers joints : ${recus} reçu(s) sur ${n} — ${j.map(x => x.nom).join(', ')}`
-    + (recus < n ? `\n⚠️ ${n - recus} fichier(s) NON reçu(s) : les demander au client.` : '\n(au relevé des dépôts du site, comme Scannez votre carte)'));
+    + (recus < n ? `\n<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> ${n - recus} fichier(s) NON reçu(s) : les demander au client.` : '\n(au relevé des dépôts du site, comme Scannez votre carte)'));
 }
 if (jointZone && jointIn) {
   jointIn.addEventListener('change', () => jointAjouter(jointIn.files));
@@ -2397,7 +2397,7 @@ devis.addEventListener('submit', e => {
     etatEnvoi.textContent = LANG === 'fr'
       ? 'Demande envoyée. On vous revient en moins de 24 h, 7 jours sur 7.'
       : 'Request sent. We get back to you within 24 h, 7 days a week.';
-    bouton.textContent = LANG === 'fr' ? 'Envoyée ✓' : 'Sent ✓'; devis.dataset.etat = 'envoye';
+    bouton.innerHTML = LANG === 'fr' ? 'Envoyée <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>' : 'Sent <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>'; devis.dataset.etat = 'envoye';
   }).catch(err => {
     console.warn('EmailJS — bascule sur mailto:', err);
     bouton.disabled = false; bouton.textContent = texteBouton; delete devis.dataset.etat;
@@ -2454,7 +2454,7 @@ devis.addEventListener('submit', e => {
 })();
 </script>
 <script src="s/entete-v2.js" defer></script>
-<dialog id="loupe-bases" aria-label="Photo agrandie"><button type="button" class="lb-fermer" aria-label="Fermer">✕</button><img alt=""><p></p></dialog>
+<dialog id="loupe-bases" aria-label="Photo agrandie"><button type="button" class="lb-fermer" aria-label="Fermer"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button><img alt=""><p></p></dialog>
 <script>
 (function(){
   var car=document.querySelector('.car'); if(!car) return;

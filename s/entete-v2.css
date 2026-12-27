@@ -188,3 +188,31 @@ dialog.recherche::backdrop{background:rgba(11,21,50,.55)}
  header.ouvert .curseur.saut::before{top:auto;bottom:100%}
  header.ouvert .curseur.saut::after{bottom:auto;top:100%}
 }
+/* v7 (Christian 18 h 19) : le rond de langue devient un VRAI bouton surélevé — lumière d'en haut, ombres empilées ; il s'enfonce quand on appuie */
+header .lang-rond span{width:34px;height:34px;border:0;color:#fff;font-weight:800;letter-spacing:.05em;
+ background:radial-gradient(120% 90% at 50% 0%,#17a596 0%,#0B7A70 55%,#08615A 100%);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25),0 1px 1px rgba(8,97,90,.35),0 2px 4px rgba(8,97,90,.3),0 6px 12px rgba(8,97,90,.28),0 12px 22px -6px rgba(8,97,90,.4);
+ text-shadow:0 1px 1px rgba(0,0,0,.3);transition:transform .12s ease,box-shadow .12s ease}
+header .lang-rond:hover span{background:radial-gradient(120% 90% at 50% 0%,#1bb5a5 0%,#0d8a7e 55%,#08615A 100%);transform:translateY(-1px)}
+header .lang-rond:active span{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px 1px rgba(8,97,90,.3),0 2px 3px rgba(8,97,90,.2)}
+header .lang-rond:focus-visible{outline:none}
+header .lang-rond:focus-visible span{outline:2px solid #08615A;outline-offset:3px}
+/* v8 (Christian 18 h 21) : « pas un EN avec un rond alentour » — un vrai bouton 3D façon touche : pastille arrondie, socle foncé dessous, reflet dessus, ombre portée ; il s'enfonce au toucher */
+header .lang-rond{min-width:0;height:44px;margin-left:6px;padding:0 2px}
+header .lang-rond span{width:auto;height:32px;padding:0 13px;border-radius:11px;font:800 12.5px/1 inherit;letter-spacing:.08em;
+ background:linear-gradient(180deg,#14a091 0%,#0B7A70 48%,#086a61 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.15),0 3px 0 #054540,0 5px 6px rgba(5,69,64,.35),0 10px 18px -4px rgba(5,69,64,.45);
+ transform:translateY(-2px)}
+header .lang-rond:hover span{background:linear-gradient(180deg,#19b0a0 0%,#0d8a7e 48%,#086a61 100%);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 0 #054540,0 7px 8px rgba(5,69,64,.35),0 14px 22px -4px rgba(5,69,64,.45)}
+header .lang-rond:active span{transform:translateY(1px);box-shadow:inset 0 2px 3px rgba(0,0,0,.3),0 0 0 #054540,0 1px 2px rgba(5,69,64,.3)}
+/* Dans le menu ouvert, les boutons gardent leur texte complet (« Pay my invoice », « Current Deal ») */
+@media(max-width:1279px){header.ouvert nav .btn-promo .long{display:inline!important}}
+/* Ordi (Christian 18 h 22) : en haut, Facebook et Instagram en pictos ; la langue passe par le bouton 3D seulement ; « Accueil » = le logo */
+@media(min-width:1280px){
+ header nav .lang,header nav>a[href="/"]:not(.lang){display:none!important}
+ header nav a.btn-promo{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #C5D3D3;background:#fff;color:#0F1419;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;box-shadow:0 1px 2px rgba(15,20,25,.06)}
+ header nav a.btn-promo:hover{border-color:#0B7A70;color:#08615A}
+ header nav a.btn-promo .point{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0B7A70}
+}
+@media(min-width:1280px) and (max-width:1760px){header .bar b{display:none} header nav{gap:12px} header nav>a:not(.btn-promo):not(.social){font-size:14px} header nav a.btn-promo{padding:0 12px;font-size:13.5px}}
+@media(min-width:1280px) and (max-width:1560px){header nav>a[href$="accroche-portes.html"],header nav>a[href$="cartes-postales.html"]{display:none!important}}

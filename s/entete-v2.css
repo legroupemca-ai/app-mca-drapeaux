@@ -85,3 +85,106 @@ header .burger{flex-shrink:0;min-width:44px}
 @media (max-width:767px){.cta.ghost{margin-left:0}.qr-bloc .cta{margin-left:0}}
 @supports (animation-timeline:scroll()){header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-lueur,#12B0A0);transform-origin:0 50%;transform:scaleX(0);animation:mca-progres linear both;animation-timeline:scroll(root block);pointer-events:none}@keyframes mca-progres{to{transform:scaleX(1)}}}
 @media (prefers-reduced-motion:reduce){header::after{display:none}}
+/* Menu mobile en couleur, animé (Christian 2026-12-27 17 h 44 : « blanc, fade, je n'aime pas ça… quelque chose d'animé ») */
+header .lang-rond{display:inline-grid;place-items:center;min-width:44px;height:44px;margin-left:4px;font:700 11px/1 inherit;letter-spacing:.04em;color:#0F1419;text-decoration:none;flex-shrink:0}
+header .lang-rond span{display:inline-grid;place-items:center;width:30px;height:30px;border:1.5px solid #C5D3D3;border-radius:999px}
+header .lang-rond:hover span{background:#0B7A70;border-color:#0B7A70;color:#fff}
+@keyframes menuFond{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes menuLigne{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media(max-width:1279px){
+ header.ouvert nav{background:linear-gradient(135deg,#08615A,#0B7A70,#12B0A0,#0B7A70);background-size:300% 300%;animation:menuFond 9s ease infinite;border:0;padding:8px 0 12px;box-shadow:0 18px 40px rgba(8,97,90,.45)}
+ header.ouvert nav>*{color:#fff!important;border-bottom:1px solid rgba(255,255,255,.18)!important;padding:0 20px!important;border-right:4px solid transparent;background:transparent!important;transition:background-color .18s,color .18s,border-color .18s;animation:menuLigne .35s ease both}
+ header.ouvert nav>*:nth-child(2){animation-delay:.04s}header.ouvert nav>*:nth-child(3){animation-delay:.08s}header.ouvert nav>*:nth-child(4){animation-delay:.12s}header.ouvert nav>*:nth-child(5){animation-delay:.16s}header.ouvert nav>*:nth-child(6){animation-delay:.2s}header.ouvert nav>*:nth-child(7){animation-delay:.24s}header.ouvert nav>*:nth-child(n+8){animation-delay:.28s}
+ header.ouvert nav>*:hover,header.ouvert nav>*:focus-visible,header.ouvert nav>*:active,header.ouvert nav>[aria-current]{background:#fff!important;color:#08615A!important;border-right-color:#fff}
+ header.ouvert nav>.btn-promo .point{background:#fff}
+ header.ouvert nav>.btn-promo:hover .point{background:#08615A}
+ header.ouvert nav>.social{display:inline-flex!important}
+}
+@media(prefers-reduced-motion:reduce){header.ouvert nav,header.ouvert nav>*{animation:none!important}}
+@media(max-width:1279px){header.ouvert nav>.social{gap:12px}header.ouvert nav>.social svg{width:32px;height:32px}header.ouvert nav>.social::after{content:attr(data-nom);display:inline!important;font-size:16px}}
+/* Loupe et fenêtre de recherche en verre givré (Christian 2026-12-27 17 h 57) */
+header .loupe{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:auto;border:1px solid #C5D3D3;border-radius:12px;background:#fff;color:#0F1419;cursor:pointer;flex-shrink:0;padding:0;transition:background-color .2s,color .2s,transform .2s}
+header .loupe svg{width:22px;height:22px;fill:currentColor;transition:transform .25s}
+header .loupe:hover{background:#0B7A70;color:#fff;border-color:#0B7A70}
+header .loupe:hover svg{transform:rotate(-12deg) scale(1.08)}
+@media(min-width:1280px){header .loupe{margin-left:8px}}
+dialog.recherche{border:0;padding:0;background:transparent;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 64px);margin:auto;overflow:visible}
+dialog.recherche::backdrop{background:rgba(8,40,38,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rch-boite{position:relative;padding:28px 22px 18px;border-radius:24px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 48px rgba(8,40,38,.35);animation:rchEntre .28s ease both}
+@keyframes rchEntre{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.rch-boite h2{margin:0 36px 16px 0;font:700 22px/1.2 Archivo,system-ui,sans-serif;color:#0F1419}
+.rch-fermer{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:rgba(15,20,25,.06);color:#0F1419;font-size:26px;line-height:1;cursor:pointer}
+.rch-fermer:hover{background:rgba(15,20,25,.14)}
+.rch-champ{display:flex;align-items:center;gap:10px;padding:0 14px;height:52px;border-radius:16px;background:#fff;border:2px solid #7FD1C6}
+.rch-champ:focus-within{border-color:#0B7A70;box-shadow:0 0 0 4px rgba(18,176,160,.2)}
+.rch-champ svg{width:22px;height:22px;fill:#0B7A70;flex-shrink:0}
+.rch-champ input{flex:1;border:0;outline:0;background:transparent;font:500 17px/1 Geist,system-ui,sans-serif;color:#0F1419;min-width:0}
+.rch-res{list-style:none;margin:14px 0 0;padding:0;max-height:50vh;overflow:auto}
+.rch-res a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;color:#0F1419;text-decoration:none;font:500 16px/1.3 Geist,system-ui,sans-serif;border-right:4px solid transparent;transition:background-color .15s,color .15s}
+.rch-res a:hover,.rch-res a:focus-visible{background:#0B7A70;color:#fff;border-right-color:#7FD1C6}
+.rch-vide{padding:12px 14px;color:#3A484E;font-size:15px}
+.rch-vide a{display:inline;min-height:0;padding:0;color:#08615A;text-decoration:underline}
+@media(prefers-reduced-transparency:reduce){.rch-boite{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.rch-boite{animation:none}}
+/* Petit encadré « Téléchargez l'app MCA » */
+.app-encart{display:flex;align-items:center;gap:14px;max-width:520px;margin:32px auto;padding:14px 18px;border-radius:20px;background:#fff;border:1px solid #ced7d7;box-shadow:0 8px 20px rgba(15,20,25,.08);text-decoration:none;color:#0F1419}
+.app-encart img{width:48px;height:48px;border-radius:12px;flex-shrink:0}
+.app-encart b{display:block;font-size:16px}
+.app-encart span{font-size:14px;color:#3A484E}
+.app-encart:hover{border-color:#0B7A70}
+/* v2 du menu (Christian 18 h 00) : vert plus pâle, bande blanche à droite, pastille qui suit le doigt, aucun coin carré */
+header .curseur{display:none}
+@media(max-width:1279px){
+ header.ouvert nav{background:linear-gradient(160deg,#17A596,#2DBBAB,#4CCABB,#2DBBAB);background-size:300% 300%;border-right:10px solid #fff;padding:10px 0;touch-action:none;position:absolute}
+ header.ouvert nav>*:not(.curseur){position:relative;z-index:1;border-bottom:0!important;border-right:0!important;margin-left:12px!important;padding:0 18px!important;border-radius:999px 0 0 999px}
+ header.ouvert nav>*:not(.curseur):hover,header.ouvert nav>*:not(.curseur):focus-visible,header.ouvert nav>*:not(.curseur):active,header.ouvert nav>[aria-current]{background:transparent!important;color:#fff!important}
+ header.ouvert nav>.sous-doigt{color:#0B7A70!important}
+ header.ouvert nav>.btn-promo.sous-doigt .point{background:#0B7A70}
+ header.ouvert .curseur{display:block!important;position:absolute;top:0;left:12px;right:0;height:48px;padding:0!important;margin:0!important;min-height:0!important;border:0!important;background:#fff!important;border-radius:999px 0 0 999px;opacity:0;pointer-events:none;z-index:0;animation:none!important;transition:transform .17s cubic-bezier(.34,1.56,.64,1),height .17s,opacity .2s}
+ header.ouvert .curseur::before,header.ouvert .curseur::after{content:"";position:absolute;right:0;width:20px;height:20px;background:radial-gradient(circle at 0 0,transparent 19.5px,#fff 20px)}
+ header.ouvert .curseur::before{top:-20px;background:radial-gradient(circle at 0 0,transparent 19.5px,#fff 20px)}
+ header.ouvert .curseur::after{bottom:-20px;background:radial-gradient(circle at 0 100%,transparent 19.5px,#fff 20px)}
+}
+@media(prefers-reduced-motion:reduce){header.ouvert .curseur{transition:none}}
+/* v3 (Christian 18 h 02-18 h 03) : la loupe prend le MÊME verre que le bouton « Parlez-nous » du site ; bande de droite aussi large qu'une ligne (forme un T) */
+dialog.recherche::backdrop{background:rgba(11,21,50,.55)}
+.rch-boite{border:2.5px solid transparent;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%) padding-box,radial-gradient(60% 120% at 90% 0%,rgba(140,70,255,.45),transparent 70%) padding-box,radial-gradient(50% 100% at 0% 100%,rgba(47,107,255,.40),transparent 70%) padding-box,linear-gradient(160deg,#16224a,#0b1532) padding-box,linear-gradient(115deg,#2f6bff,#7b5cff 55%,#c04cff) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 48px -10px rgba(86,66,224,.65),0 0 28px rgba(95,110,255,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+.rch-boite h2{color:#fff}
+.rch-fermer{background:rgba(255,255,255,.12);color:#fff}
+.rch-fermer:hover{background:rgba(255,255,255,.22)}
+.rch-champ{background:rgba(255,255,255,.08);border:2px solid rgba(123,92,255,.7)}
+.rch-champ:focus-within{border-color:#9d8bff;box-shadow:0 0 0 4px rgba(123,92,255,.3)}
+.rch-champ svg{fill:#cfdcff}
+.rch-champ input{color:#fff}
+.rch-champ input::placeholder{color:#aebbe6}
+.rch-res a{color:#fff}
+.rch-res a:hover,.rch-res a:focus-visible{background:linear-gradient(115deg,#2f6bff,#7b5cff);color:#fff;border-right-color:#c04cff}
+.rch-vide{color:#cfdcff}
+.rch-vide a{color:#fff}
+@media(max-width:1279px){header.ouvert nav{border-right-width:48px}}
+/* v4 (Christian 18 h 06) : le menu déroulant prend le même verre foncé que « Parlez-nous » et la loupe */
+@media(max-width:1279px){
+ header.ouvert nav{animation:none;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 30%),radial-gradient(60% 50% at 90% 0%,rgba(140,70,255,.45),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(47,107,255,.40),transparent 70%),linear-gradient(160deg,#16224a,#0b1532);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 48px -10px rgba(86,66,224,.65),0 0 28px rgba(95,110,255,.35)}
+ header.ouvert nav>.sous-doigt{color:#16224a!important}
+ header.ouvert nav>.btn-promo.sous-doigt .point{background:#7b5cff}
+}
+/* v5 (Christian 18 h 07) : ni aqua ni mauve — le VERT FONCÉ des boutons du site (#0B7A70 / #08615A), en verre */
+@media(max-width:1279px){
+ header.ouvert nav{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 30%),radial-gradient(60% 50% at 90% 0%,rgba(18,176,160,.35),transparent 70%),linear-gradient(160deg,#0B7A70,#08615A 60%,#064d47);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 48px -12px rgba(8,97,90,.7)}
+ header.ouvert nav>.sous-doigt{color:#08615A!important}
+ header.ouvert nav>.btn-promo.sous-doigt .point{background:#08615A}
+}
+/* v6 (Christian 18 h 10) : ombre SOUS la pastille (soleil en haut) ; en passant d'une ligne à l'autre, l'ombre tombe de 20 à 10 px puis remonte, et les coins arrondis de la jonction rapetissent puis reviennent — la pastille « monte vers toi » */
+@keyframes pastilleSaut{0%{box-shadow:0 10px 20px rgba(0,0,0,.35)}45%{box-shadow:0 4px 10px rgba(0,0,0,.28)}100%{box-shadow:0 10px 20px rgba(0,0,0,.35)}}
+@keyframes coinSaut{0%{width:20px;height:20px}45%{width:10px;height:10px}100%{width:20px;height:20px}}
+@media(max-width:1279px){
+ header.ouvert .curseur{box-shadow:0 10px 20px rgba(0,0,0,.35)}
+ header.ouvert .curseur::before,header.ouvert .curseur::after{background-size:200% 200%}
+ header.ouvert .curseur::before{background:radial-gradient(circle at 0 0,transparent 70%,#fff 71%)}
+ header.ouvert .curseur::after{background:radial-gradient(circle at 0 100%,transparent 70%,#fff 71%)}
+ header.ouvert .curseur.saut{animation:pastilleSaut .26s ease-out!important}
+ header.ouvert .curseur.saut::before{animation:coinSaut .26s ease-out}
+ header.ouvert .curseur.saut::after{animation:coinSaut .26s ease-out}
+ header.ouvert .curseur.saut::before{top:auto;bottom:100%}
+ header.ouvert .curseur.saut::after{bottom:auto;top:100%}
+}

@@ -11,19 +11,19 @@
     ['Pay my invoice', '/en/#payer', 'pay invoice card'],
     ['MCA app', '/app.html', 'app download']
   ] : [
-    ["Cartes d'affaires", '/cartes-d-affaires.html', "carte d'affaire business card cartes professionnelles"],
-    ['Flyers', '/flyers.html', 'flyer feuillet prospectus circulaire'],
-    ['Dépliants 2, 3 ou 4 volets', '/depliants.html', 'depliant brochure plie trois volets'],
-    ['Accroche-portes', '/accroche-portes.html', 'accroche porte door hanger distribution'],
-    ['Cartes postales', '/cartes-postales.html', 'carte postale publipostage'],
-    ['Drapeau publicitaire', '/drapeau-publicitaire.html', 'drapeau personnalise pancarte banniere'],
-    ['Beach flag (drapeau plume)', '/beach-flag.html', 'beach flag plume voile oriflamme'],
-    ['Beach flag : quelle taille ?', '/beach-flag-tailles.html', 'taille hauteur beach flag'],
+    ["Cartes d'affaires", '/cartes-d-affaires.html', "carte d'affaire affaires business card cards cartes professionnelles professionnelle visite visites numerique en ligne imprimer impression personnalisee company"],
+    ['Flyers', '/flyers.html', 'flyer feuillet prospectus circulaire brochure impression creation'],
+    ['Dépliants 2, 3 ou 4 volets', '/depliants.html', 'depliant brochure plie trois volets recycle'],
+    ['Accroche-portes', '/accroche-portes.html', 'accroche porte accroches affichette door hanger distribution porte-a-porte gabarit publicitaire'],
+    ['Cartes postales', '/cartes-postales.html', 'carte postale publipostage 4x6 commerciale personnalisee modele'],
+    ['Drapeau publicitaire', '/drapeau-publicitaire.html', 'drapeau drapeaux flag flags personnalise personnalisable pancarte banniere promotionnel publicite imprimer impression fournisseur magasin made'],
+    ['Beach flag (drapeau plume)', '/beach-flag.html', 'beach flag beachflag beachflags beach-flag plume voile sail oriflamme accessoires gonflable'],
+    ['Beach flag : quelle taille ?', '/beach-flag-tailles.html', 'taille size hauteur beach flag'],
     ['Beach flag : concave, convexe, flamme ou droite', '/beach-flag-decoupes.html', 'forme decoupe beach flag'],
     ['Drapeau rectangulaire et banderole', '/drapeau-rectangulaire.html', 'drapeau rectangle banderole mat'],
-    ['Fanions et guirlandes', '/fanions.html', 'fanion fanions guirlande'],
-    ['Impression grand format', '/impression-grand-format.html', 'grand format roll-up bannière coroplast'],
-    ['Cordons, badges et porte-clés', '/badges-cordons-porte-cles.html', 'cordon lanyard badge porte-cle'],
+    ['Fanions et guirlandes', '/fanions.html', 'fanion fanions fannion guirlande guirlandes pennant pennants personnalise personnalisable plastique nautique capitaine echange publicitaire fabricant'],
+    ['Impression grand format', '/impression-grand-format.html', 'grand format roll-up banniere banderole bache coroplast panneau affichage enseigne exterieure plaque etiquette imprimeur'],
+    ['Cordons, badges et porte-clés', '/badges-cordons-porte-cles.html', 'cordon cordons lanyard badge porte-badge porte-cle cle clef personnalise'],
     ['Drapeaux pour courtiers immobiliers', '/drapeaux-courtiers-immobiliers.html', 'courtier immobilier a vendre'],
     ['Scannez votre carte d\'affaires', '/scannez-votre-carte.html', 'scan carte faute verification gratuit'],
     ['Nos réalisations', '/realisations.html', 'realisations exemples clients photos'],
@@ -31,7 +31,7 @@
     ['Demander mon prix', '/demande.html#soumission', 'soumission prix devis'],
     ['Payer ma facture', '/#payer', 'payer facture carte credit interac'],
     ["L'app MCA", '/app.html', 'app application telecharger'],
-    ['Drapeaux partout au Québec', '/drapeaux-imprimes-quebec.html', 'quebec montreal laval monteregie rive-sud estrie gaspesie saguenay outaouais mauricie lanaudiere laurentides chateauguay']
+    ['Drapeaux partout au Québec', '/drapeaux-imprimes-quebec.html', 'quebec montreal laval monteregie rive-sud estrie gaspesie saguenay lac st jean outaouais gatineau mauricie lanaudiere laurentides chateauguay saint-jerome longueuil campagne publicitaire contenu']
   ];
   var T = en ? { titre: 'What are you looking for?', ph: 'Flags, business cards, flyers…', rien: 'Nothing found. Try another word, or ', lien: 'ask us', fermer: 'Close' }
              : { titre: 'Que cherchez-vous ?', ph: "Drapeaux, cartes d'affaires, flyers…", rien: 'Rien trouvé. Essayez un autre mot, ou ', lien: 'écrivez-nous', fermer: 'Fermer' };
@@ -47,10 +47,16 @@
   var inp = d.querySelector('input'), ul = d.querySelector('.rch-res');
   function afficher() {
     var q = norm(inp.value).trim(); ul.innerHTML = '';
-    var liste = !q ? P.slice(0, 6) : P.filter(function (p) {
-      var h = norm(p[0] + ' ' + p[2]);
-      return q.split(/\s+/).every(function (m) { return h.indexOf(m) > -1 || (m.length > 3 && h.indexOf(m.slice(0, -1)) > -1); });
-    });
+    // Classement : chaque mot qui « porte » (pas les petits mots) donne des points à la page qui le contient.
+    // Une page qui ne partage aucun mot porteur n'apparaît pas. (Christian 18 h 47 : les mots de Search Console doivent tous mener quelque part.)
+    var VIDES = ' de d du des la le les l un une pour et en a au aux qu est ce c quoi que quel quels quelle sont meilleurs pas cher near me shop store pres proche moi mon ma site entreprise compagnie agence groupe mca the of for publicitaire publicitaires publicite promotionnel promotionnels custom ';
+    var mots = q ? q.split(/\s+/).filter(function (m) { return m.length > 1 && VIDES.indexOf(' ' + m + ' ') < 0; }) : [];
+    function racine(m) { return m.length > 4 ? m.replace(/(es|s|x)$/, '') : m; }
+    var liste = (!q || !mots.length) ? P.slice(0, 6) : P.map(function (p) {
+      var titre = norm(p[0]), h = titre + ' ' + norm(p[2]), s = 0;
+      mots.forEach(function (m) { var r = racine(m); if (h.indexOf(r) > -1) s += (titre.indexOf(r) > -1 ? 3 : 2) + (r.length > 6 ? 1 : 0); });
+      return [p, s];
+    }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6).map(function (x) { return x[0]; });
     if (!liste.length) { ul.innerHTML = '<li class="rch-vide">' + T.rien + '<a href="' + (en ? '/en/#soumission' : '/demande.html#soumission') + '">' + T.lien + '</a>.</li>'; return; }
     liste.forEach(function (p) { var li = document.createElement('li'); li.innerHTML = '<a href="' + p[1] + '">' + p[0] + '</a>'; ul.appendChild(li); });
   }

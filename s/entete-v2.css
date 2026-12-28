@@ -227,3 +227,7 @@ header .lang-rond:active span{transform:translateY(1px);box-shadow:inset 0 2px 3
 /* Menu : sur téléphone, la ligne touchée en premier garde un « survol » collé, dont la règle (texte blanc) était plus
    forte que celle de la pastille → « Cartes d'affaires » blanc sur blanc (Christian 19 h 13). Même force + plus tard = la pastille gagne. */
 header.ouvert nav>.sous-doigt:not(.curseur),header.ouvert nav>.sous-doigt:not(.curseur):hover,header.ouvert nav>.sous-doigt:not(.curseur):active{color:#08615A!important}
+/* Loupe : la liste ne défile plus au doigt (le glisser la tient) — elle prend donc toute sa hauteur (6 lignes, 288 px) ;
+   c'est la fenêtre qui défile si l'écran est trop court (revue Fable 2026-12-27 19 h 56, téléphone couché) */
+.rch-res{max-height:none;overflow:visible}
+dialog.recherche{max-height:calc(100dvh - 24px);overflow:auto}

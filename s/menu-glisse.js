@@ -33,8 +33,16 @@
     boite.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'mouse') { var m = ligneSous(e.clientX, e.clientY); if (m) poser(m); return; }
       if (!depart) return;
+      // Liste plus haute que l'écran (téléphone couché, revue Fable 19 h 56) : près du haut ou du bas, elle défile seule
+      var r = boite.getBoundingClientRect();
+      if (boite.scrollHeight > boite.clientHeight + 2) {
+        if (e.clientY < r.top + 44) boite.scrollTop -= 10;
+        else if (e.clientY > r.bottom - 44) boite.scrollTop += 10;
+      }
       var l = ligneSous(e.clientX, e.clientY);
-      if (!l) { annule = true; return; }   // sorti de la liste : annulé, la pastille RESTE où elle était (Christian 18 h 50 : « ça l'arrête, puis ça reste là »)
+      // Sorti de la liste : annulé. Menu : la pastille RESTE (Christian 18 h 50). Loupe : la ligne s'ÉTEINT (20 h 00 :
+      // « s'il sort complètement, ça devrait s'éteindre »). Revenu dans la liste sans lever le doigt : on va où il lâche.
+      if (!l) { annule = true; if (!o.poser && actif) { actif.classList.remove('sous-doigt'); actif = null; } return; }
       annule = false;
       if (l !== actif) { glisse = true; poser(l); }
     });

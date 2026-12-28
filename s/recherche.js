@@ -8,7 +8,7 @@
     ['Flags', '/en/drapeau-publicitaire.html', 'flag banner custom flag'],
     ['Beach flag', '/en/beach-flag.html', 'feather flag teardrop'],
     ['Frequently asked questions', '/en/faq.html', 'faq questions answers price turnaround delivery proof'],
-    ['Get a quote', '/en/#soumission', 'quote price'],
+    ['Get a quote', '/en/#soumission', 'quote price sticker stickers decal label'],
     ['Pay my invoice', '/en/#payer', 'pay invoice card'],
     ['MCA app', '/app.html', 'app download']
   ] : [
@@ -23,6 +23,7 @@
     ['Beach flag : concave, convexe, flamme ou droite', '/beach-flag-decoupes.html', 'forme decoupe beach flag'],
     ['Drapeau rectangulaire et banderole', '/drapeau-rectangulaire.html', 'drapeau rectangle banderole mat'],
     ['Fanions et guirlandes', '/fanions.html', 'fanion fanions fannion guirlande guirlandes pennant pennants personnalise personnalisable plastique nautique capitaine echange publicitaire fabricant'],
+    ['Autocollants personnalisés', '/autocollants.html', 'autocollant autocollants collant collants sticker stickers etiquette etiquettes decalque decal vinyle logo rond carre 1 2 3 pouce pouces po petit pas cher vitrine'],
     ['Impression grand format', '/impression-grand-format.html', 'grand format roll-up banniere banderole bache coroplast panneau affichage enseigne exterieure plaque etiquette imprimeur'],
     ['Cordons, badges et porte-clés', '/badges-cordons-porte-cles.html', 'cordon cordons lanyard badge porte-badge porte-cle cle clef personnalise'],
     ['Drapeaux pour courtiers immobiliers', '/drapeaux-courtiers-immobiliers.html', 'courtier immobilier a vendre'],

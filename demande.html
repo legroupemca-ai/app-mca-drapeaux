@@ -1109,6 +1109,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
           <option value="Cartes postales" data-fr="Cartes postales" data-en="Postcards">Cartes postales</option>
           <option value="Cordons" data-fr="Cordons (lanyards)" data-en="Lanyards">Cordons (lanyards)</option>
           <option value="Porte-clés" data-fr="Porte-clés" data-en="Keychains">Porte-clés</option>
+          <option value="Autocollants" data-fr="Autocollants (collants)" data-en="Stickers">Autocollants (collants)</option>
           <option value="Autre" data-fr="Autre projet" data-en="Other project">Autre projet</option>
         </select></div>
       <div class="si-format pleine" hidden><label for="f-format" data-fr="Format" data-en="Size">Format</label><select name="Format" id="f-format" disabled></select></div>
@@ -2072,7 +2073,7 @@ const TUILES = {
   /* 20 h 57 — Christian : « les photos de nos flyers… le lanyard… voir un peu qu'est-ce que c'est ». NOS photos seulement. */
   'f-produit': {'Drapeau':'s/hero/drapeau-affiche.webp','Cartes professionnelles':'s/hero/cartes-affaires.webp',
                'Flyers':'s/produit_flyer.jpg','Accroche-portes':'','Cartes postales':'s/hero/carte-postale.webp',
-               'Cordons':'s/produit_cordons.jpg','Porte-clés':'img/porte-cles/1-imprime.jpg','Autre':''}
+               'Cordons':'s/produit_cordons.jpg','Porte-clés':'img/porte-cles/1-imprime.jpg','Autocollants':'s/collant-carre-mca.png','Autre':''}
 };
 function tuilesSync(){
   Object.keys(TUILES).forEach(id => {
@@ -2117,10 +2118,10 @@ tuilesSync();
    patente… les Lanyard, on peut peut-être faire 100, mais vas-y à 200 comme suggestion ». */
 const QTE = {'Drapeau': ['1','2','3'], 'Cartes professionnelles': ['250','500','1000'],
   'Flyers': ['250','500','1000'], 'Accroche-portes': ['250','500','1000'], 'Cartes postales': ['250','500','1000'],
-  'Cordons': ['100','200','500'], 'Porte-clés': ['100','250','500']};
+  'Cordons': ['100','200','500'], 'Porte-clés': ['100','250','500'], 'Autocollants': ['1000','2500','5000']};
 // « Autre » : une LISTE = d'autres paliers en pastilles (les cartes se vendent par paliers) ; absent = case à chiffres
 const QTE_AUTRES = {'Cartes professionnelles': ['750','2500','5000','10000','15000','20000'],
-  'Flyers': ['2500','5000'], 'Accroche-portes': ['2500','5000'], 'Cartes postales': ['2500','5000']};
+  'Flyers': ['2500','5000'], 'Accroche-portes': ['2500','5000'], 'Cartes postales': ['2500','5000'], 'Autocollants': ['250','500','10000']};
 const qteChoix = document.getElementById('f-qte-choix'), qteChamp = document.getElementById('f-quantite');
 const qteErr = document.getElementById('e-f-quantite');
 let qteProduit = null;
@@ -2148,7 +2149,7 @@ function qteBatir(){
   const defaut = QTE_DEFAUT[p]; if (defaut) { qteChamp.value = defaut; qtePresser(defaut); }
 }
 const QTE_DEFAUT = {'Drapeau': '2', 'Cartes professionnelles': '500', 'Flyers': '500', 'Accroche-portes': '500',
-  'Cartes postales': '500', 'Cordons': '200', 'Porte-clés': '250'};
+  'Cartes postales': '500', 'Cordons': '200', 'Porte-clés': '250', 'Autocollants': '2500'};
 function qteSync(){   // une valeur posée de l'extérieur (bouton des cartes) : la pastille qui correspond, sinon « Autre »
   const v = qteChamp.value, ok = [...qteChoix.querySelectorAll('button')].some(b => b.dataset.v === v);
   const extra = qteChoix.querySelector(`[data-autre][data-v="${v}"]`);
@@ -2315,7 +2316,8 @@ const FORMATS = {
   'Flyers': ['8,5 × 11', '8,5 × 5,5', '8,5 × 14', '11 × 17', '4,25 × 11'],
   'Accroche-portes': ['4,25 × 11', '3,5 × 8,5'],
   'Cartes postales': ['4 × 6', '5 × 7', '6 × 9', '8,5 × 5,5', '6 × 11'],
-  'Cordons': ['25 mm', '20 mm', '15 mm', '12 mm', '10 mm']
+  'Cordons': ['25 mm', '20 mm', '15 mm', '12 mm', '10 mm'],
+  'Autocollants': ['2–3', '3,5 × 3,5']
 };
 const formatChamp = document.getElementById('f-format'), formatBloc = formatChamp && formatChamp.closest('.si-format');
 let formatProduit = null;
@@ -2336,6 +2338,8 @@ devis.addEventListener('input', () => { if (document.getElementById('etat-envoi'
 devis.addEventListener('change', majRecap);
 devis.addEventListener('input', majRecap);
 majRecap();
+/* 2026-12-28 — Christian : « un piton vers demander ma soumission… ça s'en va direct à la soumission » : ?produit=Autocollants présélectionne le produit. */
+(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;choixProduit.dispatchEvent(new Event('change',{bubbles:true}));}})();
 
 
 const EJS_PUBLIC_KEY = 'oH5BBk2lzzzPtLByE', EJS_SERVICE_ID = 'service_77aqma3', EJS_TEMPLATE_ID = 'template_cv7hasq';

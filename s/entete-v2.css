@@ -209,7 +209,7 @@ header .lang-rond:active span{transform:translateY(1px);box-shadow:inset 0 2px 3
 @media(max-width:1279px){header.ouvert nav .btn-promo .long{display:inline!important}}
 /* Ordi (Christian 18 h 22) : en haut, Facebook et Instagram en pictos ; la langue passe par le bouton 3D seulement ; « Accueil » = le logo */
 @media(min-width:1280px){
- header nav .lang,header nav>a[href="/"]:not(.lang){display:none!important}
+ header nav .lang,header nav>a[href="/"]:not(.lang),header nav>a[href="/en/"]:not(.lang){display:none!important}
  header nav a.btn-promo{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #C5D3D3;background:#fff;color:#0F1419;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;box-shadow:0 1px 2px rgba(15,20,25,.06)}
  header nav a.btn-promo:hover{border-color:#0B7A70;color:#08615A}
  header nav a.btn-promo .point{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0B7A70}
@@ -222,3 +222,5 @@ header .lang-rond:active span{transform:translateY(1px);box-shadow:inset 0 2px 3
 .rch-res{touch-action:none}
 .rch-res a{transition:transform .17s cubic-bezier(.34,1.56,.64,1),background .15s,color .15s}
 .rch-res li.sous-doigt a{background:linear-gradient(115deg,#2f6bff,#7b5cff);color:#fff;border-right-color:#c04cff;transform:scale(1.03)}
+/* Téléphone : le « survol » reste collé sur la ligne touchée au départ (Christian 19 h 04) — seule la ligne sous le doigt s'allume */
+@media (hover:none){.rch-res li:not(.sous-doigt) a:hover,.rch-res li:not(.sous-doigt) a:focus-visible{background:none;border-right-color:transparent}}

@@ -513,7 +513,16 @@ dialog.vis .vis-x:focus-visible{outline:3px solid #111;outline-offset:2px}
 .rf .vitrine .flags{aspect-ratio:10/6.6!important}.rf .vitrine .flags .f1{top:16%}.rf .vitrine .flags .f3{top:17%}@media(max-width:1023px){.rf .vitrine .flags{aspect-ratio:10/6.6!important}}
 .rf .vitrine .flags img{aspect-ratio:495/1100!important;object-fit:contain!important;object-position:50% 50%!important}
 .rf .mention{max-width:48ch!important}
-.ph{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;display:inline-block;flex-shrink:0}</style>
+.ph{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;display:inline-block;flex-shrink:0}
+/* 2026-12-28 18 h 27 — Christian : « je veux que tout soit de la même grandeur », y compris les produits ajoutés en dessous. Toutes les tuiles du haut : même cadre, même image carrée, même étiquette, 2 par rangée. */
+.rf .imps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rf .imps li,.rf .imps li.carte{align-self:stretch!important;display:flex;flex-direction:column}
+.rf .imps li>a{flex:1}
+.rf .imps img,.rf .imps .zoom{aspect-ratio:1/1!important;width:100%}
+.rf .imps .zoom img{aspect-ratio:auto!important;height:100%;object-fit:contain!important}
+.rf .imps .indice{display:none}
+.rf .imps li.carte .lib span,.rf .imps span{min-height:44px;font-size:15px;padding:0 var(--s1);justify-content:center}
+</style>
 <script data-goatcounter="https://legroupemca.goatcounter.com/count" async src="s/count.js"></script><script src="s/clics.js" defer></script>
 <link rel="stylesheet" href="s/entete-v2.css">
 </head>
@@ -558,6 +567,7 @@ dialog.vis .vis-x:focus-visible{outline:3px solid #111;outline-offset:2px}
     <li class="carte"><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="vis-carte" aria-label="Notre carte d'affaires&#8239;: ouvrir la photo complète, recto et verso"><img src="s/carte-mca.webp" width="908" height="519" alt="Notre carte d'affaires, recto&#8239;: le logo"></button><a class="lib" href="cartes-d-affaires.html"><span>Cartes d'affaires</span></a><small class="indice">Touchez pour voir recto et verso</small></li>
     <li><a href="cartes-d-affaires.html"><img src="s/gal/c11-det.webp" width="700" height="700" alt="Cartes de fidélité imprimées d&#8217;un commerce de fruits et légumes, détourées"><span>Cartes de fidélité</span></a></li>
     <li><a href="flyers.html"><img src="s/gal/flyer-explicatif-depliee.webp" width="1200" height="936" alt="Notre flyer explicatif déplié à plat, avec ses zones d&#8217;écriture et sa charte de couleurs"><span>Flyers</span></a></li>
+    <li><a href="autocollants.html"><img src="s/collant-carre-mca.png" width="800" height="800" alt="Autocollant carré imprimé avec le logo de Le Groupe MCA"><span>Autocollants</span></a></li>
    </ul>
    <p class="mention">Photos fournies par nos clients, telles quelles.</p>
    <div class="flags">

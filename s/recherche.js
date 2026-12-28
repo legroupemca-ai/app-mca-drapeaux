@@ -7,6 +7,7 @@
     ['Flyers', '/en/flyers.html', 'flyer leaflet brochure'],
     ['Flags', '/en/drapeau-publicitaire.html', 'flag banner custom flag'],
     ['Beach flag', '/en/beach-flag.html', 'feather flag teardrop'],
+    ['Frequently asked questions', '/en/faq.html', 'faq questions answers price turnaround delivery proof'],
     ['Get a quote', '/en/#soumission', 'quote price'],
     ['Pay my invoice', '/en/#payer', 'pay invoice card'],
     ['MCA app', '/app.html', 'app download']
@@ -27,6 +28,7 @@
     ['Drapeaux pour courtiers immobiliers', '/drapeaux-courtiers-immobiliers.html', 'courtier immobilier a vendre'],
     ['Scannez votre carte d\'affaires', '/scannez-votre-carte.html', 'scan carte faute verification gratuit'],
     ['Nos réalisations', '/realisations.html', 'realisations exemples clients photos'],
+    ['Questions fréquentes', '/faq.html', 'faq questions frequentes reponses prix delai livraison epreuve'],
     ['Comment sont faits nos produits', '/fabrication.html', 'fabrication tissu sublimation guide'],
     ['Demander mon prix', '/demande.html#soumission', 'soumission prix devis'],
     ['Payer ma facture', '/#payer', 'payer facture carte credit interac'],

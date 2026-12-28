@@ -140,13 +140,26 @@ footer{background:#0a0a0b;color:#E8EDEF}
 <figure style="max-width:320px;margin-top:26px"><img src="s/collant-carre-mca.png" alt="Collant carré de 3,5 po au logo du Groupe MCA, avec code QR" width="320" height="320" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--ligne)"><figcaption style="font-size:14px;color:var(--attenue);margin-top:6px">Notre propre collant, collé sur chacune de nos boîtes</figcaption></figure>
 
 <h2 id="usages">À quoi servira le vôtre ?</h2>
-<ul class="usages" style="list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<li><a href="#produits" style="display:block;height:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none"><b>Boîtes et sacs</b><br>papier</a></li>
-<li><a href="#produits" style="display:block;height:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none"><b>Cuisine et comptoir</b><br>étiquette alimentaire en vinyle</a></li>
-<li><a href="#produits" style="display:block;height:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none"><b>Congélateur</b><br>vinyle grand froid</a></li>
-<li><a href="#produits" style="display:block;height:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none"><b>Bouteilles et pots</b><br>vinyle transparent</a></li>
-<li><a href="#produits" style="display:block;height:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none"><b>Cadeaux chics</b><br>argent métallisé</a></li>
-<li><a href="#produits" style="display:block;height:100%;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);color:inherit;text-decoration:none"><b>Fermer une boîte</b><br>sceau inviolable</a></li>
+<style>
+/* 2026-12-28 18 h 40 — Christian : tuiles « tridimensionnelles un petit peu avec des ombrages, beaux boutons » (même ombre que les tuiles de l'accueil) */
+.usages{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.usages a{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 14px 14px 16px;border-radius:18px;color:inherit;text-decoration:none;
+ background:linear-gradient(180deg,#fff 0%,#f4f8f7 100%);border:1px solid rgba(11,122,112,.18);border-left:5px solid #0B7A70;
+ box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 28px -16px rgba(0,0,0,.45),0 3px 6px -3px rgba(0,0,0,.18);transition:transform .18s ease,box-shadow .18s ease}
+.usages b{font-size:1rem;line-height:1.25}
+.usages span{font-size:.9rem;color:#0B7A70;font-weight:600}
+.usages a:active{transform:translateY(1px);box-shadow:0 6px 14px -10px rgba(0,0,0,.45)}
+@media(hover:hover){.usages a:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 34px -16px rgba(0,0,0,.5),0 4px 8px -3px rgba(0,0,0,.2)}}
+.usages a:focus-visible{outline:3px solid #0F1419;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.usages a{transition:none}}
+</style>
+<ul class="usages">
+<li><a href="#produits"><b>Boîtes et sacs</b><span>papier</span></a></li>
+<li><a href="#produits"><b>Cuisine et comptoir</b><span>vinyle alimentaire</span></a></li>
+<li><a href="#produits"><b>Congélateur</b><span>vinyle grand froid</span></a></li>
+<li><a href="#produits"><b>Bouteilles et pots</b><span>vinyle transparent</span></a></li>
+<li><a href="#produits"><b>Cadeaux chics</b><span>argent métallisé</span></a></li>
+<li><a href="#produits"><b>Fermer une boîte</b><span>sceau inviolable</span></a></li>
 </ul>
 <h2>Nos autocollants, en vrai</h2>
 <p>Du petit autocollant de 2 ou 3 pouces pour vos boîtes jusqu'au grand autocollant de 24 × 36 po pour une vitrine ou un mur : des collants imprimés pour de vrais commerces.</p>

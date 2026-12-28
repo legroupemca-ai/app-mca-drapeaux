@@ -34,7 +34,7 @@
       if (e.pointerType === 'mouse') { var m = ligneSous(e.clientX, e.clientY); if (m) poser(m); return; }
       if (!depart) return;
       var l = ligneSous(e.clientX, e.clientY);
-      if (!l) { if (!annule) { annule = true; revenir(); } return; }   // sorti de la liste : annulé
+      if (!l) { annule = true; return; }   // sorti de la liste : annulé, la pastille RESTE où elle était (Christian 18 h 50 : « ça l'arrête, puis ça reste là »)
       annule = false;
       if (l !== actif) { glisse = true; poser(l); }
     });
@@ -44,8 +44,7 @@
       if (glisse) {
         bloquerClic = true; setTimeout(function () { bloquerClic = false; }, 400);
         if (l && !annule) { var a = l.tagName === 'A' ? l : l.querySelector('a'); if (a) a.click(); }
-        else revenir();
-      } else if (!l) revenir();
+      }
       depart = null;
     }
     boite.addEventListener('pointerup', fin);

@@ -2317,7 +2317,7 @@ const FORMATS = {
   'Accroche-portes': ['4,25 × 11', '3,5 × 8,5'],
   'Cartes postales': ['4 × 6', '5 × 7', '6 × 9', '8,5 × 5,5', '6 × 11'],
   'Cordons': ['25 mm', '20 mm', '15 mm', '12 mm', '10 mm'],
-  'Autocollants': ['2–3', '1', '2', '3', '3,5', '4', '5', '6']
+  'Autocollants': ['1,5', '2', '2,5', '3', '3,5']
 };
 const formatChamp = document.getElementById('f-format'), formatBloc = formatChamp && formatChamp.closest('.si-format');
 let formatProduit = null;
@@ -2327,6 +2327,7 @@ function formatBatir(){
   formatProduit = p;
   const vals = FORMATS[p] || [], unite = p === 'Cordons' ? '' : (LANG === 'fr' ? ' po' : ' in');
   formatChamp.innerHTML = vals.map(v => `<option value="${v}${p === 'Cordons' ? '' : ' po'}">${LANG === 'fr' ? v : v.replace(/,/g, '.')}${unite}</option>`).join('');
+  if (p === 'Autocollants') { formatChamp.insertAdjacentHTML('beforeend', `<option value="Autre grandeur">${LANG === 'fr' ? 'Autre grandeur' : 'Other size'}</option>`); formatChamp.value = '2,5 po'; }  // Christian 2026-12-28 : 2,5 po par défaut + « un autre »
   formatBloc.hidden = !vals.length; formatChamp.disabled = !vals.length;
 }
 const _majRecapAvantFormat = majRecap;

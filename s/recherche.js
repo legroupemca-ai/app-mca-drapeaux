@@ -23,7 +23,7 @@
     ['Beach flag : concave, convexe, flamme ou droite', '/beach-flag-decoupes.html', 'forme decoupe beach flag'],
     ['Drapeau rectangulaire et banderole', '/drapeau-rectangulaire.html', 'drapeau rectangle banderole mat'],
     ['Fanions et guirlandes', '/fanions.html', 'fanion fanions fannion guirlande guirlandes pennant pennants personnalise personnalisable plastique nautique capitaine echange publicitaire fabricant'],
-    ['Autocollants personnalisés', '/autocollants.html', 'autocollant autocollants collant collants sticker stickers etiquette etiquettes decalque decal vinyle logo rond carre 1 2 3 pouce pouces po petit pas cher vitrine'],
+    ['Autocollants personnalisés', '/autocollants.html', 'autocollant autocollants collant collants sticker stickers etiquette etiquettes decalque decal vinyle logo rond carre 1 2 3 pouce pouces po petit pas cher vitrine sauce sauces piquante bbq salsa marinade marinades cornichon cornichons epice epices miel confiture pot pots bocal bocaux bouteille bouteilles alimentaire'],
     ['Impression grand format', '/impression-grand-format.html', 'grand format roll-up banniere banderole bache coroplast panneau affichage enseigne exterieure plaque etiquette imprimeur'],
     ['Cordons, badges et porte-clés', '/badges-cordons-porte-cles.html', 'cordon cordons lanyard badge porte-badge porte-cle cle clef personnalise'],
     ['Drapeaux pour courtiers immobiliers', '/drapeaux-courtiers-immobiliers.html', 'courtier immobilier a vendre'],

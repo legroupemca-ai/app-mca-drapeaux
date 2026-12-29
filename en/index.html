@@ -2351,7 +2351,7 @@ devis.addEventListener('change', majRecap);
 devis.addEventListener('input', majRecap);
 majRecap();
 /* 2026-12-28 — Christian : « un piton vers demander ma soumission… ça s'en va direct à la soumission » : ?produit=Autocollants présélectionne le produit. */
-(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;choixProduit.dispatchEvent(new Event('change',{bubbles:true}));}})();
+(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
 
 
 const EJS_PUBLIC_KEY = 'oH5BBk2lzzzPtLByE', EJS_SERVICE_ID = 'service_77aqma3', EJS_TEMPLATE_ID = 'template_cv7hasq';

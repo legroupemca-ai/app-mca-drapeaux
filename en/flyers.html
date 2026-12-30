@@ -164,6 +164,32 @@ footer{background:#0a0a0b;color:#E8EDEF}
 <p class="besoin" data-ajout="besoin-20261213" style="font-weight:600;font-size:1.05rem;margin:4px 0 10px">Want to make your product known to the people and businesses in your area? A flyer is a good option.</p>
 <p class="lead">Flyers (leaflets, handbills) to promote your business, a sale or an event — single-sided or double-sided, in small or large quantities. Need more room, in several folded panels? See our <a href="/en/depliants.html">2, 3 or 4-panel brochures</a>.</p>
 
+<h2 id="avant-apres">Before and after</h2>
+<p>Drag the line to compare what the client gave us with what we made.</p>
+<style>
+.ba{position:relative;max-width:760px;margin:16px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:1232/958;background:#FBF6E9;touch-action:pan-y;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ba .av{clip-path:inset(0 50% 0 0);background:#FCFAF4}
+.ba .pastille{position:absolute;top:10px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:#0F1419;color:#F8FAFA;z-index:2}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba .poignee{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#F8FAFA;box-shadow:0 0 8px rgba(0,0,0,.4);z-index:2;pointer-events:none}
+.ba .poignee:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#F8FAFA;color:#0B7A70;display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.ba:focus-within{outline:3px solid #0B7A70;outline-offset:3px}
+.mot-client{max-width:760px;margin:14px 0 6px;padding:16px 20px;border-left:5px solid #0B7A70;border-radius:14px;background:#E8F6EE;font-size:1.15rem}
+.mot-client cite{display:block;margin-top:6px;font-size:.95rem;font-style:normal;color:var(--attenue)}
+</style>
+<div class="ba">
+  <img src="../s/avant-apres/apres.jpg" alt="The leaflet redone by MCA: cut-out rabbits, logo and clear headings" width="1100" height="855">
+  <img class="av" src="../s/avant-apres/avant.jpg" alt="The leaflet as the client had prepared it" width="1100" height="778">
+  <span class="pastille" style="left:10px">Before</span><span class="pastille" style="right:10px">After</span>
+  <div class="poignee"></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+</div>
+<p class="mot-intro">We donated the layout to his rescue. Dominic Tremblay, rabbit behaviourist, explains on his Facebook page (translated from French):</p>
+<blockquote class="mot-client">“A Châteauguay print shop, Le Groupe MCA, saw my leaflet and offered to redo it in a more professional version, as a template for what comes next. Clean layout, ready to print. &#8230; Thank you to &#8230; Le Groupe MCA for this helping hand, freely given, with no strings attached. It touches me, because this leaflet is about preventing abandonments.”
+<cite>Dominic Tremblay, Sauvetage Refuge Monsieur Lapin</cite></blockquote>
+<script>document.querySelectorAll('.ba').forEach(function(b){var r=b.querySelector('input'),a=b.querySelector('.av'),p=b.querySelector('.poignee');r.addEventListener('input',function(){a.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';p.style.left=r.value+'%'})});</script>
+
 <h2>Sizes</h2>
 <p><b>8.5 × 11 in.</b> (letter), <b>8.5 × 5.5 in.</b> (half-letter), <b>4.25 × 11 in.</b>, <b>8.5 × 14 in.</b>, <b>11 × 17 in.</b> (tabloid) — and others on request.</p>
 <h2>The paper</h2>

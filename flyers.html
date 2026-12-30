@@ -144,6 +144,32 @@ footer{background:#0a0a0b;color:#E8EDEF}
 <p class="lead">Des flyers (feuillets, prospectus) pour annoncer votre commerce, une promotion ou un événement — recto seulement ou recto-verso, en petites ou en grandes quantités. Besoin de plus de place, en plusieurs volets pliés ? Voyez nos <a href="depliants.html">dépliants 2, 3 ou 4 volets</a>.</p>
 <p data-ajout="mots-google-20261213">Nous faisons aussi la conception graphique de votre visuel, et nous vérifions votre fichier gratuitement : une impression personnalisée à votre image.</p>
 
+<h2 id="avant-apres">Avant, après</h2>
+<p>Glissez la ligne pour comparer ce que le client nous a fourni et ce que nous avons fait.</p>
+<style>
+.ba{position:relative;max-width:760px;margin:16px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:1232/958;background:#FBF6E9;touch-action:pan-y;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ba .av{clip-path:inset(0 50% 0 0);background:#FCFAF4}
+.ba .pastille{position:absolute;top:10px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:#0F1419;color:#F8FAFA;z-index:2}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba .poignee{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#F8FAFA;box-shadow:0 0 8px rgba(0,0,0,.4);z-index:2;pointer-events:none}
+.ba .poignee:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#F8FAFA;color:#0B7A70;display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.ba:focus-within{outline:3px solid #0B7A70;outline-offset:3px}
+.mot-client{max-width:760px;margin:14px 0 6px;padding:16px 20px;border-left:5px solid #0B7A70;border-radius:14px;background:#E8F6EE;font-size:1.15rem}
+.mot-client cite{display:block;margin-top:6px;font-size:.95rem;font-style:normal;color:var(--attenue)}
+</style>
+<div class="ba">
+  <img src="s/avant-apres/apres.jpg" alt="Le dépliant refait par MCA : lapins détourés, logo et titres clairs" width="1100" height="855">
+  <img class="av" src="s/avant-apres/avant.jpg" alt="Le dépliant tel que le client l'avait préparé" width="1100" height="778">
+  <span class="pastille" style="left:10px">Avant</span><span class="pastille" style="right:10px">Après</span>
+  <div class="poignee"></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+</div>
+<p class="mot-intro">Nous avons offert la mise en page à son refuge. Dominic Tremblay, comportementaliste en lapin, explique sur sa page Facebook&#8239;:</p>
+<blockquote class="mot-client">«&#8239;Une imprimerie de Châteauguay, Le Groupe MCA, a vu mon dépliant et m'a offert de le reprendre en version plus professionnelle, comme patron pour la suite. Mise en page propre, prêt pour l'impression. &#8230; Merci à &#8230; Le Groupe MCA pour ce coup de main offert, sans obligation. Ça me touche, parce que ce dépliant, c'est pour éviter des abandons.&#8239;»
+<cite>Dominic Tremblay, Sauvetage Refuge Monsieur Lapin</cite></blockquote>
+<script>document.querySelectorAll('.ba').forEach(function(b){var r=b.querySelector('input'),a=b.querySelector('.av'),p=b.querySelector('.poignee');r.addEventListener('input',function(){a.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';p.style.left=r.value+'%'})});</script>
+
 <h2>Les formats</h2>
 <p><b>8,5 × 11 po</b> (lettre), <b>8,5 × 5,5 po</b> (demi-lettre), <b>4,25 × 11 po</b>, <b>8,5 × 14 po</b>, <b>11 × 17 po</b> (tabloïd) — et d'autres sur demande.</p>
 <h2>Le papier</h2>

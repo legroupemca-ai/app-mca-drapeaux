@@ -5,11 +5,12 @@
   var P = en ? [
     ['Business cards', '/en/cartes-d-affaires.html', 'business card cards print'],
     ['Flyers', '/en/flyers.html', 'flyer leaflet brochure'],
+    ['Stickers', '/en/autocollants.html', 'sticker stickers decal label labels vinyl'],
     ['Loyalty cards', '/en/cartes-de-fidelite.html', 'carte fidelite loyalty card punch poincon estampe cases cafe recompense'],
     ['Flags', '/en/drapeau-publicitaire.html', 'flag banner custom flag'],
     ['Beach flag', '/en/beach-flag.html', 'feather flag teardrop'],
     ['Frequently asked questions', '/en/faq.html', 'faq questions answers price turnaround delivery proof'],
-    ['Get a quote', '/en/#soumission', 'quote price sticker stickers decal label'],
+    ['Get a quote', '/en/#soumission', 'quote price'],
     ['Pay my invoice', '/en/#payer', 'pay invoice card'],
     ['MCA app', '/app.html', 'app download']
   ] : [

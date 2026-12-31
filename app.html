@@ -531,6 +531,7 @@ window.addEventListener('load',function(){
         <div class="ocard" data-s="1" data-v="Toile" style="overflow:visible"><div class="ochk"><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></div>
         <span class="oic"><svg class=ph aria-hidden=true><use href=#ph-swap></use></svg></span><span class="olbl" data-t="t_toile">Toile de remplacement</span><span class="osub" data-t="t_toile_s">Vous avez déjà le mât — toile seulement</span><div class="btip"><img loading="lazy" src="img/toile_exemple.jpg" alt="Toile seulement"><div class="btip-lbl">Toile de remplacement</div></div></div>
         <div class="ocard" data-s="1" data-v="Cartes" style="overflow:visible"><div class="ochk"><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></div><span class="oic"><svg class=ph aria-hidden=true><use href=#ph-identification-card></use></svg></span><span class="olbl" data-t="t_cartes">Cartes professionnelles</span><span class="osub" data-t="t_cartes_s">3,5 × 2 po · Recto-verso</span><div class="btip"><img loading="lazy" src="img/cartes_exemple.jpg" alt="Cartes professionnelles"><div class="btip-lbl">Cartes professionnelles Le Groupe MCA</div></div></div>
+        <div class="ocard" data-s="1" data-v="Autocollants"><div class="ochk"><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></div><span class="oic"><svg class=ph aria-hidden=true><use href=#ph-identification-card></use></svg></span><span class="olbl" data-t="t_coll">Autocollants</span><span class="osub" data-t="t_coll_s">Collants et étiquettes à votre logo</span></div>
         <div class="ocard" data-s="1" data-v="Autre"><div class="ochk"><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></div><span class="oic"><svg class=ph aria-hidden=true><use href=#ph-chat-circle></use></svg></span><span class="olbl" data-t="t_autre">Autre demande</span><span class="osub" data-t="t_autre_s">Question ou service sur mesure</span></div>
       </div>
       <div class="snav"><div></div><button class="bnt" id="n1" onclick="ns(1)" disabled data-t="btn_next">Continuer →</button></div>
@@ -540,6 +541,19 @@ window.addEventListener('load',function(){
       <div class="shd"><h2 data-t="sc_h">Quelle quantité ?</h2><p data-t="sc_p">Choisissez le nombre de cartes. Un estimé vous sera envoyé.</p></div>
       <div class="ogrid" id="carteQtyOpts"></div>
       <div class="snav"><button class="bbk" onclick="showStep('s1');cur=1;updateProg()" data-t="btn_back">← Retour</button><button class="bnt" id="ncarte" onclick="goCarteFace()" disabled data-t="btn_next">Continuer →</button></div>
+    </div>
+
+        <div class="cfg-step" id="scoll" style="display:none">
+      <div class="shd"><h2 data-t="co_h">Vos autocollants</h2><p data-t="co_p">Choisissez, et nous vous envoyons le prix.</p></div>
+      <p class="step-sublbl" style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 10px" data-t="co_fmt">Format</p>
+      <div class="ogrid" id="collFmt"></div>
+      <p class="step-sublbl" style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 10px" data-t="co_mat">Matière</p>
+      <div class="ogrid" id="collMat"></div>
+      <p class="step-sublbl" style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 10px" data-t="sk_qty">Quantité</p>
+      <div class="ogrid" id="collQty"></div>
+      <p class="step-sublbl" style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 10px" data-t="scf_info_h">Fichier graphique</p>
+      <div class="ogrid" id="collInfo"></div>
+      <div class="snav"><button class="bbk" onclick="showStep('s1');cur=1;updateProg()" data-t="btn_back">← Retour</button><button class="bnt" id="ncoll" onclick="goS6fromColl()" disabled data-t="btn_next">Continuer →</button></div>
     </div>
 
         <div class="cfg-step" id="scartef" style="display:none">
@@ -900,7 +914,7 @@ fr:{
   s5h:"Type de base ?",s5p:"Comment votre drapeau sera-t-il fixé ?",
   s6h:"Quantité et coordonnées",s6p:"Combien de drapeaux et comment vous joindre ?",qty_other:"Ou indiquez votre quantité :",
   s7h:"Votre résumé",s7p:"Vérifiez votre configuration avant d'envoyer.",
-  t_beach:"Beach Flag",t_beach_s:"Forme arquée · 2,5 m à 5,5 m",t_rect:"Rectangulaire",t_rect_s:"Oriflamme droite · 1 m · 2,5 m · 3,5 m",t_flag:"Drapeau",t_flag_s:"3'×6' · 4'×8' · 5'×10'",t_toile:"Toile de remplacement",t_toile_s:"Vous avez déjà le mât — toile seulement",t_cartes:"Cartes professionnelles",t_cartes_s:"3,5 × 2 po · Recto-verso",t_autre:"Autre demande",t_autre_s:"Question ou service sur mesure",sc_h:"Quelle quantité ?",sc_p:"Choisissez le nombre de cartes. Un estimé vous sera envoyé.",scf_h:"Options d'impression",scf_p:"Choisissez vos préférences pour vos cartes.",scf_face_h:"Impression",scf_coins_h:"Coins",scf_info_h:"Fichier graphique",scf_info_note:"<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.",sk_info:"Fichier / Infographie",qty_autres:"Autres",
+  t_beach:"Beach Flag",t_beach_s:"Forme arquée · 2,5 m à 5,5 m",t_rect:"Rectangulaire",t_rect_s:"Oriflamme droite · 1 m · 2,5 m · 3,5 m",t_flag:"Drapeau",t_flag_s:"3'×6' · 4'×8' · 5'×10'",t_toile:"Toile de remplacement",t_toile_s:"Vous avez déjà le mât — toile seulement",t_coll:"Autocollants",t_coll_s:"Collants et étiquettes à votre logo",co_h:"Vos autocollants",co_p:"Choisissez, et nous vous envoyons le prix.",co_fmt:"Format",co_mat:"Matière",co_f1:"2 à 3 po",co_f2:"Carré 3,5 po",co_f3:"Étiquette de contenant",co_f4:"Grand format / autre",co_m1:"Papier semi-lustré",co_m2:"Vinyle blanc",co_m3:"Vinyle pour congélateur",co_m4:"Vinyle transparent",co_m5:"Argent métallisé",co_m6:"Sceau inviolable",co_m7:"Je veux un conseil",co_i1:"J'ai mon fichier",co_i2:"J'ai besoin d'infographie",t_cartes:"Cartes professionnelles",t_cartes_s:"3,5 × 2 po · Recto-verso",t_autre:"Autre demande",t_autre_s:"Question ou service sur mesure",sc_h:"Quelle quantité ?",sc_p:"Choisissez le nombre de cartes. Un estimé vous sera envoyé.",scf_h:"Options d'impression",scf_p:"Choisissez vos préférences pour vos cartes.",scf_face_h:"Impression",scf_coins_h:"Coins",scf_info_h:"Fichier graphique",scf_info_note:"<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Vous avez déjà votre visuel ? On le vérifie gratuitement et on vous signale ce qu'on y repère.",sk_info:"Fichier / Infographie",qty_autres:"Autres",
   c_concave:"Concave",c_concave_s:"Courbe rentrante",c_convexe:"Convexe",c_convexe_s:"Courbe sortante",c_flamme:"Flamme",c_flamme_s:"Forme effilée",c_droit:"Droit",c_droit_s:"Bord carré net",
   b_cross:"Croix",b_cross_s:"Surface dure · béton / pavé",b_plate:"Plaque de sol",b_plate_s:"Surface dure · montage permanent",b_spike:"Piquet à pelouse",b_spike_s:"Gazon · sol meuble",
   err_name:"Indiquez votre nom complet",err_name_court:"Votre nom semble incomplet",err_email_vide:"Indiquez votre courriel pour recevoir votre soumission",err_email:"Ce courriel semble incomplet, ex. jean@moncommerce.com",mq_prefix:"Il manque :",mq_name:"votre nom",mq_email:"un courriel valide",mq_qty:"la quantité",c_droite_tip:"Découpe droite",c_flamme_tip:"Découpe flamme",c_convexe_tip:"Découpe convexe",c_concave_tip:"Découpe concave",mq_phone:"un téléphone à 10 chiffres",mq_zip:"un code postal canadien",err_phone:"Le téléphone doit avoir 10 chiffres, ex. 514 555-1234",err_zip:"Code postal canadien, ex. H1A 1A1",
@@ -974,7 +988,7 @@ en:{
   s5h:"Base type?",s5p:"How will your flag be anchored?",
   s6h:"Quantity & contact info",s6p:"How many flags and how to reach you?",qty_other:"Or enter your quantity:",
   s7h:"Your summary",s7p:"Review your configuration before sending.",
-  t_beach:"Beach Flag",t_beach_s:"Arched shape · 2.5 m to 5.5 m",t_rect:"Rectangular",t_rect_s:"Straight feather flag · 1 m · 2.5 m · 3.5 m",t_flag:"Flag",t_flag_s:"3'×6' · 4'×8' · 5'×10'",t_toile:"Fabric only",t_toile_s:"Replacement · no pole",t_autre:"Other request",t_autre_s:"Custom question or service",t_cartes:"Business cards",t_cartes_s:"3.5 × 2 in · Double-sided",sc_h:"What quantity?",sc_p:"Choose the number of cards. An estimate will be sent to you.",scf_h:"Print options",scf_p:"Choose your preferences for your cards.",scf_face_h:"Print side",scf_coins_h:"Corners",scf_info_h:"Artwork file",scf_info_note:"<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Already have your artwork? We check it for free and point out what we spot.",sk_info:"File / Design",qty_autres:"Other",
+  t_beach:"Beach Flag",t_beach_s:"Arched shape · 2.5 m to 5.5 m",t_rect:"Rectangular",t_rect_s:"Straight feather flag · 1 m · 2.5 m · 3.5 m",t_flag:"Flag",t_flag_s:"3'×6' · 4'×8' · 5'×10'",t_toile:"Fabric only",t_toile_s:"Replacement · no pole",t_autre:"Other request",t_autre_s:"Custom question or service",t_coll:"Stickers",t_coll_s:"Stickers and labels with your logo",co_h:"Your stickers",co_p:"Make your choices and we send you the price.",co_fmt:"Size",co_mat:"Material",co_f1:"2 to 3 in",co_f2:"3.5 in square",co_f3:"Container label",co_f4:"Large format / other",co_m1:"Semi-gloss paper",co_m2:"White vinyl",co_m3:"Freezer vinyl",co_m4:"Clear vinyl",co_m5:"Metallic silver",co_m6:"Tamper-evident seal",co_m7:"I want advice",co_i1:"I have my file",co_i2:"I need graphic design",t_cartes:"Business cards",t_cartes_s:"3.5 × 2 in · Double-sided",sc_h:"What quantity?",sc_p:"Choose the number of cards. An estimate will be sent to you.",scf_h:"Print options",scf_p:"Choose your preferences for your cards.",scf_face_h:"Print side",scf_coins_h:"Corners",scf_info_h:"Artwork file",scf_info_note:"<svg class=ph aria-hidden=true><use href=#ph-warning></use></svg> Already have your artwork? We check it for free and point out what we spot.",sk_info:"File / Design",qty_autres:"Other",
   c_concave:"Concave",c_concave_s:"Inward curve",c_convexe:"Convex",c_convexe_s:"Outward curve",c_flamme:"Flame",c_flamme_s:"Tapered shape",c_droit:"Straight",c_droit_s:"Square edge",
   b_cross:"Cross base",b_cross_s:"Hard surface · indoors",b_plate:"Floor plate",b_plate_s:"Hard floor · permanent mount",b_spike:"Ground spike",b_spike_s:"Lawn · soft ground",
   err_name:"Please enter your full name",err_name_court:"Your name looks incomplete",err_email_vide:"Enter your email to receive your quote",err_email:"This email looks incomplete, e.g. jean@mybusiness.com",mq_prefix:"Missing:",mq_name:"your name",mq_email:"a valid email",mq_qty:"the quantity",c_droite_tip:"Straight cut",c_flamme_tip:"Flame cut",c_convexe_tip:"Convex cut",c_concave_tip:"Concave cut",mq_phone:"a 10-digit phone number",mq_zip:"a Canadian postal code",err_phone:"Phone number must have 10 digits, e.g. 514 555-1234",err_zip:"Canadian postal code, e.g. H1A 1A1",
@@ -1163,6 +1177,7 @@ function showStep(id){document.querySelectorAll(".cfg-step").forEach(s=>{s.style
 function ns(f){
   let next=f+1;
   if(f===1&&sel["1"]==="Cartes"){buildCarteQty();showStep("scarte");cur=2;updateProg();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(f===1&&sel["1"]==="Autocollants"){buildColl();showStep("scoll");cur=2;updateProg();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(f===1&&sel["1"]==="Autre"){next=6;sel["2"]="—";sel["3"]="—";sel["4"]="—";sel["5"]="—";}
   else if(f===3&&noBase()){next=6;sel["4"]="—";sel["5"]="—";}
   else if(f===3&&noBeach()){next=5;sel["4"]="—";}
@@ -1172,11 +1187,59 @@ function ns(f){
 function ps(f){
   let prev=f-1;
   if(f===6&&sel["1"]==="Cartes"){showStep("scartef");updateProg();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(f===6&&sel["1"]==="Autocollants"){buildColl();showStep("scoll");updateProg();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(f===6&&sel["1"]==="Autre"){prev=1;}
   else if(f===6&&noBase()){prev=3;}
   else if(f===5&&noBeach()){prev=3;}
   cur=prev;showStep("s"+cur);
   updateProg();window.scrollTo({top:0,behavior:"smooth"});
+}
+/* Autocollants — mêmes formats, matières et quantités que autocollants.html */
+const COLL_FMT=[["2 à 3 po","co_f1",[1000,2500,5000]],["Carré 3,5 po","co_f2",[250,500,1000]],
+  ["Étiquette de contenant","co_f3",[250,500,1000,2500,5000]],["Grand format / autre","co_f4",[1,5,10,25,50,100]]];
+const COLL_MAT=[["Papier semi-lustré","co_m1"],["Vinyle blanc","co_m2"],["Vinyle pour congélateur","co_m3"],
+  ["Vinyle transparent","co_m4"],["Argent métallisé","co_m5"],["Sceau inviolable","co_m6"],["À conseiller","co_m7"]];
+const COLL_INFO=[["Fichier","co_i1"],["Infographie","co_i2"]];
+function collGrille(id,choix,cle,apres){
+  const g=document.getElementById(id);g.innerHTML="";
+  choix.forEach(([v,t])=>{
+    const d=document.createElement("div");
+    d.className="ocard"+(sel[cle]===v?" sel":"");d.setAttribute("data-s",cle);d.setAttribute("data-v",v);
+    d.innerHTML=`<div class="ochk"><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></div><span class="olbl"${t?` data-t="${t}"`:""}>${t?T[lang][t]:v}</span>`;
+    d.addEventListener("click",function(){
+      g.querySelectorAll(".ocard").forEach(c=>c.classList.remove("sel"));
+      this.classList.add("sel");sel[cle]=v;if(apres)apres();chkColl();
+    });
+    g.appendChild(d);
+  });
+}
+function collQtes(){
+  const f=COLL_FMT.find(x=>x[0]===sel["coll_fmt"]);
+  const q=f?f[2]:[250,500,1000,2500,5000];
+  if(!q.includes(Number(sel["coll_qty"])))delete sel["coll_qty"];
+  collGrille("collQty",q.map(n=>[String(n),""]),"coll_qty");
+}
+function buildColl(){
+  collGrille("collFmt",COLL_FMT.map(x=>[x[0],x[1]]),"coll_fmt",collQtes);
+  collGrille("collMat",COLL_MAT,"coll_mat");
+  collQtes();
+  collGrille("collInfo",COLL_INFO,"coll_info");
+  chkColl();
+}
+function chkColl(){
+  document.getElementById("ncoll").disabled=!(sel["coll_fmt"]&&sel["coll_mat"]&&sel["coll_qty"]&&sel["coll_info"]);
+}
+function collNom(liste,v){const x=liste.find(e=>e[0]===v);return x?T[lang][x[1]]:(v||"—");}
+function goS6fromColl(){
+  sel["2"]="—";sel["3"]="—";sel["4"]="—";sel["5"]="—";
+  sel["qty"]=sel["coll_qty"];
+  const ab=document.querySelector('.qbtn[data-v="autres"]');
+  const ow=document.getElementById("qtyOtherWrap");
+  const qi=document.getElementById("qtyInp");
+  if(ab){document.querySelectorAll('.qbtn').forEach(b=>b.classList.remove('sel'));ab.classList.add('sel');}
+  if(ow)ow.style.display='block';
+  if(qi)qi.value=sel["coll_qty"]||'';
+  cur=6;showStep("s6");updateProg();chk6();window.scrollTo({top:0,behavior:"smooth"});
 }
 function buildCarteQty(){
   const qtys=[100,250,500,750,1000,2500,5000,10000,15000,20000,25000];
@@ -1300,6 +1363,7 @@ function chk6(){
 function buildSum(){
   const t=T[lang],name=document.getElementById("cname").value.trim(),email=document.getElementById("cemail").value.trim();
   const isCarte=sel["1"]==="Cartes";
+  const isColl=sel["1"]==="Autocollants";
   const faceEn={"Recto":"Single-sided","Recto-verso":"Double-sided"};
   const coinsEn={"Coins carrés":"Square corners","Coins arrondis":"Rounded corners"};
   const infoEn={"Fichier":"File provided","Infographie":"Graphic design needed"};
@@ -1311,7 +1375,11 @@ function buildSum(){
     :`3.5 × 2 in · ${faceEn[faceVal]||faceVal} · ${coinsEn[coinsVal]||coinsVal}`;
   const rows=[
     {k:t.sk_type,v:sel["1"]||"—"},
-    ...(isCarte?[
+    ...(isColl?[
+      {k:t.co_fmt,v:collNom(COLL_FMT,sel["coll_fmt"])},
+      {k:t.co_mat,v:collNom(COLL_MAT,sel["coll_mat"])},
+      {k:t.sk_info,v:collNom(COLL_INFO,sel["coll_info"])},
+    ]:isCarte?[
       {k:t.sk_size,v:carteFormat},
       {k:t.sk_info,v:lang==="fr"?infoVal:(infoEn[infoVal]||infoVal)},
     ]:[
@@ -1336,12 +1404,16 @@ function buildSum(){
   const note=document.getElementById("cnote")?.value.trim()||"";
   if(note)rows.push({k:t.lbl_note,v:note});
   document.getElementById("sumRows").innerHTML=rows.map(r=>`<div class="srow"><span class="sk">${r.k}</span><span class="sv">${r.v}</span></div>`).join("");
-  const prodLines=isCarte
+  const prodLines=isColl
+    ?`${t.co_fmt} : ${collNom(COLL_FMT,sel["coll_fmt"])}\n${t.co_mat} : ${collNom(COLL_MAT,sel["coll_mat"])}\n${t.sk_info} : ${collNom(COLL_INFO,sel["coll_info"])}\n`
+    :isCarte
     ?`${t.sk_size} : ${carteFormat}\n${t.sk_info} : ${lang==="fr"?infoVal:(infoEn[infoVal]||infoVal)}\n`
     :`${t.sk_size} : ${(sel["2"]||"—").split(" (")[0]}\n${t.sk_face} : ${(sel["3"]||"—").split(" — ")[0]}\n${noBeach()?"":t.sk_cut+" : "+(sel["4"]||"—")+"\n"}${noBase()?"":t.sk_base+" : "+(sel["5"]||"—")+"\n"}`;
   const body=`${lang==="fr"?"Bonjour Le Groupe MCA,":"Hello Le Groupe MCA,"}\n\n${lang==="fr"?"Je souhaite recevoir une soumission pour :":"I would like a quote for:"}\n\n${t.sk_type} : ${sel["1"]||"—"}\n${prodLines}${t.sk_qty} : ${sel["qty"]||"—"}\n\n${t.sk_name} : ${name}\n${commerce?"\n"+(lang==="fr"?"Nom du commerce":"Business name")+" : "+commerce+"\n":""}${lang==="fr"?"Courriel":"Email"} : ${email}\n${phone?"\n"+(lang==="fr"?"Téléphone":"Phone")+" : "+phone:""}\n${addr?"\n"+(lang==="fr"?"Adresse":"Address")+" : "+addr:""}\n${ville?"\n"+(lang==="fr"?"Ville":"City")+" : "+ville:""}\n${zip?"\n"+(lang==="fr"?"Code postal":"Postal code")+" : "+zip:""}\n\n${note?"\n"+(lang==="fr"?"Commentaire":"Note")+" : "+note+"\n\n":""}${lang==="fr"?"Merci,":"Thank you,"}\n${name}`;
   copyVal=body;
-  const subj=isCarte
+  const subj=isColl
+    ?encodeURIComponent(lang==="fr"?"Demande d'estimé — Autocollants":"Quote request — Stickers")
+    :isCarte
     ?encodeURIComponent(lang==="fr"?"Demande d'estimé — Cartes professionnelles":"Quote request — Business cards")
     :encodeURIComponent(`${lang==="fr"?"Demande de soumission":"Quote request"} — Drapeau ${(sel["2"]||"").split(" (")[0]} ${sel["1"]||""}`);
   document.getElementById("mailLink").href=`mailto:info@legroupemca.com?subject=${subj}&body=${encodeURIComponent(body)}`;

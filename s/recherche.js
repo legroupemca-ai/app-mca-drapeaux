@@ -5,6 +5,7 @@
   var P = en ? [
     ['Business cards', '/en/cartes-d-affaires.html', 'business card cards print'],
     ['Flyers', '/en/flyers.html', 'flyer leaflet brochure'],
+    ['Loyalty cards', '/en/cartes-de-fidelite.html', 'carte fidelite loyalty card punch poincon estampe cases cafe recompense'],
     ['Flags', '/en/drapeau-publicitaire.html', 'flag banner custom flag'],
     ['Beach flag', '/en/beach-flag.html', 'feather flag teardrop'],
     ['Frequently asked questions', '/en/faq.html', 'faq questions answers price turnaround delivery proof'],
@@ -16,6 +17,7 @@
     ['Flyers', '/flyers.html', 'flyer feuillet prospectus circulaire brochure impression creation'],
     ['Dépliants 2, 3 ou 4 volets', '/depliants.html', 'depliant brochure plie trois volets recycle'],
     ['Accroche-portes', '/accroche-portes.html', 'accroche porte accroches affichette door hanger distribution porte-a-porte gabarit publicitaire'],
+    ['Cartes de fidélité', '/cartes-de-fidelite.html', 'carte fidelite loyalty card punch poincon estampe cases cafe recompense'],
     ['Cartes postales', '/cartes-postales.html', 'carte postale publipostage 4x6 commerciale personnalisee modele'],
     ['Drapeau publicitaire', '/drapeau-publicitaire.html', 'drapeau drapeaux flag flags personnalise personnalisable pancarte banniere promotionnel publicite imprimer impression fournisseur magasin made'],
     ['Beach flag (drapeau plume)', '/beach-flag.html', 'beach flag beachflag beachflags beach-flag plume voile sail oriflamme accessoires gonflable'],

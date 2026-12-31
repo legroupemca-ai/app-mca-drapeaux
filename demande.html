@@ -699,6 +699,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
     <nav id="menu-nav">
       <a href="/">Accueil</a>
       <a href="/cartes-d-affaires.html">Cartes d'affaires</a>
+      <a href="/cartes-de-fidelite.html">Cartes de fidélité</a>
       <a href="/flyers.html">Flyers</a>
       <a href="/accroche-portes.html">Accroche-portes</a>
       <a href="/cartes-postales.html">Cartes postales</a>
@@ -907,7 +908,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
      data-en="3.5 × 2 in. From 100 to 25,000 cards. Tell us what you need — we come back with a price.">3,5 × 2 po. De 100 à 25 000 cartes. Dites-nous ce qu'il vous faut — on vous revient avec un prix.</p>
 
   <p class="intro mont" style="margin-top:-24px"><a href="cartes-d-affaires.html" data-fr="Voir la page cartes d'affaires →" data-en="See the business cards page →">Voir la page cartes d'affaires →</a></p>
-  <p class="intro mont" style="margin-top:-24px" data-fr="Aussi : &lt;a href=&quot;flyers.html&quot;&gt;flyers&lt;/a&gt; · &lt;a href=&quot;depliants.html&quot;&gt;dépliants&lt;/a&gt; · &lt;a href=&quot;accroche-portes.html&quot;&gt;accroche-portes&lt;/a&gt; · &lt;a href=&quot;cartes-postales.html&quot;&gt;cartes postales&lt;/a&gt; · &lt;a href=&quot;impression-grand-format.html&quot;&gt;impression grand format&lt;/a&gt;" data-en="Also: &lt;a href=&quot;flyers.html&quot;&gt;flyers&lt;/a&gt; · &lt;a href=&quot;depliants.html&quot;&gt;brochures&lt;/a&gt; · &lt;a href=&quot;accroche-portes.html&quot;&gt;door hangers&lt;/a&gt; · &lt;a href=&quot;cartes-postales.html&quot;&gt;postcards&lt;/a&gt; · &lt;a href=&quot;impression-grand-format.html&quot;&gt;large format printing&lt;/a&gt;">Aussi : <a href="flyers.html">flyers</a> · <a href="depliants.html">dépliants</a> · <a href="accroche-portes.html">accroche-portes</a> · <a href="cartes-postales.html">cartes postales</a> · <a href="impression-grand-format.html">impression grand format</a></p>
+  <p class="intro mont" style="margin-top:-24px" data-fr="Aussi : &lt;a href=&quot;flyers.html&quot;&gt;flyers&lt;/a&gt; · &lt;a href=&quot;depliants.html&quot;&gt;dépliants&lt;/a&gt; · &lt;a href=&quot;accroche-portes.html&quot;&gt;accroche-portes&lt;/a&gt; · &lt;a href=&quot;cartes-postales.html&quot;&gt;cartes postales&lt;/a&gt; · &lt;a href=&quot;cartes-de-fidelite.html&quot;&gt;cartes de fidélité&lt;/a&gt; · &lt;a href=&quot;impression-grand-format.html&quot;&gt;impression grand format&lt;/a&gt;" data-en="Also: &lt;a href=&quot;flyers.html&quot;&gt;flyers&lt;/a&gt; · &lt;a href=&quot;depliants.html&quot;&gt;brochures&lt;/a&gt; · &lt;a href=&quot;accroche-portes.html&quot;&gt;door hangers&lt;/a&gt; · &lt;a href=&quot;cartes-postales.html&quot;&gt;postcards&lt;/a&gt; · &lt;a href=&quot;cartes-de-fidelite.html&quot;&gt;loyalty cards&lt;/a&gt; · &lt;a href=&quot;impression-grand-format.html&quot;&gt;large format printing&lt;/a&gt;">Aussi : <a href="flyers.html">flyers</a> · <a href="depliants.html">dépliants</a> · <a href="accroche-portes.html">accroche-portes</a> · <a href="cartes-postales.html">cartes postales</a> · <a href="cartes-de-fidelite.html">cartes de fidélité</a> · <a href="impression-grand-format.html">impression grand format</a></p>
 
   <div class="cartes-bloc metal biseau mont">
                 <figure style="margin:0">
@@ -1078,7 +1079,7 @@ footer{background:#0f1419;border-top:1px solid var(--ligne);margin-top:0;
       <div class="pleine"><label for="f-produit" data-fr="Produit" data-en="Product">Produit</label>
         <select name="Produit" id="f-produit">
           <option value="Drapeau" data-fr="Drapeau publicitaire" data-en="Advertising flag">Drapeau publicitaire</option>
-          <option value="Cartes professionnelles" data-fr="Cartes professionnelles" data-en="Business cards">Cartes professionnelles</option>
+          <option value="Cartes professionnelles" data-fr="Cartes d'affaires et de fidélité" data-en="Business and loyalty cards">Cartes d'affaires et de fidélité</option>
           <option value="Flyers" data-fr="Flyers" data-en="Flyers">Flyers</option>
           <option value="Accroche-portes" data-fr="Accroche-portes" data-en="Door hangers">Accroche-portes</option>
           <option value="Cartes postales" data-fr="Cartes postales" data-en="Postcards">Cartes postales</option>
@@ -2315,7 +2316,7 @@ devis.addEventListener('change', majRecap);
 devis.addEventListener('input', majRecap);
 majRecap();
 /* 2026-12-28 — Christian : « un piton vers demander ma soumission… ça s'en va direct à la soumission » : ?produit=Autocollants présélectionne le produit. */
-(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
+(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;if(new URLSearchParams(location.search).get('carte')==='fidelite'){const m=document.getElementById('f-message');if(m&&!m.value)m.value=LANG==='fr'?'Cartes de fidélité':'Loyalty cards';}choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
 
 
 const EJS_PUBLIC_KEY = 'oH5BBk2lzzzPtLByE', EJS_SERVICE_ID = 'service_77aqma3', EJS_TEMPLATE_ID = 'template_cv7hasq';

@@ -16,6 +16,7 @@
 - Drapeaux rectangulaires (bannières sur mât).
 - Cartes d'affaires (cartes professionnelles, cartes de visite), avec code QR de contact sur demande.
 - Cartes postales publicitaires (publipostage, courrier de quartier).
+- Cartes de fidélité, avec ou sans carte postale à détacher envoyée chez le client.
 - Flyers (feuillets, prospectus, dépliants, circulaires).
 - Accroche-portes (affichettes de porte).
 - Cordons porte-badge (lanyards, cordons tour de cou) et badges.
@@ -45,6 +46,7 @@ drapeau publicitaire, beach flag, oriflamme, drapeau plume, drapeau personnalis�
 - Impression grand format (roll-up, bannières, coroplast, affiches, A-Frame, Alupanel) : https://legroupemca.com/impression-grand-format.html
 - Accroche-portes : https://legroupemca.com/accroche-portes.html
 - Cartes postales : https://legroupemca.com/cartes-postales.html
+- Cartes de fidélité : https://legroupemca.com/cartes-de-fidelite.html
 - Scannez votre carte d'affaires, analyse gratuite : https://legroupemca.com/scannez-votre-carte.html
 - Beach flag, les tailles (2,5 m, 3,5 m, 4,5 m, 5,5 m) : https://legroupemca.com/beach-flag-tailles.html
 - Beach flag, les découpes (concave, convexe, flamme, droite) : https://legroupemca.com/beach-flag-decoupes.html
@@ -87,6 +89,7 @@ drapeau publicitaire, beach flag, oriflamme, drapeau plume, drapeau personnalis�
 - Business cards, 100 to 25,000: https://legroupemca.com/en/cartes-d-affaires.html
 - Flyers: https://legroupemca.com/en/flyers.html
 - Postcards: https://legroupemca.com/en/cartes-postales.html
+- Loyalty cards: https://legroupemca.com/en/cartes-de-fidelite.html
 - Door hangers: https://legroupemca.com/en/accroche-portes.html
 - Brochures, 2, 3 or 4 panels: https://legroupemca.com/en/depliants.html
 - Lanyards, badges and key chains: https://legroupemca.com/en/badges-cordons-porte-cles.html

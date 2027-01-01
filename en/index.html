@@ -2326,7 +2326,7 @@ devis.addEventListener('change', majRecap);
 devis.addEventListener('input', majRecap);
 majRecap();
 /* 2026-12-28 — Christian : « un piton vers demander ma soumission… ça s'en va direct à la soumission » : ?produit=Autocollants présélectionne le produit. */
-(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;const n=({fidelite:['Cartes de fidélité','Loyalty cards'],rv:['Recto-verso','Double-sided'],depliants:['Dépliants','Folded leaflets'],format:['Impression grand format','Large format printing'],fanions:['Fanions','Pennants'],badges:['Badges, cordons ou porte-clés','Badges, lanyards or keychains']})[new URLSearchParams(location.search).get('carte')];if(n){const m=document.getElementById('f-message');if(m&&!m.value)m.value=n[LANG==='fr'?0:1];}choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const t=document.getElementById('t-f-produit');if(t){const a=[...t.children].filter(x=>x.querySelector('.tq-choix').dataset.v!==pp);a.forEach(x=>x.style.display='none');const b=document.createElement('button');b.type='button';b.textContent=LANG==='fr'?'Changer de produit':'Change product';b.style.cssText='display:block;margin:10px 0;padding:10px 18px;border:1px solid #0b7a70;border-radius:99px;background:none;color:#0b7a70;font:inherit;font-weight:600;cursor:pointer';b.onclick=()=>{a.forEach(x=>x.style.display='');b.remove()};t.after(b);}const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
+(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;const n=({fidelite:['Cartes de fidélité','Loyalty cards'],depliants:['Dépliants','Folded leaflets'],format:['Impression grand format','Large format printing'],fanions:['Fanions','Pennants'],badges:['Badges, cordons ou porte-clés','Badges, lanyards or keychains']})[new URLSearchParams(location.search).get('carte')];if(n){const m=document.getElementById('f-message');if(m&&!m.value)m.value=n[LANG==='fr'?0:1];}choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const t=document.getElementById('t-f-produit');if(t){const a=[...t.children].filter(x=>x.querySelector('.tq-choix').dataset.v!==pp);a.forEach(x=>x.style.display='none');const b=document.createElement('button');b.type='button';b.textContent=LANG==='fr'?'Changer de produit':'Change product';b.style.cssText='display:block;margin:10px 0;padding:10px 18px;border:1px solid #0b7a70;border-radius:99px;background:none;color:#0b7a70;font:inherit;font-weight:600;cursor:pointer';b.onclick=()=>{a.forEach(x=>x.style.display='');b.remove()};t.after(b);}const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
 
 
 const EJS_PUBLIC_KEY = 'oH5BBk2lzzzPtLByE', EJS_SERVICE_ID = 'service_77aqma3', EJS_TEMPLATE_ID = 'template_cv7hasq';
@@ -2340,7 +2340,7 @@ devis.addEventListener('submit', e => {
     ? [l('Type'), l('Grandeur'), l('Impression'), l('Découpe'), l('Base'), l('Quantité'), '',
        'Couleur choisie sur le site : ' + etat.teinte.toUpperCase(),
        etat.logo && !(window.mcaJoints || []).length ? 'Le client a posé un logo sur le simulateur, sans le joindre : le lui demander.' : '']
-    : [l('Produit'), ...(d.get('Format') ? [l('Format')] : []), l('Quantité')];
+    : [l('Produit'), ...(d.get('Format') ? [l('Format')] : []), l('Quantité'), ...(d.get('Faces') ? [l('Faces')] : [])];
   const corps = [...commande, '',
                  l('Nom'), l('Entreprise'), l('Courriel'), l('Téléphone'), l('Ville'), '',
                  'Message :', d.get('Message') || '—'].filter(x => x !== '').join('\n');
@@ -2480,10 +2480,18 @@ document.addEventListener('touchstart',function(){},{passive:true});
   const fr = LANG === 'fr', g = f.querySelector('.grille'), q = s => [...f.querySelectorAll(s)];
   const boite = id => document.getElementById(id).closest('.grille > div');
   const fin = [f.querySelector('.recap'), f.querySelector('.envoi')];
+  const AVEC_FACES = ['Cartes professionnelles','Flyers','Accroche-portes','Cartes postales'];
+  const faces = document.createElement('div'); faces.className = 'pleine et-faces';
+  faces.innerHTML = '<label>' + (fr ? 'Impression' : 'Printing') + '</label><div class="qte qte-devis" role="group">'
+    + '<button type="button" data-v="Recto-verso" aria-pressed="true">' + (fr ? 'Recto verso' : 'Double-sided') + '</button>'
+    + '<button type="button" data-v="Recto seulement" aria-pressed="false">' + (fr ? 'Recto seulement' : 'Single-sided') + '</button></div>'
+    + '<input type="hidden" name="Faces" value="Recto-verso">';
+  boite('f-quantite').after(faces);
+  faces.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; faces.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); faces.lastElementChild.value = b.dataset.v; });
   const ETAPES = [
     [fr ? 'Quel produit ?' : 'Which product?', [boite('f-produit')]],
     [fr ? 'Les détails' : 'The details', [boite('f-format'), ...q('.grille > .si-drapeau')]],
-    [fr ? 'Combien ?' : 'How many?', [boite('f-quantite')]],
+    [fr ? 'Combien ?' : 'How many?', [boite('f-quantite'), faces]],
     [fr ? 'Votre logo ou votre image' : 'Your logo or image', [f.querySelector('.joint-rangee'), boite('f-message')]],
     [fr ? 'Vos coordonnées' : 'Your contact details', ['f-nom','f-entreprise','f-courriel','f-telephone','f-ville'].map(boite).concat(fin)]
   ];
@@ -2497,22 +2505,28 @@ document.addEventListener('touchstart',function(){},{passive:true});
   const vide = i => i === 1 && document.getElementById('f-produit').value !== 'Drapeau' && !(typeof FORMATS !== 'undefined' && FORMATS[document.getElementById('f-produit').value]);
   const voisin = (i, pas) => { do i += pas; while (i > 0 && i < dern && vide(i)); return Math.max(0, Math.min(dern, i)); };
   let ici = 0;
-  function aller(i, defiler){
+  function aller(i, defiler, histoire){
+    if (!histoire) history.pushState({etape:i, prof:((history.state&&history.state.prof)||0)+1}, '');
+    if (faces) { const oui = AVEC_FACES.includes(document.getElementById('f-produit').value); faces.dataset.oui = oui ? '1' : ''; faces.lastElementChild.disabled = !oui; }
     ici = i;
     tout.forEach(e => e.classList.add('hors')); ETAPES[i][1].forEach(e => e.classList.remove('hors'));
+    if (!faces.dataset.oui) faces.classList.add('hors');
     tete.querySelector('i').style.width = ((i + 1) / ETAPES.length * 100) + '%';
     tete.querySelector('p').textContent = ETAPES[i][0];
     retour.hidden = i === 0; suite.hidden = i === dern;
     if (defiler) f.scrollIntoView({block: 'start'});
   }
-  retour.addEventListener('click', () => aller(voisin(ici, -1), true));
+  retour.addEventListener('click', () => { if (history.state && history.state.prof > 0) history.back(); else aller(voisin(ici, -1), true); });
+  addEventListener('popstate', e => { if (e.state && 'etape' in e.state) aller(e.state.etape, true, true); });
   suite.addEventListener('click', () => {
     if (ici === 2 && !qteValide()) { qteErreur(true); return; }
     aller(voisin(ici, 1), true);
   });
   f.addEventListener('keydown', e => { if (e.key === 'Enter' && ici < dern && e.target.tagName === 'INPUT') { e.preventDefault(); suite.click(); } });
   const p = new URLSearchParams(location.search).get('produit');
-  aller(p ? voisin(0, 1) : 0, false);
+  const debut = p ? voisin(0, 1) : 0;
+  history.replaceState({etape:debut, prof:0}, '');
+  aller(debut, false, true);
 })();
 </script>
 </body>

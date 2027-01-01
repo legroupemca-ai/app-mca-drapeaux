@@ -1105,6 +1105,8 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
           <option value="Autre" data-fr="Autre projet" data-en="Other project">Other project</option>
         </select></div>
       <div class="si-format pleine" hidden><label for="f-format" data-fr="Format" data-en="Size">Size</label><select name="Format" id="f-format" disabled></select></div>
+      <div class="si-format-autre pleine" hidden><label for="f-format-autre" data-fr="Quel format ?" data-en="Which size?">Which size?</label><input name="Format précis" id="f-format-autre" disabled></div>
+      <div class="si-pliage pleine" hidden><label for="f-pliage" data-fr="Pliage" data-en="Folding">Folding</label><select name="Pliage" id="f-pliage" disabled><option value="Pas plié" data-fr="Pas plié" data-en="Not folded">Not folded</option><option value="En deux" data-fr="En deux" data-en="Half fold">Half fold</option><option value="Roulé en 3" data-fr="Roulé en 3" data-en="Roll fold (3 panels)">Roll fold (3 panels)</option><option value="En Z" data-fr="En Z" data-en="Z fold">Z fold</option></select></div>
       <div class="si-drapeau"><label for="f-type" data-fr="Type" data-en="Type">Type</label>
         <select name="Type" id="f-type"><option value="Beach" data-fr="Beach" data-en="Beach">Beach</option><option value="Rectangulaire" data-fr="Rectangulaire" data-en="Rectangular">Rectangular</option></select></div>
       <div class="si-drapeau"><label for="f-grandeur" data-fr="Grandeur" data-en="Size">Size</label>
@@ -2300,6 +2302,7 @@ if (jointZone && jointIn) {
    Les formats sont ceux écrits sur NOS pages (flyers.html, accroche-portes.html, cartes-postales.html) ; les largeurs
    des cordons viennent du gabarit Lanyard-Template.pdf (10 à 25 mm). Le premier de chaque liste est le défaut. */
 const FORMATS = {
+  'Cartes professionnelles': ['3,5 × 2'],
   'Flyers': ['8,5 × 11', '8,5 × 5,5', '8,5 × 14', '11 × 17', '4,25 × 11'],
   'Accroche-portes': ['4,25 × 11', '3,5 × 8,5'],
   'Cartes postales': ['4 × 6', '5 × 7', '6 × 9', '8,5 × 5,5', '6 × 11'],
@@ -2315,8 +2318,16 @@ function formatBatir(){
   const vals = FORMATS[p] || [], unite = p === 'Cordons' ? '' : (LANG === 'fr' ? ' po' : ' in');
   formatChamp.innerHTML = vals.map(v => `<option value="${v}${p === 'Cordons' ? '' : ' po'}">${LANG === 'fr' ? v : v.replace(/,/g, '.')}${unite}</option>`).join('');
   if (p === 'Autocollants') { formatChamp.insertAdjacentHTML('beforeend', `<option value="Autre grandeur">${LANG === 'fr' ? 'Autre grandeur' : 'Other size'}</option>`); formatChamp.value = '2,5 po'; }  // Christian 2026-12-28 : 2,5 po par défaut + « un autre »
+  else if (vals.length) formatChamp.insertAdjacentHTML('beforeend', `<option value="Autre format">${LANG === 'fr' ? 'Autre format' : 'Other size'}</option>`);
   formatBloc.hidden = !vals.length; formatChamp.disabled = !vals.length;
+  const pli = document.getElementById('f-pliage'); pli.disabled = p !== 'Flyers'; pli.closest('.si-pliage').hidden = p !== 'Flyers';
+  formatAutre();
 }
+function formatAutre(){
+  const a = document.getElementById('f-format-autre'), oui = !formatChamp.disabled && formatChamp.value.startsWith('Autre');
+  a.disabled = !oui; a.closest('.si-format-autre').hidden = !oui;
+}
+formatChamp.addEventListener('change', formatAutre);
 const _majRecapAvantFormat = majRecap;
 majRecap = function(){ formatBatir(); _majRecapAvantFormat(); };
 const devisBouton = devis.querySelector('button[type=submit]');
@@ -2341,7 +2352,7 @@ devis.addEventListener('submit', e => {
     ? [l('Type'), l('Grandeur'), l('Impression'), l('Découpe'), l('Base'), l('Quantité'), '',
        'Couleur choisie sur le site : ' + etat.teinte.toUpperCase(),
        etat.logo && !(window.mcaJoints || []).length ? 'Le client a posé un logo sur le simulateur, sans le joindre : le lui demander.' : '']
-    : [l('Produit'), ...(d.get('Format') ? [l('Format')] : []), l('Quantité'), ...(d.get('Faces') ? [l('Faces')] : [])];
+    : [l('Produit'), ...['Format', 'Format précis', 'Pliage'].filter(k => d.get(k)).map(l), l('Quantité'), ...(d.get('Faces') ? [l('Faces')] : [])];
   const corps = [...commande, '',
                  l('Nom'), l('Entreprise'), l('Courriel'), l('Téléphone'), l('Ville'), '',
                  'Message :', d.get('Message') || '—'].filter(x => x !== '').join('\n');
@@ -2493,8 +2504,7 @@ document.addEventListener('touchstart',function(){},{passive:true});
   const ETAPES = [
     [fr ? 'Pour vous envoyer votre prix' : 'So we can send your price', ['f-nom','f-courriel','f-entreprise','f-telephone','f-ville'].map(boite)],
     [fr ? 'Quel produit ?' : 'Which product?', [boite('f-produit')]],
-    [fr ? 'Les détails' : 'The details', [boite('f-format'), ...q('.grille > .si-drapeau')]],
-    [fr ? 'Combien ?' : 'How many?', [boite('f-quantite'), faces]],
+    [fr ? 'Vos choix' : 'Your options', [boite('f-format'), boite('f-format-autre'), boite('f-pliage'), ...q('.grille > .si-drapeau'), boite('f-quantite'), faces]],
     [fr ? 'Votre logo ou votre image' : 'Your logo or image', [f.querySelector('.joint-rangee'), boite('f-message')]],
     [fr ? 'Vérifiez et envoyez' : 'Check and send', fin]
   ];
@@ -2509,8 +2519,7 @@ document.addEventListener('touchstart',function(){},{passive:true});
   nav.innerHTML = '<button type="button" class="et-retour">' + (fr ? 'Retour' : 'Back') + '</button><button type="button" class="et-suite">' + (fr ? 'Suivant' : 'Next') + '</button>';
   f.append(nav);
   const retour = nav.firstChild, suite = nav.lastChild, dern = ETAPES.length - 1;
-  // une étape sans rien à remplir (ex. aucun format pour les cartes) est sautée
-  const vide = i => i === 2 && document.getElementById('f-produit').value !== 'Drapeau' && !(typeof FORMATS !== 'undefined' && FORMATS[document.getElementById('f-produit').value]);
+  const vide = () => false; // format, détails et quantité partagent un seul écran
   const voisin = (i, pas) => { do i += pas; while (i > 0 && i < dern && vide(i)); return Math.max(0, Math.min(dern, i)); };
   let ici = 0;
   function aller(i, defiler, histoire){
@@ -2527,7 +2536,7 @@ document.addEventListener('touchstart',function(){},{passive:true});
   retour.addEventListener('click', () => { if (history.state && history.state.prof > 0) history.back(); else aller(voisin(ici, -1), true); });
   addEventListener('popstate', e => { if (e.state && 'etape' in e.state) aller(e.state.etape, true, true); });
   suite.addEventListener('click', () => {
-    if (ici === 3 && !qteValide()) { qteErreur(true); return; }
+    if (ici === 2 && !qteValide()) { qteErreur(true); return; }
     if (ici === 0 && !['f-nom','f-courriel'].every(id => document.getElementById(id).reportValidity())) return;
     if (ici === 0 && p) aller(1, false); // Retour ramène d'abord au produit choisi (« Changer de produit »)
     aller(voisin(ici, 1), true);
@@ -2546,8 +2555,8 @@ document.addEventListener('touchstart',function(){},{passive:true});
     if (parti || f.dataset.etat || d.get('site_web') || !c.value || !c.checkValidity()) return;
     try { if (sessionStorage.getItem('mcaPartiel') === c.value) return; sessionStorage.setItem('mcaPartiel', c.value); } catch (e) {}
     parti = true;
-    const champs = ['Produit','Type','Grandeur','Impression','Découpe','Base','Format','Quantité','Faces','Nom','Courriel','Entreprise','Téléphone','Ville']
-      .filter(k => d.get(k) && (d.get('Produit') === 'Drapeau' ? k !== 'Faces' && k !== 'Format' : !['Type','Grandeur','Impression','Découpe','Base'].includes(k)))
+    const champs = ['Produit','Type','Grandeur','Impression','Découpe','Base','Format','Format précis','Pliage','Quantité','Faces','Nom','Courriel','Entreprise','Téléphone','Ville']
+      .filter(k => d.get(k) && (d.get('Produit') === 'Drapeau' ? k !== 'Faces' && k !== 'Format' && k !== 'Format précis' && k !== 'Pliage' : !['Type','Grandeur','Impression','Découpe','Base'].includes(k)))
       .map(k => k + ' : ' + d.get(k));
     fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ service_id: EJS_SERVICE_ID, template_id: EJS_TEMPLATE_ID, user_id: EJS_PUBLIC_KEY, template_params: {

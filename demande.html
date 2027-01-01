@@ -2462,6 +2462,7 @@ document.addEventListener('touchstart',function(){},{passive:true});
 #devis .et-nav{display:flex;gap:10px;margin-top:20px}
 #devis .et-nav button{min-height:52px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #0b7a70;padding:0 24px}
 #devis .et-retour{background:none;color:#0b7a70}
+#devis .et-avis{margin:0;font-size:.85rem;opacity:.75}
 #devis .et-suite{flex:1;background:#0b7a70;color:#fff}
 </style>
 <script>
@@ -2479,12 +2480,18 @@ document.addEventListener('touchstart',function(){},{passive:true});
   boite('f-quantite').after(faces);
   faces.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; faces.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); faces.lastElementChild.value = b.dataset.v; });
   const ETAPES = [
+    [fr ? 'Pour vous envoyer votre prix' : 'So we can send your price', ['f-nom','f-courriel','f-entreprise','f-telephone','f-ville'].map(boite)],
     [fr ? 'Quel produit ?' : 'Which product?', [boite('f-produit')]],
     [fr ? 'Les détails' : 'The details', [boite('f-format'), ...q('.grille > .si-drapeau')]],
     [fr ? 'Combien ?' : 'How many?', [boite('f-quantite'), faces]],
     [fr ? 'Votre logo ou votre image' : 'Your logo or image', [f.querySelector('.joint-rangee'), boite('f-message')]],
-    [fr ? 'Vos coordonnées' : 'Your contact details', ['f-nom','f-entreprise','f-courriel','f-telephone','f-ville'].map(boite).concat(fin)]
+    [fr ? 'Vérifiez et envoyez' : 'Check and send', fin]
   ];
+  const avis = document.createElement('p'); avis.className = 'pleine et-avis';
+  avis.textContent = fr ? 'Si vous ne terminez pas, on reçoit quand même votre demande pour vous aider. Vous pouvez nous demander de la supprimer.'
+    : 'If you don’t finish, we still receive your request so we can help. You can ask us to delete it.';
+  ETAPES[0][1].push(avis);
+  boite('f-ville').after(avis);
   const tout = ETAPES.flatMap(e => e[1]);
   const tete = document.createElement('div'); tete.className = 'et-tete'; tete.innerHTML = '<div class="et-barre"><i></i></div><p aria-live="polite"></p>'; g.before(tete);
   const nav = document.createElement('div'); nav.className = 'et-nav';
@@ -2492,7 +2499,7 @@ document.addEventListener('touchstart',function(){},{passive:true});
   f.append(nav);
   const retour = nav.firstChild, suite = nav.lastChild, dern = ETAPES.length - 1;
   // une étape sans rien à remplir (ex. aucun format pour les cartes) est sautée
-  const vide = i => i === 1 && document.getElementById('f-produit').value !== 'Drapeau' && !(typeof FORMATS !== 'undefined' && FORMATS[document.getElementById('f-produit').value]);
+  const vide = i => i === 2 && document.getElementById('f-produit').value !== 'Drapeau' && !(typeof FORMATS !== 'undefined' && FORMATS[document.getElementById('f-produit').value]);
   const voisin = (i, pas) => { do i += pas; while (i > 0 && i < dern && vide(i)); return Math.max(0, Math.min(dern, i)); };
   let ici = 0;
   function aller(i, defiler, histoire){
@@ -2509,14 +2516,39 @@ document.addEventListener('touchstart',function(){},{passive:true});
   retour.addEventListener('click', () => { if (history.state && history.state.prof > 0) history.back(); else aller(voisin(ici, -1), true); });
   addEventListener('popstate', e => { if (e.state && 'etape' in e.state) aller(e.state.etape, true, true); });
   suite.addEventListener('click', () => {
-    if (ici === 2 && !qteValide()) { qteErreur(true); return; }
+    if (ici === 3 && !qteValide()) { qteErreur(true); return; }
+    if (ici === 0 && !['f-nom','f-courriel'].every(id => document.getElementById(id).reportValidity())) return;
+    if (ici === 0 && p) aller(1, false); // Retour ramène d'abord au produit choisi (« Changer de produit »)
     aller(voisin(ici, 1), true);
   });
   f.addEventListener('keydown', e => { if (e.key === 'Enter' && ici < dern && e.target.tagName === 'INPUT') { e.preventDefault(); suite.click(); } });
   const p = new URLSearchParams(location.search).get('produit');
-  const debut = p ? voisin(0, 1) : 0;
+  const debut = 0;
   history.replaceState({etape:debut, prof:0}, '');
   aller(debut, false, true);
+  // 2027-01-01 — demande NON TERMINÉE : dès qu'il y a un courriel, elle part si la personne s'en va (Christian : « rien qui se perde »)
+  let parti = false, horsEcran, inactif;
+  function partiel(){
+    const c = document.getElementById('f-courriel'), d = new FormData(f);
+    if (parti || f.dataset.etat || d.get('site_web') || !c.value || !c.checkValidity()) return;
+    try { if (sessionStorage.getItem('mcaPartiel') === c.value) return; sessionStorage.setItem('mcaPartiel', c.value); } catch (e) {}
+    parti = true;
+    const champs = ['Produit','Type','Grandeur','Impression','Découpe','Base','Format','Quantité','Faces','Nom','Courriel','Entreprise','Téléphone','Ville']
+      .filter(k => d.get(k) && (d.get('Produit') === 'Drapeau' ? k !== 'Faces' && k !== 'Format' : !['Type','Grandeur','Impression','Découpe','Base'].includes(k)))
+      .map(k => k + ' : ' + d.get(k));
+    fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ service_id: EJS_SERVICE_ID, template_id: EJS_TEMPLATE_ID, user_id: EJS_PUBLIC_KEY, template_params: {
+        to_name: 'Le Groupe MCA', to_email: 'info@legroupemca.com',
+        from_name: (d.get('Nom') || 'Client') + ' — PAS TERMINÉE — Site MCA', reply_to: c.value,
+        message: ['DEMANDE NON TERMINÉE — elle s’est arrêtée à : ' + ETAPES[ici][0], '', ...champs, '', 'Message : ' + (d.get('Message') || '—'), 'Page : ' + location.pathname + location.search].join('\n')
+      }})
+    }).then(r => { if (!r.ok) throw r.status; }).catch(() => { parti = false; try { sessionStorage.removeItem('mcaPartiel'); } catch (e) {} });
+  }
+  const relancer = () => { clearTimeout(inactif); inactif = setTimeout(partiel, 30 * 60000); };
+  f.addEventListener('input', relancer); f.addEventListener('click', relancer);
+  addEventListener('pagehide', partiel);
+  // changer d'application quelques secondes (aller chercher son logo) ne compte pas : deux minutes
+  document.addEventListener('visibilitychange', () => { clearTimeout(horsEcran); if (document.hidden) horsEcran = setTimeout(partiel, 2 * 60000); });
 })();
 </script>
 </body>

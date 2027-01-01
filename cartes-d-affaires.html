@@ -149,7 +149,11 @@ footer{background:#0a0a0b;color:#E8EDEF}
 
 <h2>Cartes d'affaires de 100 à 25 000 cartes</h2>
 <p>Format 3,5 × 2 po. De 100 à 25 000 cartes. Dites-nous ce qu'il vous faut — nous vous revenons avec un prix.</p>
-<div class="photo"><img src="s/carte-mca.png" alt="Carte professionnelle Le Groupe MCA — recto" loading="lazy"></div>
+<div class="photo carte-rv"><button type="button" class="rv" aria-pressed="false" aria-label="Retourner la carte : voir le verso"><span class="rv-int"><img src="s/carte-mca.png" width="908" height="519" alt="Carte professionnelle Le Groupe MCA — recto"><img src="s/carte-mca-verso.png" width="908" height="519" alt="Carte professionnelle Le Groupe MCA — verso"></span><span class="rv-tour" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 2.5v4.2h-4.2M6 21.500v-4.2h4.2"/></svg></span></button></div>
+<p class="rv-mot">Touchez la carte pour voir le verso.</p>
+<div class="photo carte-rv"><img src="s/carte-mca-truck.jpg" width="1200" height="1200" alt="Nos cartes d’affaires Le Groupe MCA en éventail" loading="lazy"></div>
+<style>.carte-rv{aspect-ratio:auto}.rv{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1400px}.rv-int{display:grid;transform-style:preserve-3d;transition:transform .8s ease}.rv-int img{grid-area:1/1;width:100%;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}.rv-int img+img{transform:rotateY(180deg)}.rv[aria-pressed="true"] .rv-int{transform:rotateY(180deg)}.rv-mot{font-size:.85rem;opacity:.8;margin:8px 0 0}@media(prefers-reduced-motion:reduce){.rv-int{transition:none}}</style>
+<style>.rv{position:relative}.rv-tour{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(11,122,112,.86);border:1px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.28);pointer-events:none;z-index:2}.rv-tour svg{width:24px;height:24px;animation:rv-tour 4s linear infinite}@keyframes rv-tour{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.rv-tour svg{animation:none}}</style><script>document.querySelector('.rv').addEventListener('click',function(){this.setAttribute('aria-pressed',String(this.getAttribute('aria-pressed')!=='true'))});</script>
 
 <h2>Les options</h2>
 <p><b>Quantité</b> — 100, 250, 500, 750, 1 000, 2 500, 5 000, 10 000, 15 000, 20 000 ou 25 000 cartes.</p>

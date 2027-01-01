@@ -750,7 +750,7 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
     <div class="av-ph" role="img" aria-label="Advertising flag in use" style="right:0;top:40px;width:280px;height:250px;background-image:url(s/accueil/hero2.webp)"></div>
     <div class="av-ph" role="img" aria-label="Advertising flag installed" style="left:150px;top:0;width:250px;height:340px;background-image:url(s/accueil/hero3.webp)"></div>
     <div class="av-ph" role="img" aria-label="Printed beach flag" style="right:30px;top:290px;width:230px;height:250px;background-image:url(s/accueil/hero1.webp)"></div>
-    <div class="av-carte"><small data-fr="Votre demande" data-en="Your request">Your request</small><h4 data-fr="Drapeau beach flag · 2 côtés" data-en="Beach flag · 2 sides">Beach flag · 2 sides</h4>
+    <div class="av-carte"><small data-fr="Votre demande" data-en="Your request">Your request</small><p class="av-titre" data-fr="Drapeau beach flag · 2 côtés" data-en="Beach flag · 2 sides">Beach flag · 2 sides</p>
       <div class="av-etape ok"><i><svg class=ph aria-hidden=true><use href=#ph-check></use></svg></i><span data-fr="Choisir le format et la découpe" data-en="Choose the size and cut">Choose the size and cut</span></div><div class="av-etape"><i>2</i><span data-fr="Vérifier votre épreuve" data-en="Check your proof">Check your proof</span></div><div class="av-etape"><i>3</i><span data-fr="Livraison chez vous" data-en="Delivered to you">Delivered to you</span></div></div>
   </div>
 </div>
@@ -2235,7 +2235,7 @@ async function jointPreparer(f){
 }
 function jointAfficher(){
   const j = window.mcaJoints;
-  jointListe.innerHTML = '';
+  jointListe.replaceChildren();
   j.forEach((x, i) => {
     const li = document.createElement('li'), n = document.createElement('span'), b = document.createElement('button');
     n.className = 'nom'; n.textContent = x.nom;
@@ -2435,7 +2435,7 @@ devis.addEventListener('submit', e => {
 })();
 </script>
 <script src="s/entete-v2.js" defer></script>
-<dialog id="loupe-bases" aria-label="Enlarged photo"><button type="button" class="lb-fermer" aria-label="Close"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button><img alt=""><p></p></dialog>
+<dialog id="loupe-bases" closedby="any" aria-label="Enlarged photo"><button type="button" class="lb-fermer" commandfor="loupe-bases" command="close" aria-label="Close"><svg class=ph aria-hidden=true><use href=#ph-x></use></svg></button><img alt=""><p></p></dialog>
 <script>
 (function(){
   var car=document.querySelector('.car'); if(!car) return;
@@ -2460,8 +2460,8 @@ devis.addEventListener('submit', e => {
     if(i!==courant()){centre(i);return}
     var im=it.querySelector('img');dImg.src=im.currentSrc||im.src;dImg.alt=im.alt;dLeg.textContent=it.querySelector('.car-nom').textContent;
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')})});
-  dlg.querySelector('.lb-fermer').addEventListener('click',function(){dlg.close()});
-  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  if(!('commandForElement' in HTMLButtonElement.prototype))dlg.querySelector('.lb-fermer').addEventListener('click',function(){dlg.close()});
+  if(!('closedBy' in dlg))dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){
       if(en.isIntersecting)en.target.removeAttribute('inert');else en.target.setAttribute('inert','')})},{root:piste,threshold:0});
@@ -2541,7 +2541,7 @@ document.addEventListener('touchstart',function(){},{passive:true});
     if (ici === 0 && p) aller(1, false); // Retour ramène d'abord au produit choisi (« Changer de produit »)
     aller(voisin(ici, 1), true);
   });
-  f.addEventListener('keydown', e => { if (e.key === 'Enter' && ici < dern && e.target.tagName === 'INPUT') { e.preventDefault(); suite.click(); } });
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && ici < dern && e.target.tagName === 'INPUT') { e.preventDefault(); if (!e.isComposing && e.keyCode !== 229) suite.click(); } });
   const p = new URLSearchParams(location.search).get('produit');
   // toucher un produit = on avance tout de suite, sans « Suivant »
   boite('f-produit').addEventListener('click', e => { if (ici === 1 && e.target.closest('#t-f-produit .tq-choix')) aller(voisin(ici, 1), true); });

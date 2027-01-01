@@ -43,7 +43,7 @@
              : { titre: 'Que cherchez-vous ?', ph: "Drapeaux, cartes d'affaires, flyers…", rien: 'Rien trouvé. Essayez un autre mot, ou ', lien: 'écrivez-nous', fermer: 'Fermer' };
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' '); }
   var d = document.createElement('dialog');
-  d.className = 'recherche'; d.setAttribute('aria-labelledby', 'rch-titre');
+  d.className = 'recherche'; d.setAttribute('closedby', 'any'); d.setAttribute('aria-labelledby', 'rch-titre');
   d.innerHTML = '<div class="rch-boite"><button type="button" class="rch-fermer" aria-label="' + T.fermer + '">&times;</button>' +
     '<h2 id="rch-titre">' + T.titre + '</h2>' +
     '<label class="rch-champ"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>' +
@@ -52,7 +52,7 @@
   document.body.appendChild(d);
   var inp = d.querySelector('input'), ul = d.querySelector('.rch-res');
   function afficher() {
-    var q = norm(inp.value).trim(); ul.innerHTML = '';
+    var q = norm(inp.value).trim(); ul.replaceChildren();
     // Classement : chaque mot qui « porte » (pas les petits mots) donne des points à la page qui le contient.
     // Une page qui ne partage aucun mot porteur n'apparaît pas. (Christian 18 h 47 : les mots de Search Console doivent tous mener quelque part.)
     var VIDES = ' de d du des la le les l un une pour et en a au aux qu est ce c quoi que quel quels quelle sont meilleurs pas cher near me shop store pres proche moi mon ma site entreprise compagnie agence groupe mca the of for publicitaire publicitaires publicite promotionnel promotionnels custom ';
@@ -69,14 +69,14 @@
   inp.addEventListener('input', afficher);
   // Touche Entrée (ou « OK » du clavier du téléphone) : on va au premier résultat (Christian 18 h 44)
   inp.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter') return;
+    if (e.key !== 'Enter' || e.isComposing) return;
     e.preventDefault();
     var premier = ul.querySelector('a');
     if (premier) window.location.href = premier.href;
   });
   inp.setAttribute('enterkeyhint', 'go');
   d.querySelector('.rch-fermer').addEventListener('click', function () { d.close(); });
-  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  if (!('closedBy' in d)) d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   document.querySelectorAll('.loupe').forEach(function (b) {
     b.addEventListener('click', function () {
       inp.value = ''; afficher(); d.showModal();

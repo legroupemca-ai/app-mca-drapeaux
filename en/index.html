@@ -1041,7 +1041,10 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
                 <div class="rangee pleine">
           <span class="et" data-fr="Découpe — la forme du bord supérieur" data-en="Cut — the shape of the top edge">Cut — the shape of the top edge</span>
           <div class="coupes" role="group" id="seg-decoupe">
-            <button type="button" data-v="Concave" aria-pressed="true">
+            <button type="button" data-v="Droit" aria-pressed="true">
+              <img src="s/decoupe_4.png" alt="Beach flag, straight bottom cut" loading="lazy">
+              <b>Droit</b><small data-fr="Bord arrondi net" data-en="Clean rounded edge">Clean rounded edge</small></button>
+            <button type="button" data-v="Concave" aria-pressed="false">
               <img src="s/decoupe_3.png" alt="Beach flag, concave bottom cut" loading="lazy">
               <b>Concave</b><small data-fr="Courbe rentrante" data-en="Inward curve">Inward curve</small></button>
             <button type="button" data-v="Convexe" aria-pressed="false">
@@ -1050,9 +1053,6 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
             <button type="button" data-v="Flamme" aria-pressed="false">
               <img src="s/decoupe_1.png" alt="Beach flag, flame bottom cut" loading="lazy">
               <b>Flamme</b><small data-fr="Forme effilée" data-en="Tapered shape">Tapered shape</small></button>
-            <button type="button" data-v="Droit" aria-pressed="false">
-              <img src="s/decoupe_4.png" alt="Beach flag, straight bottom cut" loading="lazy">
-              <b>Droit</b><small data-fr="Bord arrondi net" data-en="Clean rounded edge">Clean rounded edge</small></button>
           </div>
           <span class="mini" data-fr="La découpe n'affecte pas le prix." data-en="The cut does not affect the price.">The cut does not affect the price.</span>
         </div>
@@ -1111,7 +1111,7 @@ footer{background:#0a0a0b;border-top:1px solid var(--ligne);margin-top:0;
       <div class="si-drapeau"><label for="f-impression" data-fr="Impression" data-en="Printing">Printing</label>
         <select name="Impression" id="f-impression"><option value="1 côté" data-fr="1 côté" data-en="1 side">1 side</option><option value="2 côtés" data-fr="2 côtés" data-en="2 sides">2 sides</option></select></div>
       <div class="si-drapeau pleine"><label for="f-decoupe" data-fr="Découpe" data-en="Cut">Cut</label>
-        <select name="Découpe" id="f-decoupe" data-fait="form_decoupe"><option value="Concave" data-fr="Concave" data-en="Concave">Concave</option><option value="Convexe" data-fr="Convexe" data-en="Convex">Convex</option><option value="Flamme" data-fr="Flamme" data-en="Flame">Flame</option><option value="Droit" data-fr="Droite" data-en="Straight">Straight</option></select></div>
+        <select name="Découpe" id="f-decoupe" data-fait="form_decoupe"><option value="Droit" data-fr="Droite" data-en="Straight" selected>Straight</option><option value="Concave" data-fr="Concave" data-en="Concave">Concave</option><option value="Convexe" data-fr="Convexe" data-en="Convex">Convex</option><option value="Flamme" data-fr="Flamme" data-en="Flame">Flame</option></select></div>
       <div class="si-drapeau pleine"><label for="f-base" data-fr="Base" data-en="Base">Base</label>
         <select name="Base" id="f-base"><option value="Piquet à pelouse" data-fr="Piquet à pelouse" data-en="Lawn spike">Lawn spike</option><option value="Croix" data-fr="Croix" data-en="Cross">Cross</option><option value="Plaque" data-fr="Plaque" data-en="Plate">Plate</option><option value="Base voiture" data-fr="Base voiture" data-en="Car base">Car base</option><option value="45°" data-fr="45°" data-en="45°">45°</option><option value="90°" data-fr="90°" data-en="90°">90°</option><option value="Aucune" data-fr="Aucune" data-en="None">None</option></select></div>
       <div class="pleine"><label for="f-quantite" id="l-f-quantite" data-fr="Quantité" data-en="Quantity">Quantity</label><div class="qte qte-devis" id="f-qte-choix" role="group" aria-labelledby="l-f-quantite"></div><input type="number" name="Quantité" id="f-quantite" min="1" inputmode="numeric" hidden aria-describedby="e-f-quantite" data-fr-ph="Écrivez le nombre" data-en-ph="Type the number"><p class="ferr" id="e-f-quantite"><span aria-hidden="true"><svg class=ph aria-hidden=true><use href=#ph-warning></use></svg></span><span class="ferr-t"></span></p></div>
@@ -1248,7 +1248,7 @@ const TW = 512, TH = 1024, DESSIN_W = 640, DESSIN_H = 1280;
 const tc = document.createElement('canvas'); tc.width = TW; tc.height = TH;
 const tx = tc.getContext('2d');
 
-const etat = { type:'Beach', decoupe:'Concave', teinte:'#CD0C18', logo:null, vent:0.70 };
+const etat = { type:'Beach', decoupe:'Droit', teinte:'#CD0C18', logo:null, vent:0.70 };
 
 const logoMCA = new Image();
 logoMCA.onload = () => dessinerToile();
@@ -2055,7 +2055,7 @@ function majRecap(){
 const TUILES = {
   'f-base': {'Piquet à pelouse':'s/base_spike.jpg','Croix':'s/base_croix.jpg','Plaque':'s/base_plaque.jpg',
              'Base voiture':'s/base_voiture.jpg','45°':'s/base_45.jpg','90°':'s/base_90.jpg','Aucune':''},
-  'f-decoupe': {'Concave':'s/decoupe_3.png','Convexe':'s/decoupe_2.png','Flamme':'s/decoupe_1.png','Droit':'s/decoupe_4.png'},
+  'f-decoupe': {'Concave':'s/decoupe_3.png','Convexe':'s/decoupe_2.png','Flamme':'s/decoupe_1.png','Droite':'s/decoupe_4.png','Droit':'s/decoupe_4.png'},
   /* 20 h 57 — Christian : « les photos de nos flyers… le lanyard… voir un peu qu'est-ce que c'est ». NOS photos seulement. */
   'f-produit': {'Drapeau':'s/hero/drapeau-affiche.webp','Cartes professionnelles':'s/hero/cartes-affaires.webp',
                'Flyers':'s/produit_flyer.jpg','Accroche-portes':'','Cartes postales':'s/hero/carte-postale.webp',
@@ -2326,7 +2326,7 @@ devis.addEventListener('change', majRecap);
 devis.addEventListener('input', majRecap);
 majRecap();
 /* 2026-12-28 — Christian : « un piton vers demander ma soumission… ça s'en va direct à la soumission » : ?produit=Autocollants présélectionne le produit. */
-(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;if(new URLSearchParams(location.search).get('carte')==='fidelite'){const m=document.getElementById('f-message');if(m&&!m.value)m.value=LANG==='fr'?'Cartes de fidélité':'Loyalty cards';}choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
+(function(){const pp=new URLSearchParams(location.search).get('produit');if(pp&&[...choixProduit.options].some(o=>o.value===pp)){choixProduit.value=pp;const n=({fidelite:['Cartes de fidélité','Loyalty cards'],rv:['Recto-verso','Double-sided'],depliants:['Dépliants','Folded leaflets'],format:['Impression grand format','Large format printing'],fanions:['Fanions','Pennants'],badges:['Badges, cordons ou porte-clés','Badges, lanyards or keychains']})[new URLSearchParams(location.search).get('carte')];if(n){const m=document.getElementById('f-message');if(m&&!m.value)m.value=n[LANG==='fr'?0:1];}choixProduit.dispatchEvent(new Event('change',{bubbles:true}));const t=document.getElementById('t-f-produit');if(t){const a=[...t.children].filter(x=>x.querySelector('.tq-choix').dataset.v!==pp);a.forEach(x=>x.style.display='none');const b=document.createElement('button');b.type='button';b.textContent=LANG==='fr'?'Changer de produit':'Change product';b.style.cssText='display:block;margin:10px 0;padding:10px 18px;border:1px solid #0b7a70;border-radius:99px;background:none;color:#0b7a70;font:inherit;font-weight:600;cursor:pointer';b.onclick=()=>{a.forEach(x=>x.style.display='');b.remove()};t.after(b);}const s=document.getElementById('soumission');if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),150);}})();
 
 
 const EJS_PUBLIC_KEY = 'oH5BBk2lzzzPtLByE', EJS_SERVICE_ID = 'service_77aqma3', EJS_TEMPLATE_ID = 'template_cv7hasq';
@@ -2354,7 +2354,6 @@ devis.addEventListener('submit', e => {
     bouton.textContent = LANG === 'fr' ? 'Demande déjà envoyée — réessayez dans une minute' : 'Request already sent — try again in a minute';
     setTimeout(() => { bouton.textContent = texteBouton; }, 4000); return; }
     localStorage.setItem('mcaDernierEnvoi', String(Date.now())); } catch (e) {}
-  if (typeof emailjs === 'undefined') { location.href = mailto; return; }
   bouton.disabled = true; devis.dataset.etat = 'envoi';
   bouton.textContent = LANG === 'fr' ? 'Envoi en cours…' : 'Sending…';
   jointEnvoyer(d.get('Courriel')).then(noteJoints => emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_ID, {
@@ -2370,13 +2369,12 @@ devis.addEventListener('submit', e => {
       : 'Request sent. We get back to you within 24 h, 7 days a week.';
     bouton.innerHTML = LANG === 'fr' ? 'Envoyée <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>' : 'Sent <svg class=ph aria-hidden=true><use href=#ph-check></use></svg>'; devis.dataset.etat = 'envoye';
   }).catch(err => {
-    console.warn('EmailJS — bascule sur mailto:', err);
-    bouton.disabled = false; bouton.textContent = texteBouton; delete devis.dataset.etat;
+    console.warn('EmailJS — envoi raté', err);
+    bouton.disabled = false; bouton.textContent = texteBouton; delete devis.dataset.etat; try { localStorage.removeItem('mcaDernierEnvoi'); } catch (e) {}
     etatEnvoi.className = 'etat-envoi err';
     etatEnvoi.innerHTML = LANG === 'fr'
-      ? 'L\'envoi n\'a pas passé. Écrivez-nous à <a href="mailto:info@legroupemca.com">info@legroupemca.com</a> ou appelez le <a href="tel:+15149166162">514 916-6162</a>.'
-      : 'Sending failed. Email <a href="mailto:info@legroupemca.com">info@legroupemca.com</a> or call <a href="tel:+15149166162">514 916-6162</a>.';
-    location.href = mailto;
+      ? 'L\'envoi n\'a pas passé. Appuyez encore sur Envoyer, ou écrivez-nous à <a href="mailto:info@legroupemca.com">info@legroupemca.com</a> ou appelez le <a href="tel:+15149166162">514 916-6162</a>.'
+      : 'Sending failed. Press Send again, or email <a href="mailto:info@legroupemca.com">info@legroupemca.com</a> or call <a href="tel:+15149166162">514 916-6162</a>.';
   });
 });
 
@@ -2464,5 +2462,58 @@ document.addEventListener('touchstart',function(){},{passive:true});
 <script src="s/formulaire-v2.js" defer></script>
 <script src="/s/recherche.js" defer></script>
 <script src="/s/menu-glisse.js" defer></script>
+<!-- 2027-01-01 — soumission UNE PAGE À LA FOIS (Christian, comme Airbnb). Les champs restent dans le même formulaire : l'envoi ne change pas. -->
+<style>
+#devis .hors{display:none!important}
+#devis .et-tete{margin:0 0 18px}
+#devis .et-barre{height:6px;border-radius:99px;background:#0b7a7022;overflow:hidden}
+#devis .et-barre i{display:block;height:100%;background:#0b7a70;transition:width .3s}
+#devis .et-tete p{margin:10px 0 0;font-weight:800;font-size:1.25rem}
+#devis .et-nav{display:flex;gap:10px;margin-top:20px}
+#devis .et-nav button{min-height:52px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #0b7a70;padding:0 24px}
+#devis .et-retour{background:none;color:#0b7a70}
+#devis .et-suite{flex:1;background:#0b7a70;color:#fff}
+</style>
+<script>
+(function(){
+  const f = document.getElementById('devis'); if (!f) return;
+  const fr = LANG === 'fr', g = f.querySelector('.grille'), q = s => [...f.querySelectorAll(s)];
+  const boite = id => document.getElementById(id).closest('.grille > div');
+  const fin = [f.querySelector('.recap'), f.querySelector('.envoi')];
+  const ETAPES = [
+    [fr ? 'Quel produit ?' : 'Which product?', [boite('f-produit')]],
+    [fr ? 'Les détails' : 'The details', [boite('f-format'), ...q('.grille > .si-drapeau')]],
+    [fr ? 'Combien ?' : 'How many?', [boite('f-quantite')]],
+    [fr ? 'Votre logo ou votre image' : 'Your logo or image', [f.querySelector('.joint-rangee'), boite('f-message')]],
+    [fr ? 'Vos coordonnées' : 'Your contact details', ['f-nom','f-entreprise','f-courriel','f-telephone','f-ville'].map(boite).concat(fin)]
+  ];
+  const tout = ETAPES.flatMap(e => e[1]);
+  const tete = document.createElement('div'); tete.className = 'et-tete'; tete.innerHTML = '<div class="et-barre"><i></i></div><p aria-live="polite"></p>'; g.before(tete);
+  const nav = document.createElement('div'); nav.className = 'et-nav';
+  nav.innerHTML = '<button type="button" class="et-retour">' + (fr ? 'Retour' : 'Back') + '</button><button type="button" class="et-suite">' + (fr ? 'Suivant' : 'Next') + '</button>';
+  f.append(nav);
+  const retour = nav.firstChild, suite = nav.lastChild, dern = ETAPES.length - 1;
+  // une étape sans rien à remplir (ex. aucun format pour les cartes) est sautée
+  const vide = i => i === 1 && document.getElementById('f-produit').value !== 'Drapeau' && !(typeof FORMATS !== 'undefined' && FORMATS[document.getElementById('f-produit').value]);
+  const voisin = (i, pas) => { do i += pas; while (i > 0 && i < dern && vide(i)); return Math.max(0, Math.min(dern, i)); };
+  let ici = 0;
+  function aller(i, defiler){
+    ici = i;
+    tout.forEach(e => e.classList.add('hors')); ETAPES[i][1].forEach(e => e.classList.remove('hors'));
+    tete.querySelector('i').style.width = ((i + 1) / ETAPES.length * 100) + '%';
+    tete.querySelector('p').textContent = ETAPES[i][0];
+    retour.hidden = i === 0; suite.hidden = i === dern;
+    if (defiler) f.scrollIntoView({block: 'start'});
+  }
+  retour.addEventListener('click', () => aller(voisin(ici, -1), true));
+  suite.addEventListener('click', () => {
+    if (ici === 2 && !qteValide()) { qteErreur(true); return; }
+    aller(voisin(ici, 1), true);
+  });
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && ici < dern && e.target.tagName === 'INPUT') { e.preventDefault(); suite.click(); } });
+  const p = new URLSearchParams(location.search).get('produit');
+  aller(p ? voisin(0, 1) : 0, false);
+})();
+</script>
 </body>
 </html>

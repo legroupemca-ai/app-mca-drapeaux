@@ -28,7 +28,8 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.
 (function(){
   var h = location.hash, app = /^#(inst|promo|cfg|gal)$/.test(h);
   var installee = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  if (app || installee) location.replace('app.html' + (app ? h : ''));
+  // une demande de soumission reste sur le formulaire, même ouverte dans l'app installée (2027-01-01)
+  if (app || (installee && !/[?&]produit=/.test(location.search))) location.replace('app.html' + (app ? h : ''));
 })();
 </script>
 <meta property="og:type" content="website">
@@ -2533,6 +2534,8 @@ document.addEventListener('touchstart',function(){},{passive:true});
   });
   f.addEventListener('keydown', e => { if (e.key === 'Enter' && ici < dern && e.target.tagName === 'INPUT') { e.preventDefault(); suite.click(); } });
   const p = new URLSearchParams(location.search).get('produit');
+  // toucher un produit = on avance tout de suite, sans « Suivant »
+  boite('f-produit').addEventListener('click', e => { if (ici === 1 && e.target.closest('#t-f-produit .tq-choix')) aller(voisin(ici, 1), true); });
   const debut = 0;
   history.replaceState({etape:debut, prof:0}, '');
   aller(debut, false, true);
